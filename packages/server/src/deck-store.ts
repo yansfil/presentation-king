@@ -17,6 +17,7 @@ import {
 } from '@presentation-king/schema';
 import { activeThemeId, validationContext } from '@presentation-king/design-sets';
 import { localizeOpsAssets } from './assets.js';
+import { UserInputError } from './errors.js';
 
 /**
  * DeckStore owns the deck state for one deck folder. Every write — human
@@ -230,11 +231,11 @@ export class DeckStore {
   }
 
   parseOps(rawOps: unknown): Op[] {
-    if (!Array.isArray(rawOps)) throw new Error('ops must be an array');
+    if (!Array.isArray(rawOps)) throw new UserInputError('ops must be an array');
     return rawOps.map((raw, i) => {
       const parsed = opSchema.safeParse(raw);
       if (!parsed.success) {
-        throw new Error(
+        throw new UserInputError(
           `ops[${i}] invalid: ${parsed.error.issues
             .map((zi) => `${zi.path.join('.')}: ${zi.message}`)
             .join('; ')}`,

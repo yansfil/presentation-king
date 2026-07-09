@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
@@ -11,7 +11,7 @@ import {
 import { activeThemeId, getDesignSet, resolveTextStyle } from '@presentation-king/design-sets';
 import { renderSlide, SLIDE_BASE_CSS } from '@presentation-king/renderer';
 import { useEditor } from '../state';
-import { boundsOf, snapMove, type SnapGuide } from '../snap';
+import { boundsOf, clampToCanvas, snapMove, type SnapGuide } from '../snap';
 
 type DragState =
   | {
@@ -65,6 +65,14 @@ export default function CanvasStage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const dragRef = useRef<DragState | null>(null);
   dragRef.current = drag;
+  /** Pending arrow-key nudge, accumulated locally and committed once idle. */
+  const nudgeRef = useRef<{
+    dx: number;
+    dy: number;
+    slideId: string;
+    baseline: Map<string, { x: number; y: number }>;
+    timer: ReturnType<typeof setTimeout> | null;
+  } | null>(null);
 
   // ---- responsive scale ----
   useEffect(() => {
@@ -150,25 +158,119 @@ export default function CanvasStage() {
       });
   }, []);
 
+  /**
+   * Commit any pending arrow-key nudge. Positions are computed from the
+   * baseline captured at the first keypress, so rapid presses never build
+   * ops from stale coordinates (lost-update fix).
+   */
+  const flushNudge = useCallback((): Promise<void> => {
+    const pending = nudgeRef.current;
+    if (!pending) return Promise.resolve();
+    if (pending.timer) clearTimeout(pending.timer);
+    nudgeRef.current = null;
+    clearPreview();
+    if (pending.dx !== 0 || pending.dy !== 0) {
+      const ops: Op[] = [...pending.baseline.entries()].map(([id, o]) => {
+        const el = elements.find((x) => x.id === id);
+        return {
+          type: 'update_element',
+          slideId: pending.slideId,
+          elementId: id,
+          patch: clampToCanvas(o.x + pending.dx, o.y + pending.dy, el?.w ?? 24, el?.h ?? 24),
+        };
+      });
+      return applyOps(ops, 'Nudge').then(() => undefined);
+    }
+    return Promise.resolve();
+  }, [clearPreview, applyOps, elements]);
+
+  // If the element being edited was deleted externally (agent op, another
+  // tab), drop the editing state so the canvas doesn't freeze (R2-01).
+  useEffect(() => {
+    if (editingId && !elements.some((el) => el.id === editingId)) setEditingId(null);
+  }, [editingId, elements]);
+
+  // Re-render housekeeping: after the slide HTML is replaced, re-apply the
+  // pending nudge preview and hide the element being inline-edited so the
+  // overlay editor is the only visible copy of the text (no double text).
+  useLayoutEffect(() => {
+    const pending = nudgeRef.current;
+    if (pending) previewMove([...pending.baseline.keys()], pending.dx, pending.dy);
+    if (!editingId) return;
+    const node = stageRef.current?.querySelector<HTMLElement>(
+      `[data-testid="slide-render"] [data-el-id="${CSS.escape(editingId)}"]`,
+    );
+    if (node) node.style.visibility = 'hidden';
+    return () => {
+      if (node) node.style.visibility = '';
+    };
+  });
+
+  const commitText = useCallback(
+    (raw: string) => {
+      if (!editingId || !currentSlide) return;
+      // contentEditable leaves trailing newlines behind (e.g. after
+      // clearing everything); normalize so an emptied box commits "".
+      let text = raw.replace(/\r/g, '').replace(/\n+$/, '');
+      if (text.trim() === '') text = '';
+      const el = elements.find((x) => x.id === editingId);
+      setEditingId(null);
+      if (el && el.type === 'text' && text !== el.text) {
+        void applyOps(
+          [
+            {
+              type: 'update_element',
+              slideId: currentSlide.id,
+              elementId: editingId,
+              patch: { text },
+            },
+          ],
+          'Edit text',
+        );
+      }
+    },
+    [editingId, currentSlide, elements, applyOps],
+  );
+
   // ---- mouse interactions ----
   const onStageMouseDown = useCallback(
     (e: React.MouseEvent) => {
-      if (editor.viewMode !== 'edit' || editingId || diffView?.showBefore) return;
+      if (editor.viewMode !== 'edit' || diffView?.showBefore) return;
       if (e.button !== 0) return;
+      if (editingId) {
+        // Clicking inside the inline editor moves the caret — leave it be.
+        if ((e.target as HTMLElement).closest('[data-testid="inline-editor"]')) return;
+        // Otherwise commit the edit and continue with this mousedown so a
+        // drag on another element starts in one gesture (R2-05).
+        const editorNode = stageRef.current?.querySelector<HTMLElement>(
+          '[data-testid="inline-editor"]',
+        );
+        if (editorNode) commitText(editorNode.innerText);
+        else setEditingId(null);
+      }
+      // A pending nudge shifts where elements really are; fold it into the
+      // drag origin so an immediate drag doesn't lose the nudge.
+      const pendingNudge = nudgeRef.current;
+      const nudgeOffset = (id: string) =>
+        pendingNudge?.baseline.has(id)
+          ? { dx: pendingNudge.dx, dy: pendingNudge.dy }
+          : { dx: 0, dy: 0 };
+      void flushNudge();
       const pt = toCanvas(e.clientX, e.clientY);
 
       const target = e.target as HTMLElement;
       const handle = target.dataset.handle;
       if (handle && selected.length === 1) {
         const el = selected[0]!;
+        const off = nudgeOffset(el.id);
         setDrag({
           kind: 'resize',
           handle,
           startX: pt.x,
           startY: pt.y,
           elementId: el.id,
-          origin: { x: el.x, y: el.y, w: el.w, h: el.h },
-          next: { x: el.x, y: el.y, w: el.w, h: el.h },
+          origin: { x: el.x + off.dx, y: el.y + off.dy, w: el.w, h: el.h },
+          next: { x: el.x + off.dx, y: el.y + off.dy, w: el.w, h: el.h },
           moved: false,
         });
         e.preventDefault();
@@ -191,7 +293,10 @@ export default function CanvasStage() {
         }
         const origin = new Map<string, { x: number; y: number }>();
         for (const el of elements) {
-          if (ids.includes(el.id)) origin.set(el.id, { x: el.x, y: el.y });
+          if (ids.includes(el.id)) {
+            const off = nudgeOffset(el.id);
+            origin.set(el.id, { x: el.x + off.dx, y: el.y + off.dy });
+          }
         }
         setDrag({ kind: 'move', startX: pt.x, startY: pt.y, origin, moved: false, dx: 0, dy: 0 });
         e.preventDefault();
@@ -212,7 +317,7 @@ export default function CanvasStage() {
       if (!e.shiftKey) setSelectedIds([]);
       e.preventDefault();
     },
-    [editor.viewMode, editingId, diffView, toCanvas, hitTest, selected, selectedIds, elements, setSelectedIds],
+    [editor.viewMode, editingId, diffView, toCanvas, hitTest, selected, selectedIds, elements, setSelectedIds, commitText, flushNudge],
   );
 
   useEffect(() => {
@@ -226,9 +331,20 @@ export default function CanvasStage() {
       if (state.kind === 'move') {
         const rawDx = pt.x - state.startX;
         const rawDy = pt.y - state.startY;
-        const ids = [...state.origin.keys()];
+        // Elements can vanish mid-drag (agent op, another tab) — drag only
+        // what still exists; cancel when nothing is left (R2-02).
+        const live = [...state.origin.entries()].filter(([id]) =>
+          elements.some((el) => el.id === id),
+        );
+        if (live.length === 0) {
+          setDrag(null);
+          setGuides([]);
+          clearPreview();
+          return;
+        }
+        const ids = live.map(([id]) => id);
         const startBounds = boundsOf(
-          [...state.origin.entries()].map(([id, o]) => {
+          live.map(([id, o]) => {
             const el = elements.find((x) => x.id === id)!;
             return { x: o.x, y: o.y, w: el.w, h: el.h };
           }),
@@ -241,6 +357,12 @@ export default function CanvasStage() {
         previewMove(ids, snapped.dx, snapped.dy);
         setDrag({ ...state, moved: true, dx: snapped.dx, dy: snapped.dy });
       } else if (state.kind === 'resize') {
+        if (!elements.some((el) => el.id === state.elementId)) {
+          setDrag(null);
+          setGuides([]);
+          clearPreview();
+          return;
+        }
         const dx = pt.x - state.startX;
         const dy = pt.y - state.startY;
         const o = state.origin;
@@ -286,15 +408,21 @@ export default function CanvasStage() {
 
       if (state.kind === 'move' && state.moved) {
         clearPreview();
-        const ops: Op[] = [...state.origin.entries()].map(([id, o]) => ({
-          type: 'update_element',
-          slideId: currentSlide.id,
-          elementId: id,
-          patch: { x: Math.round(o.x + state.dx), y: Math.round(o.y + state.dy) },
-        }));
-        void applyOps(ops, 'Move');
+        const ops: Op[] = [...state.origin.entries()]
+          .filter(([id]) => elements.some((el) => el.id === id))
+          .map(([id, o]) => {
+            const el = elements.find((x) => x.id === id)!;
+            return {
+              type: 'update_element',
+              slideId: currentSlide.id,
+              elementId: id,
+              patch: clampToCanvas(o.x + state.dx, o.y + state.dy, el.w, el.h),
+            };
+          });
+        if (ops.length > 0) void applyOps(ops, 'Move');
       } else if (state.kind === 'resize' && state.moved) {
         clearPreview();
+        if (!elements.some((el) => el.id === state.elementId)) return;
         void applyOps(
           [
             {
@@ -329,11 +457,22 @@ export default function CanvasStage() {
       }
     };
 
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        // Cancel the in-progress gesture without committing (R2-04).
+        setDrag(null);
+        setGuides([]);
+        clearPreview();
+      }
+    };
+
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
+    window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('keydown', onKey);
     };
   }, [drag !== null, elements, currentSlide, scale]);
 
@@ -352,27 +491,6 @@ export default function CanvasStage() {
     [editor.viewMode, diffView, toCanvas, hitTest, setSelectedIds],
   );
 
-  const commitText = useCallback(
-    (text: string) => {
-      if (!editingId || !currentSlide) return;
-      const el = elements.find((x) => x.id === editingId);
-      setEditingId(null);
-      if (el && el.type === 'text' && text !== el.text) {
-        void applyOps(
-          [
-            {
-              type: 'update_element',
-              slideId: currentSlide.id,
-              elementId: editingId,
-              patch: { text },
-            },
-          ],
-          'Edit text',
-        );
-      }
-    },
-    [editingId, currentSlide, elements, applyOps],
-  );
 
   // ---- keyboard ----
   useEffect(() => {
@@ -389,8 +507,8 @@ export default function CanvasStage() {
       const mod = e.metaKey || e.ctrlKey;
       if (mod && e.key.toLowerCase() === 'z') {
         e.preventDefault();
-        if (e.shiftKey) void editor.redo();
-        else void editor.undo();
+        // Commit any pending nudge first so undo order stays sane.
+        void flushNudge().then(() => (e.shiftKey ? editor.redo() : editor.undo()));
         return;
       }
       if (!currentSlide) return;
@@ -401,14 +519,20 @@ export default function CanvasStage() {
       }
       if (mod && e.key.toLowerCase() === 'd') {
         e.preventDefault();
-        const ops: Op[] = selected
+        const copies = selected
           .filter((el) => !isBrokenElement(el))
-          .map((el) => ({
-            type: 'add_element',
-            slideId: currentSlide.id,
-            element: { ...structuredClone(el), id: newElementId(), x: el.x + 16, y: el.y + 16 },
-          })) as Op[];
-        if (ops.length > 0) void applyOps(ops, 'Duplicate');
+          .map((el) => ({ ...structuredClone(el), id: newElementId(), x: el.x + 16, y: el.y + 16 }));
+        const ops: Op[] = copies.map((element) => ({
+          type: 'add_element',
+          slideId: currentSlide.id,
+          element,
+        })) as Op[];
+        if (ops.length > 0) {
+          void flushNudge()
+            .then(() => applyOps(ops, 'Duplicate'))
+            // Select the new copies so the next drag/Delete hits them.
+            .then((ok) => ok && setSelectedIds(copies.map((c) => c.id)));
+        }
         return;
       }
       if ((e.key === 'Delete' || e.key === 'Backspace') && selected.length > 0) {
@@ -419,7 +543,7 @@ export default function CanvasStage() {
           elementId: el.id,
         }));
         setSelectedIds([]);
-        void applyOps(ops, 'Delete');
+        void flushNudge().then(() => applyOps(ops, 'Delete'));
         return;
       }
       const arrow: Record<string, [number, number]> = {
@@ -432,18 +556,25 @@ export default function CanvasStage() {
         e.preventDefault();
         const [dx, dy] = arrow[e.key]!;
         const step = e.shiftKey ? 10 : 1;
-        const ops: Op[] = selected.map((el) => ({
-          type: 'update_element',
-          slideId: currentSlide.id,
-          elementId: el.id,
-          patch: { x: el.x + dx * step, y: el.y + dy * step },
-        }));
-        void applyOps(ops, 'Nudge');
+        // Accumulate locally with an immediate visual preview; commit once
+        // idle. Rapid presses therefore never race the server round trip.
+        let pending = nudgeRef.current;
+        if (!pending) {
+          const baseline = new Map<string, { x: number; y: number }>();
+          for (const el of selected) baseline.set(el.id, { x: el.x, y: el.y });
+          pending = { dx: 0, dy: 0, slideId: currentSlide.id, baseline, timer: null };
+          nudgeRef.current = pending;
+        }
+        if (pending.timer) clearTimeout(pending.timer);
+        pending.dx += dx * step;
+        pending.dy += dy * step;
+        previewMove([...pending.baseline.keys()], pending.dx, pending.dy);
+        pending.timer = setTimeout(() => void flushNudge(), 250);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [editor, currentSlide, selected, applyOps, setSelectedIds]);
+  }, [editor, currentSlide, selected, elements, applyOps, setSelectedIds, flushNudge, previewMove]);
 
   if (!deck || !currentSlide) {
     return (

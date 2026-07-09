@@ -2,7 +2,8 @@
   "version": 1,
   "meta": {
     "title": "presentation-king — v1 walkthrough",
-    "designSet": "dark-tech"
+    "designSet": "dark-tech",
+    "theme": "dark-tech"
   },
   "canvas": {
     "width": 1280,
@@ -96,12 +97,12 @@
         },
         {
           "id": "el-p-quote",
-          "x": 130,
-          "y": 240,
+          "x": 153,
+          "y": 260,
           "w": 1020,
           "h": 200,
           "type": "text",
-          "text": "\"Move that box left. No, the other box.\nA bit more. Now the title overlaps — undo. UNDO.\"",
+          "text": "가나다라맛바사아 ",
           "style": {
             "token": "quote"
           }
@@ -129,7 +130,7 @@
         {
           "id": "el-l-h",
           "x": 80,
-          "y": 60,
+          "y": 58,
           "w": 1120,
           "h": 80,
           "type": "text",
@@ -235,9 +236,11 @@
           "w": 1040,
           "h": 140,
           "type": "text",
-          "text": "Pinned means untouchable",
+          "text": "ㅇㅁㄴㅇㄴㅁㅇ ㅁ",
           "style": {
-            "token": "heading-1"
+            "token": "heading-1",
+            "color": "token:negative",
+            "align": "center"
           }
         },
         {
@@ -263,7 +266,7 @@
         {
           "id": "el-d-h",
           "x": 80,
-          "y": 40,
+          "y": 39,
           "w": 1120,
           "h": 60,
           "type": "text",
@@ -275,7 +278,7 @@
         {
           "id": "el-d-table",
           "x": 80,
-          "y": 130,
+          "y": 129,
           "w": 1120,
           "h": 520,
           "type": "html-embed",
@@ -316,6 +319,10 @@
           }
         }
       ]
+    },
+    {
+      "id": "sl-j6g8epr0",
+      "elements": []
     }
   ]
 }

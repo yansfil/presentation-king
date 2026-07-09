@@ -81,15 +81,19 @@ export default function Topbar({
       </button>
       <div className="mx-2 h-5 w-px bg-ui-border" />
       <button
-        className={BTN}
+        className={`${BTN} disabled:cursor-not-allowed disabled:opacity-40`}
         data-testid="presenter-btn"
+        disabled={deck.slides.length === 0}
+        title={deck.slides.length === 0 ? 'No slides to present' : 'Open presenter view'}
         onClick={() => window.open('/?presenter=1', 'pk-presenter', 'width=1100,height=700')}
       >
         Presenter
       </button>
       <button
-        className={`${BTN} border-ui-accent bg-ui-accent-soft`}
+        className={`${BTN} border-ui-accent bg-ui-accent-soft disabled:cursor-not-allowed disabled:opacity-40`}
         data-testid="play-btn"
+        disabled={deck.slides.length === 0}
+        title={deck.slides.length === 0 ? 'No slides to play' : 'Play (fullscreen)'}
         onClick={() => editor.setViewMode('play')}
       >
         ▶ Play

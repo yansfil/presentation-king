@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import type { Op } from '@presentation-king/schema';
+import { UserInputError } from './errors.js';
 
 /**
  * Asset pipeline (R9/AC9): external image URLs referenced by ops are
@@ -23,9 +24,14 @@ function isExternalUrl(src: string): boolean {
 }
 
 export async function localizeImageUrl(deckDir: string, url: string): Promise<string> {
-  const response = await fetch(url);
+  let response: Response;
+  try {
+    response = await fetch(url);
+  } catch {
+    throw new UserInputError(`could not load image from "${url}" — check the URL`);
+  }
   if (!response.ok) {
-    throw new Error(`failed to download image ${url}: HTTP ${response.status}`);
+    throw new UserInputError(`could not load image from "${url}" (HTTP ${response.status})`);
   }
   const buffer = Buffer.from(await response.arrayBuffer());
   const mime = (response.headers.get('content-type') ?? '').split(';')[0]!.trim();

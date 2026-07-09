@@ -89,6 +89,141 @@ test('double-click edits text inline (AC3 #2)', async ({ page }) => {
   await expectElement(page, 'el-title', (el) => el.text === 'Edited by hand');
 });
 
+test('regression: original text is hidden while inline editing (no double text)', async ({
+  page,
+}) => {
+  const title = findElement(await getDeck(page), 'el-title');
+  const geom = await stageGeom(page);
+  const pt = toScreen(geom, title.x + title.w / 2, title.y + title.h / 2);
+  await page.mouse.dblclick(pt.x, pt.y);
+  await expect(page.getByTestId('inline-editor')).toBeVisible();
+  // The rendered copy underneath must be hidden while the editor is open.
+  await expect(
+    page.locator('[data-testid="slide-render"] [data-el-id="el-title"]'),
+  ).toBeHidden();
+  await page.keyboard.type('!');
+  await expect(
+    page.locator('[data-testid="slide-render"] [data-el-id="el-title"]'),
+  ).toBeHidden();
+  await page.keyboard.press('Escape');
+  // After commit it renders again.
+  await expect(
+    page.locator('[data-testid="slide-render"] [data-el-id="el-title"]'),
+  ).toBeVisible();
+});
+
+test('regression: clearing all text commits an empty string, not "\\n"', async ({ page }) => {
+  const title = findElement(await getDeck(page), 'el-title');
+  const geom = await stageGeom(page);
+  const pt = toScreen(geom, title.x + title.w / 2, title.y + title.h / 2);
+  await page.mouse.dblclick(pt.x, pt.y);
+  await expect(page.getByTestId('inline-editor')).toBeVisible();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Escape');
+  await expectElement(page, 'el-title', (el) => el.text === '', 'text committed as empty string');
+  // Restore content for later tests.
+  await page.request.post('/api/ops', {
+    data: {
+      ops: [
+        { type: 'update_element', slideId: 'sl-one', elementId: 'el-title', patch: { text: 'Hello E2E' } },
+      ],
+    },
+  });
+});
+
+test('regression: 10 rapid arrow presses net exactly +10px (no lost updates)', async ({
+  page,
+}) => {
+  const before = findElement(await getDeck(page), 'el-box');
+  await clickElement(page, before);
+  await expect(page.getByTestId('selection-box-el-box')).toBeVisible();
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press('ArrowRight', { delay: 10 });
+  }
+  await expectElement(
+    page,
+    'el-box',
+    (el) => el.x === before.x + 10,
+    'exactly +10 after rapid nudges',
+  );
+});
+
+test('regression: element cannot be dragged fully off-canvas (clamped)', async ({ page }) => {
+  const box = findElement(await getDeck(page), 'el-box');
+  await clickElement(page, box);
+  await dragCanvas(
+    page,
+    { x: box.x + box.w / 2, y: box.y + box.h / 2 },
+    { x: -900, y: -900 },
+  );
+  await expectElement(
+    page,
+    'el-box',
+    (el) => el.x + el.w >= 24 && el.y + el.h >= 24,
+    'at least 24px of the element stays on canvas',
+  );
+  // Put it back on canvas for later tests.
+  await page.request.post('/api/ops', {
+    data: {
+      ops: [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-box', patch: { x: 100, y: 420 } }],
+    },
+  });
+});
+
+test('regression: Cmd+D selects the new duplicate, not the original', async ({ page }) => {
+  const third = findElement(await getDeck(page), 'el-third');
+  await clickElement(page, third);
+  await expect(page.getByTestId('selection-box-el-third')).toBeVisible();
+  const before = (await getDeck(page)).slides[0]!.elements.length;
+  await page.keyboard.press('ControlOrMeta+d');
+  await expect
+    .poll(async () => (await getDeck(page)).slides[0]!.elements.length)
+    .toBe(before + 1);
+  // Selection moved to the duplicate.
+  await expect(page.getByTestId('selection-box-el-third')).not.toBeVisible();
+  const boxes = page.locator('[data-testid^="selection-box-"]');
+  await expect(boxes).toHaveCount(1);
+  // Delete removes the duplicate (original survives).
+  await page.keyboard.press('Delete');
+  await expect
+    .poll(async () => (await getDeck(page)).slides[0]!.elements.length)
+    .toBe(before);
+  await expect
+    .poll(async () => {
+      const d = await getDeck(page);
+      return d.slides[0]!.elements.some((e) => e.id === 'el-third');
+    })
+    .toBe(true);
+});
+
+test('regression: W/H inputs clamp to >= 1 instead of erroring', async ({ page }) => {
+  const third = findElement(await getDeck(page), 'el-third');
+  await clickElement(page, third);
+  const hInput = page.getByTestId('pos-h');
+  await hInput.fill('0');
+  await expectElement(page, 'el-third', (el) => el.h === 1, 'height clamped to 1');
+  await expect(page.getByTestId('toast-error')).toHaveCount(0);
+  await page.request.post('/api/ops', {
+    data: {
+      ops: [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-third', patch: { h: third.h } }],
+    },
+  });
+});
+
+test('regression: user-input errors answer 400, not 500', async ({ page }) => {
+  const badOps = await page.request.post('/api/ops', {
+    data: { ops: [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-third', patch: { h: 0 } }] },
+  });
+  expect(badOps.status()).toBe(400);
+  const badUrl = await page.request.post('/api/assets', { data: { url: 'not a real url' } });
+  expect(badUrl.status()).toBe(400);
+  const unreachable = await page.request.post('/api/assets', {
+    data: { url: 'http://127.0.0.1:59999/nope.png' },
+  });
+  expect(unreachable.status()).toBe(400);
+});
+
 test('multi-select via shift+click and marquee; align and distribute (AC3 #3, #10)', async ({
   page,
 }) => {

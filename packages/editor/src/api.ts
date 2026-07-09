@@ -107,6 +107,15 @@ export function connectWs(onEvent: (event: { type: string; [k: string]: unknown 
   open();
   return () => {
     closed = true;
-    socket?.close();
+    if (socket) {
+      if (socket.readyState === WebSocket.CONNECTING) {
+        // Closing a still-connecting socket logs a browser warning; wait
+        // for open (or error) before closing.
+        socket.onopen = () => socket?.close();
+        socket.onerror = () => socket?.close();
+      } else {
+        socket.close();
+      }
+    }
   };
 }

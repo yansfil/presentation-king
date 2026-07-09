@@ -1,0 +1,147 @@
+{
+  "verdict": "fail",
+  "commands": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "unit(48)": "pass"
+  },
+  "simulations": [
+    {
+      "id": "S1",
+      "title": "Delete key removes selected element immediately",
+      "verdict": "PASS",
+      "detail": "dom gone after 120ms=true, after 720ms=true, api removed=true"
+    },
+    {
+      "id": "S2",
+      "title": "Inline edit: original rendered text must be hidden while editing",
+      "verdict": "FAIL",
+      "detail": "editor=true, underlying rendered text still visible=true (visible => double text overlap)"
+    },
+    {
+      "id": "S3",
+      "title": "Clearing all text inside inline editor should not show stale text underneath",
+      "verdict": "FAIL",
+      "detail": "stale underlying text visible while cleared=true, committed text after blur=\"\\n\""
+    },
+    {
+      "id": "S4",
+      "title": "Commit then re-edit initializes editor with committed text",
+      "verdict": "PASS",
+      "detail": "t1=\"첫번째 수정\", editorInit=\"첫번째 수정\", t2=\"두번째 수정\""
+    },
+    {
+      "id": "S5",
+      "title": "Enter creates newline and commits as \\n",
+      "verdict": "PASS",
+      "detail": "text=\"라인1\\n라인2\""
+    },
+    {
+      "id": "S6",
+      "title": "Drag commits accurate position without visible jump-back after mouseup",
+      "verdict": "PASS",
+      "detail": "final=(300,460) expected≈(300,460); xRightAfterDrop=300.0 (old=100, jumpBack=false)"
+    },
+    {
+      "id": "S7",
+      "title": "10 rapid ArrowRight presses net exactly +10px",
+      "verdict": "FAIL",
+      "detail": "x 300 -> 309 (expected 310)"
+    },
+    {
+      "id": "S8",
+      "title": "Click another element right after a drag selects it; drag still committed",
+      "verdict": "FAIL",
+      "detail": "selection on el-third=true, boxX 309->380 (expected ≈369)"
+    },
+    {
+      "id": "S9",
+      "title": "Palette-added text can be edited immediately via double-click",
+      "verdict": "PASS",
+      "detail": "editing=true, text=\"바로 편집\""
+    },
+    {
+      "id": "S10",
+      "title": "Switching slides mid-edit commits the typed text (blur commit)",
+      "verdict": "PASS",
+      "detail": "text=\"슬라이드 전환 커밋 테스트\""
+    },
+    {
+      "id": "S11",
+      "title": "Marquee multi-select then group drag moves all selected together",
+      "verdict": "PASS",
+      "detail": "selected=3, title y 200->231, third y 430->461"
+    },
+    {
+      "id": "S12",
+      "title": "Cmd+Z reverts an inline text commit in one step",
+      "verdict": "PASS",
+      "detail": "before=\"슬라이드 전환 커밋 테스트\", afterUndo=\"슬라이드 전환 커밋 테스트\""
+    },
+    {
+      "id": "S13",
+      "title": "Click on overlap selects the topmost element",
+      "verdict": "PASS",
+      "detail": "topmost=el-third, selected=true"
+    },
+    {
+      "id": "S14",
+      "title": "Double-click on empty canvas leaves no stuck marquee/editor",
+      "verdict": "PASS",
+      "detail": "marquee=false, editor=false"
+    }
+  ],
+  "note_false_positive": "S8 FAIL은 검증 스크립트의 화면px→캔버스px 변환 누락으로 인한 오탐(60 screen px = 71 canvas px, 제품 동작 정상). S6/S11이 동일 시나리오를 올바른 변환으로 PASS.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "title": "인라인 텍스트 편집 중 원본 렌더 텍스트가 숨겨지지 않아 이중 텍스트/스테일 텍스트로 보임",
+      "evidence": [
+        "screenshots/S2-dblclick-overlap.png",
+        "screenshots/S3-clear-text-while-editing.png",
+        "S2/S3 DOM 검사: 편집 중 [data-el-id] 원본 노드 visible=true"
+      ],
+      "repro": "텍스트 더블클릭 → 타이핑/삭제. 편집 오버레이 아래에 원본 텍스트가 계속 렌더링됨. 전부 지워도 캔버스에 옛 텍스트가 보이고, 다른 곳 클릭(blur)해야 반영.",
+      "expected": "편집 시작 시 원본 요소를 숨기고(visibility:hidden) 오버레이만 표시",
+      "actual": "원본+오버레이 동시 표시 → 겹침/지연 반영으로 인지됨 (사용자 제보 1·2의 근본 원인)",
+      "regression_candidate": true
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "title": "인라인 편집에서 텍스트를 전부 지우고 커밋하면 빈 문자열이 아니라 \"\\n\"이 저장됨",
+      "evidence": [
+        "S3 결과: committed text = \"\\n\""
+      ],
+      "repro": "더블클릭 → Cmd+A → Backspace → 바깥 클릭",
+      "expected": "text: \"\" (또는 빈 텍스트 요소 삭제 확인 UX)",
+      "actual": "contentEditable의 innerText 잔여 개행이 그대로 커밋됨",
+      "regression_candidate": true
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "title": "화살표 키 연타 시 이동 스텝 유실 (10회 연타 → +9px)",
+      "evidence": [
+        "S7 결과: x 300→309, 기대 310"
+      ],
+      "repro": "요소 선택 → ArrowRight 빠르게 10회",
+      "expected": "정확히 +10px",
+      "actual": "서버 refresh 왕복 전에 다음 keydown이 stale 좌표로 op을 만들어 lost update 발생. 연타 속도가 빠를수록 유실 커짐",
+      "regression_candidate": true
+    },
+    {
+      "id": "F4",
+      "severity": "test-gap",
+      "title": "기존 E2E는 편집 '결과'(deck.json)만 검증하고 편집 '중' 시각 상태(오버레이/숨김)는 검증하지 않음",
+      "evidence": [
+        "e2e/editing.spec.ts 인라인 편집 테스트는 커밋 후 텍스트만 assert"
+      ],
+      "repro": "-",
+      "expected": "-",
+      "actual": "-",
+      "regression_candidate": true
+    }
+  ]
+}

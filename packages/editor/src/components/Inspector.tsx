@@ -9,7 +9,7 @@ import {
 import { activeThemeId } from '@presentation-king/design-sets';
 import { api } from '../api';
 import { useEditor } from '../state';
-import { boundsOf } from '../snap';
+import { boundsOf, clampToCanvas } from '../snap';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -142,7 +142,8 @@ export default function Inspector() {
       addElement({ id: newElementId(), type: 'image', x: 390, y: 185, w: 500, h: 350, src, fit: 'cover' });
       setImageUrl('');
     } catch (err) {
-      editor.toast(err instanceof Error ? err.message : String(err), 'error');
+      const reason = err instanceof Error ? err.message : String(err);
+      editor.toast(`이미지를 추가하지 못했어요 — ${reason}`, 'error');
     }
   };
 
@@ -302,9 +303,23 @@ export default function Inspector() {
                     data-testid={`pos-${k}`}
                     type="number"
                     value={Math.round(single[k])}
-                    onChange={(e) =>
-                      patchSelected({ [k]: Number(e.target.value) }, 'Set position')
-                    }
+                    onChange={(e) => {
+                      const raw = Number(e.target.value);
+                      if (!Number.isFinite(raw)) return;
+                      if (k === 'w' || k === 'h') {
+                        // Sizes must stay >= 1 (schema rule) — clamp instead
+                        // of letting the server reject the edit.
+                        patchSelected({ [k]: Math.max(1, raw) }, 'Set size');
+                      } else {
+                        const next = clampToCanvas(
+                          k === 'x' ? raw : single.x,
+                          k === 'y' ? raw : single.y,
+                          single.w,
+                          single.h,
+                        );
+                        patchSelected({ [k]: next[k] }, 'Set position');
+                      }
+                    }}
                     className="w-full min-w-0 rounded-ui-sm border border-ui-border bg-ui-panel-2 px-1 py-0.5 text-xs text-ui-text"
                   />
                 </label>

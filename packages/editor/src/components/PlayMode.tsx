@@ -16,6 +16,16 @@ export default function PlayMode() {
 
   const count = deck?.slides.length ?? 0;
 
+  // Slides can be deleted while playing (agent op, another window): clamp
+  // the index and leave play mode when nothing is left (R2-03).
+  useEffect(() => {
+    if (count === 0) {
+      editor.setViewMode('edit');
+    } else if (index > count - 1) {
+      setIndex(count - 1);
+    }
+  }, [count, index, editor]);
+
   const go = useCallback(
     (next: number, broadcast = true) => {
       const clamped = Math.max(0, Math.min(count - 1, next));
@@ -60,7 +70,7 @@ export default function PlayMode() {
   }, [go, index, count, editor]);
 
   if (!deck || count === 0) return null;
-  const slide = deck.slides[index]!;
+  const slide = deck.slides[Math.min(index, count - 1)]!;
 
   return (
     <div

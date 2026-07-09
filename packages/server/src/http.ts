@@ -5,6 +5,7 @@ import { WebSocketServer, WebSocket } from 'ws';
 import { OpError, type PinnedSelection } from '@presentation-king/schema';
 import { listDesignSets } from '@presentation-king/design-sets';
 import { BlastRadiusError, type DeckStore } from './deck-store.js';
+import { UserInputError } from './errors.js';
 import { localizeImageUrl, saveAsset } from './assets.js';
 import { mergedGuidelines, readGuide, writeGuide } from './guidelines.js';
 import { screenshotSlide } from './screenshot.js';
@@ -68,6 +69,8 @@ export function createHttpServer(opts: HttpServerOptions): http.Server {
         json(res, 409, { error: message, violations: err.violations, blastRadius: true });
       } else if (err instanceof OpError) {
         json(res, 400, { error: message, opIndex: err.opIndex });
+      } else if (err instanceof UserInputError) {
+        json(res, 400, { error: message });
       } else if (!res.headersSent) {
         json(res, 500, { error: message });
       } else {

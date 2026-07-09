@@ -14,6 +14,12 @@ export default function PresenterView() {
 
   const count = deck?.slides.length ?? 0;
 
+  // Slides can be deleted from the editor while presenting: keep the index
+  // valid instead of crashing on a stale one (R2-03).
+  useEffect(() => {
+    if (count > 0 && index > count - 1) setIndex(count - 1);
+  }, [count, index]);
+
   const go = useCallback(
     (next: number, broadcast = true) => {
       const clamped = Math.max(0, Math.min(count - 1, next));
@@ -42,10 +48,18 @@ export default function PresenterView() {
   }, [go, index]);
 
   if (!deck || count === 0) {
-    return <div className="flex h-screen items-center justify-center text-ui-text-dim">No deck</div>;
+    return (
+      <div
+        data-testid="presenter-view"
+        className="flex h-screen items-center justify-center bg-ui-bg text-ui-text-dim"
+      >
+        No slides to present.
+      </div>
+    );
   }
-  const slide = deck.slides[index]!;
-  const next = deck.slides[index + 1] ?? null;
+  const safeIndex = Math.min(index, count - 1);
+  const slide = deck.slides[safeIndex]!;
+  const next = deck.slides[safeIndex + 1] ?? null;
 
   return (
     <div className="flex h-screen flex-col gap-3 bg-ui-bg p-4 text-ui-text" data-testid="presenter-view">
@@ -53,7 +67,7 @@ export default function PresenterView() {
       <div className="flex items-center gap-3 text-sm text-ui-text-dim">
         <span className="font-semibold text-ui-text">Presenter</span>
         <span data-testid="presenter-counter">
-          {index + 1} / {count}
+          {safeIndex + 1} / {count}
         </span>
         <span className="text-xs">←/→ to navigate (synced with play mode)</span>
       </div>

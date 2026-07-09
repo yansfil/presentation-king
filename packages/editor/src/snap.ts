@@ -77,6 +77,24 @@ export function snapMove(
   };
 }
 
+/**
+ * Keep at least `margin` px of an element inside the fixed canvas so nothing
+ * can be dragged/nudged/typed fully off-screen and become unrecoverable.
+ */
+export function clampToCanvas(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  margin = 24,
+): { x: number; y: number } {
+  const keep = Math.min(margin, w, h);
+  return {
+    x: Math.round(Math.min(Math.max(x, keep - w), CANVAS_WIDTH - keep)),
+    y: Math.round(Math.min(Math.max(y, keep - h), CANVAS_HEIGHT - keep)),
+  };
+}
+
 export function boundsOf(elements: { x: number; y: number; w: number; h: number }[]): Box {
   const x1 = Math.min(...elements.map((e) => e.x));
   const y1 = Math.min(...elements.map((e) => e.y));
