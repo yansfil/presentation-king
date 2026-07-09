@@ -4,6 +4,10 @@
   "type": "module",
   "license": "MIT",
   "description": "BYO-Agent presentation tool: agents draft slides over MCP, humans finish them in a local web editor.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yansfil/presentation-king.git"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

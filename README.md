@@ -6,6 +6,10 @@ A BYO-agent presentation tool for developers who make slides with coding agents 
 Your agent writes the deck over MCP; you finish it by hand in a local web editor — drag, snap, restyle — without typing another prompt.
 Free, open source, no built-in AI: the reasoning always comes from the agent subscription you already pay for.
 
+![The editor: slide sidebar, canvas with snap-guided editing, token-scoped inspector, and the agent prompt bar](docs/screenshots/editor.png)
+
+> **Status:** pre-release — not on npm yet. Everything below works today when run from source; see [INSTALL.md](INSTALL.md). Once published, the `npx presentation-king …` commands become the real interface.
+
 ## Why
 
 - Stop describing pixel nudges in prose ("move that box left… no, the other box").
@@ -14,7 +18,7 @@ Free, open source, no built-in AI: the reasoning always comes from the agent sub
 
 ## Quick start
 
-> 로컬 설치·MCP 등록·스킬/훅 설치의 전체 가이드는 [INSTALL.md](INSTALL.md) 참조.
+> Full guide for running from source, MCP registration, and the Claude Code skill/hook: [INSTALL.md](INSTALL.md).
 
 ```sh
 # 1. Create a deck (pick one of three design sets)
@@ -84,6 +88,8 @@ Three built-in sets — `minimal-light`, `dark-tech`, `bold-business` — each w
 Decks reference tokens (`token:accent`, style `heading-1`), so switching themes restyles every slide without moving a single element.
 Raw hex values remain available as an escape hatch.
 
+![A slide from an agent-drafted deck in the dark-tech set](docs/screenshots/agent-deck-dark-tech.png)
+
 ## User guides (2 layers)
 
 - Global: `~/.presentation-king/guide.md` — rules for all your presentations
@@ -110,4 +116,4 @@ pnpm test:e2e         # Playwright
 
 Monorepo: `packages/schema` (scene graph, validator, ops, history, diff) · `packages/design-sets` · `packages/renderer` (single renderer for editor = export = PDF) · `packages/server` (deck server + MCP) · `packages/editor` (React) · `packages/cli`.
 
-MIT license.
+[MIT](LICENSE).
