@@ -138,3 +138,29 @@ describe('PDF export (R10/AC10)', () => {
     expect(slideCount).toBe(deck.slides.length);
   }, 120_000);
 });
+
+describe('sample deck visual sanity (R6: no overflowing text out of the box)', () => {
+  test('init sample decks have zero text overflow in every design set', async () => {
+    const { buildSampleDeck } = await import('../../src/sample-deck.js');
+    const { renderPrintDocument } = await import('@presentation-king/renderer');
+    for (const setId of ['minimal-light', 'dark-tech', 'bold-business']) {
+      const deck = buildSampleDeck(setId, 'Overflow check');
+      const html = renderPrintDocument(deck as never, { assetBase: './' });
+      const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+      try {
+        await page.setContent(html, { waitUntil: 'networkidle' });
+        const overflows = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.pk-text')]
+            .filter(
+              (n) =>
+                n.scrollHeight > n.clientHeight + 2 || n.scrollWidth > n.clientWidth + 2,
+            )
+            .map((n) => `${n.dataset.elId}: ${n.innerText.slice(0, 30)}`),
+        );
+        expect(overflows, `design set ${setId}`).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    }
+  }, 60_000);
+});

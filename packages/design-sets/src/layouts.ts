@@ -10,8 +10,9 @@ export const LAYOUTS: Record<string, LayoutTemplate> = {
     name: 'Title',
     description: 'Opening slide: big title, subtitle, presenter line.',
     slots: [
-      { name: 'title', type: 'text', x: 120, y: 240, w: 1040, h: 140, styleToken: 'display' },
-      { name: 'subtitle', type: 'text', x: 120, y: 400, w: 1040, h: 60, styleToken: 'body-large' },
+      // display is 88px / 1.05 line-height — two lines need ~190px.
+      { name: 'title', type: 'text', x: 120, y: 220, w: 1040, h: 200, styleToken: 'display' },
+      { name: 'subtitle', type: 'text', x: 120, y: 440, w: 1040, h: 80, styleToken: 'body-large' },
       { name: 'byline', type: 'text', x: 120, y: 600, w: 1040, h: 40, styleToken: 'caption' },
     ],
   },
