@@ -25,6 +25,13 @@ export default function Topbar({
       <div className="font-semibold text-sm" data-testid="deck-title">
         {deck.meta.title || 'Untitled'}
       </div>
+      <span
+        data-testid="save-indicator"
+        className={`text-[11px] ${editor.saving ? 'text-ui-warn' : 'text-ui-text-dim'}`}
+        title="Every change is saved to deck.json automatically"
+      >
+        {editor.saving ? '● Saving…' : '✓ Saved'}
+      </span>
       {issues.length > 0 && (
         <span
           data-testid="issues-badge"

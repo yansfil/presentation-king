@@ -46,6 +46,8 @@ interface EditorState {
   viewMode: ViewMode;
   diffView: DiffViewState | null;
   toasts: Toast[];
+  /** True while an edit is being persisted to the deck server. */
+  saving: boolean;
 
   currentSlide: EditorSlide | null;
   setCurrentSlideId(id: string): void;
@@ -80,6 +82,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [viewMode, setViewMode] = useState<ViewMode>('edit');
   const [diffView, setDiffView] = useState<DiffViewState | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [pendingWrites, setPendingWrites] = useState(0);
   const currentSlideRef = useRef<string | null>(null);
   currentSlideRef.current = currentSlideId;
   const diffViewRef = useRef<DiffViewState | null>(null);
@@ -138,6 +141,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     async (ops: Op[], label?: string) => {
       if (ops.length === 0) return true;
       if (blockedByPreview()) return false;
+      setPendingWrites((n) => n + 1);
       try {
         await api.applyOps(ops, label);
         await refresh();
@@ -145,6 +149,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       } catch (err) {
         toast(err instanceof Error ? err.message : String(err), 'error');
         return false;
+      } finally {
+        setPendingWrites((n) => n - 1);
       }
     },
     [refresh, toast, blockedByPreview],
@@ -152,16 +158,26 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   const undo = useCallback(async () => {
     if (blockedByPreview()) return;
-    const result = await api.undo();
-    if (!result.ok && result.skippedReason) toast(result.skippedReason);
-    await refresh();
+    setPendingWrites((n) => n + 1);
+    try {
+      const result = await api.undo();
+      if (!result.ok && result.skippedReason) toast(result.skippedReason);
+      await refresh();
+    } finally {
+      setPendingWrites((n) => n - 1);
+    }
   }, [refresh, toast, blockedByPreview]);
 
   const redo = useCallback(async () => {
     if (blockedByPreview()) return;
-    const result = await api.redo();
-    if (!result.ok && result.skippedReason) toast(result.skippedReason);
-    await refresh();
+    setPendingWrites((n) => n + 1);
+    try {
+      const result = await api.redo();
+      if (!result.ok && result.skippedReason) toast(result.skippedReason);
+      await refresh();
+    } finally {
+      setPendingWrites((n) => n - 1);
+    }
   }, [refresh, toast, blockedByPreview]);
 
   const setPin = useCallback(
@@ -187,6 +203,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       viewMode,
       diffView,
       toasts,
+      saving: pendingWrites > 0,
       currentSlide,
       setCurrentSlideId: (id) => {
         setCurrentSlideId(id);
@@ -212,6 +229,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     viewMode,
     diffView,
     toasts,
+    pendingWrites,
     applyOps,
     undo,
     redo,

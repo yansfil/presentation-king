@@ -49,7 +49,9 @@ export default function SlideSidebar() {
   };
 
   const removeSlide = (slide: EditorSlide) => {
-    void applyOps([{ type: 'remove_slide', slideId: slide.id }], 'Delete slide');
+    void applyOps([{ type: 'remove_slide', slideId: slide.id }], 'Delete slide').then(
+      (ok) => ok && editor.toast('슬라이드를 삭제했어요 — Undo(↺)로 되돌릴 수 있어요'),
+    );
   };
 
   const onDrop = (to: number) => {

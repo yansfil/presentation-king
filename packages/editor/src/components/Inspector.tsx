@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   isBrokenElement,
   newElementId,
@@ -24,6 +24,52 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 const BTN =
   'rounded-ui-sm border border-ui-border bg-ui-panel-2 px-2 py-1 text-xs text-ui-text hover:border-ui-accent';
+
+/**
+ * Numeric field that edits a local draft and commits on Enter/blur, so the
+ * element doesn't jump around while the user is still typing (R4-02).
+ */
+function NumberField({
+  value,
+  onCommit,
+  testid,
+}: {
+  value: number;
+  onCommit: (n: number) => void;
+  testid: string;
+}) {
+  const [draft, setDraft] = useState(String(value));
+  const [focused, setFocused] = useState(false);
+  useEffect(() => {
+    if (!focused) setDraft(String(value));
+  }, [value, focused]);
+  const commit = () => {
+    setFocused(false);
+    const n = Number(draft);
+    if (Number.isFinite(n) && n !== value) onCommit(n);
+    else setDraft(String(value));
+  };
+  return (
+    <input
+      data-testid={testid}
+      type="number"
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+      onFocus={() => setFocused(true)}
+      onBlur={commit}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+        if (e.key === 'Escape') {
+          setDraft(String(value));
+          setFocused(false);
+          (e.target as HTMLInputElement).blur();
+        }
+        e.stopPropagation();
+      }}
+      className="w-full min-w-0 rounded-ui-sm border border-ui-border bg-ui-panel-2 px-1 py-0.5 text-xs text-ui-text"
+    />
+  );
+}
 
 function ColorPicker({
   value,
@@ -72,6 +118,10 @@ export default function Inspector() {
   const { deck, currentSlide, selectedIds, applyOps, designSets } = editor;
   const fileInput = useRef<HTMLInputElement>(null);
   const [imageUrl, setImageUrl] = useState('');
+  // Positions inserted moments ago: the deck refresh may not have landed
+  // yet when a second rapid click arrives, so `elements` alone can't see
+  // the first insert (double-click race).
+  const recentInsertsRef = useRef<{ x: number; y: number }[]>([]);
 
   if (!deck || !currentSlide) return <div className="w-64 shrink-0 border-l border-ui-border bg-ui-panel" />;
 
@@ -103,10 +153,26 @@ export default function Inspector() {
   };
 
   const addElement = (element: DeckElement) => {
+    // Cascade away from any element sitting at exactly the same spot so a
+    // double-clicked Insert button doesn't create an invisible duplicate.
+    let { x, y } = element;
+    const occupied = (px: number, py: number) =>
+      elements.some((e) => e.x === px && e.y === py) ||
+      recentInsertsRef.current.some((e) => e.x === px && e.y === py);
+    while (occupied(x, y)) {
+      x += 16;
+      y += 16;
+    }
+    const marker = { x, y };
+    recentInsertsRef.current.push(marker);
+    setTimeout(() => {
+      recentInsertsRef.current = recentInsertsRef.current.filter((m) => m !== marker);
+    }, 2000);
+    const placed = { ...element, x, y };
     void applyOps(
-      [{ type: 'add_element', slideId: currentSlide.id, element: element as never }],
+      [{ type: 'add_element', slideId: currentSlide.id, element: placed as never }],
       'Add element',
-    ).then((ok) => ok && editor.setSelectedIds([element.id]));
+    ).then((ok) => ok && editor.setSelectedIds([placed.id]));
   };
 
   const addText = () =>
@@ -261,6 +327,16 @@ export default function Inspector() {
 
       {selected.length === 0 && (
         <Section title="Slide">
+          {elements.length > 0 && (
+            <button
+              className={BTN}
+              data-testid="select-all"
+              title="Select every element on this slide (Cmd+A)"
+              onClick={() => editor.setSelectedIds(elements.map((e) => e.id))}
+            >
+              Select all elements ({elements.length})
+            </button>
+          )}
           <label className="text-[11px] text-ui-text-dim">Speaker notes</label>
           <textarea
             data-testid="slide-notes"
@@ -294,18 +370,56 @@ export default function Inspector() {
 
       {selected.length > 0 && (
         <Section title={`Selection (${selected.length})`}>
+          <div className="flex flex-wrap gap-1">
+            <button
+              className={BTN}
+              data-testid="el-duplicate"
+              title="Duplicate selection (Cmd+D)"
+              onClick={() => {
+                const copies = selected.map((el) => ({
+                  ...structuredClone(el),
+                  id: newElementId(),
+                  x: el.x + 16,
+                  y: el.y + 16,
+                }));
+                void applyOps(
+                  copies.map((element) => ({
+                    type: 'add_element',
+                    slideId: currentSlide.id,
+                    element: element as never,
+                  })),
+                  'Duplicate',
+                ).then((ok) => ok && editor.setSelectedIds(copies.map((c) => c.id)));
+              }}
+            >
+              ⧉ Duplicate
+            </button>
+            <button
+              className={`${BTN} hover:border-ui-danger hover:text-ui-danger`}
+              data-testid="el-delete"
+              title="Delete selection (Delete)"
+              onClick={() => {
+                const ops: Op[] = selected.map((el) => ({
+                  type: 'remove_element',
+                  slideId: currentSlide.id,
+                  elementId: el.id,
+                }));
+                editor.setSelectedIds([]);
+                void applyOps(ops, 'Delete');
+              }}
+            >
+              ✕ Delete
+            </button>
+          </div>
           {single && (
             <div className="grid grid-cols-2 gap-1.5">
               {(['x', 'y', 'w', 'h'] as const).map((k) => (
                 <label key={k} className="flex items-center gap-1 text-[11px] text-ui-text-dim">
                   {k.toUpperCase()}
-                  <input
-                    data-testid={`pos-${k}`}
-                    type="number"
+                  <NumberField
+                    testid={`pos-${k}`}
                     value={Math.round(single[k])}
-                    onChange={(e) => {
-                      const raw = Number(e.target.value);
-                      if (!Number.isFinite(raw)) return;
+                    onCommit={(raw) => {
                       if (k === 'w' || k === 'h') {
                         // Sizes must stay >= 1 (schema rule) — clamp instead
                         // of letting the server reject the edit.
@@ -320,7 +434,6 @@ export default function Inspector() {
                         patchSelected({ [k]: next[k] }, 'Set position');
                       }
                     }}
-                    className="w-full min-w-0 rounded-ui-sm border border-ui-border bg-ui-panel-2 px-1 py-0.5 text-xs text-ui-text"
                   />
                 </label>
               ))}

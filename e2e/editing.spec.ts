@@ -202,6 +202,7 @@ test('regression: W/H inputs clamp to >= 1 instead of erroring', async ({ page }
   await clickElement(page, third);
   const hInput = page.getByTestId('pos-h');
   await hInput.fill('0');
+  await hInput.press('Enter');
   await expectElement(page, 'el-third', (el) => el.h === 1, 'height clamped to 1');
   await expect(page.getByTestId('toast-error')).toHaveCount(0);
   await page.request.post('/api/ops', {
@@ -414,4 +415,93 @@ test('undo lanes: Cmd+Z reverts human edit only; checkpoint restore reverts agen
   const restore = page.locator('[data-testid^="checkpoint-restore-"]').first();
   await restore.click();
   await expectElement(page, 'el-title', (el) => el.y === titleBefore.y);
+});
+
+test('R4-01: element duplicate/delete buttons and select-all work mouse-only', async ({
+  page,
+}) => {
+  const third = findElement(await getDeck(page), 'el-third');
+  await clickElement(page, third);
+  const before = (await getDeck(page)).slides[0]!.elements.length;
+
+  await page.getByTestId('el-duplicate').click();
+  await expect
+    .poll(async () => (await getDeck(page)).slides[0]!.elements.length)
+    .toBe(before + 1);
+  // Selection moved to the copy.
+  await expect(page.getByTestId('selection-box-el-third')).not.toBeVisible();
+
+  await page.getByTestId('el-delete').click();
+  await expect
+    .poll(async () => (await getDeck(page)).slides[0]!.elements.length)
+    .toBe(before);
+
+  // Select-all button (empty selection state) selects every element.
+  const elCount = (await getDeck(page)).slides[0]!.elements.length;
+  await page.getByTestId('select-all').click();
+  await expect(page.locator('[data-testid^="selection-box-"]')).toHaveCount(elCount);
+  await page.keyboard.press('Escape');
+});
+
+test('R4-02: position fields commit on Enter, not per keystroke', async ({ page }) => {
+  await page.getByTestId('slide-thumb-sl-one').click();
+  const note = findElement(await getDeck(page), 'el-note');
+  await clickElement(page, note);
+  const xInput = page.getByTestId('pos-x');
+  await xInput.fill('777');
+  // Not committed yet: the deck value must be unchanged while typing.
+  await page.waitForTimeout(600);
+  expect(findElement(await getDeck(page), 'el-note').x).toBe(note.x);
+  await xInput.press('Enter');
+  await expectElement(page, 'el-note', (el) => el.x === 777, 'commit on Enter');
+  await page.request.post('/api/ops', {
+    data: {
+      ops: [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-note', patch: { x: note.x } }],
+    },
+  });
+});
+
+test('R4-03: text overflowing its box shows an editor-only warning badge', async ({ page }) => {
+  const title = findElement(await getDeck(page), 'el-title');
+  await page.request.post('/api/ops', {
+    data: {
+      ops: [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-title', patch: { w: 60, h: 24 } }],
+    },
+  });
+  await expect(page.getByTestId('overflow-badge-el-title')).toBeVisible();
+  await page.request.post('/api/ops', {
+    data: {
+      ops: [
+        { type: 'update_element', slideId: 'sl-one', elementId: 'el-title', patch: { w: title.w, h: title.h } },
+      ],
+    },
+  });
+  await expect(page.getByTestId('overflow-badge-el-title')).not.toBeVisible();
+});
+
+test('R4-04: save indicator reports saved state after edits', async ({ page }) => {
+  await expect(page.getByTestId('save-indicator')).toHaveText('✓ Saved');
+  const note = findElement(await getDeck(page), 'el-note');
+  await clickElement(page, note);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByTestId('save-indicator')).toHaveText('✓ Saved');
+});
+
+test('R4-06: double-clicking an Insert button never stacks duplicates exactly', async ({
+  page,
+}) => {
+  const before = (await getDeck(page)).slides[0]!.elements.length;
+  await page.getByTestId('add-text').dblclick();
+  await expect
+    .poll(async () => (await getDeck(page)).slides[0]!.elements.length)
+    .toBe(before + 2);
+  const d = await getDeck(page);
+  const added = d.slides[0]!.elements.slice(-2);
+  expect(added[0]!.x === added[1]!.x && added[0]!.y === added[1]!.y).toBe(false);
+  // Clean up both.
+  await page.request.post('/api/ops', {
+    data: {
+      ops: added.map((e) => ({ type: 'remove_element', slideId: 'sl-one', elementId: e.id })),
+    },
+  });
 });

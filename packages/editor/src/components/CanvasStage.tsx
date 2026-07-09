@@ -63,6 +63,8 @@ export default function CanvasStage() {
   const [drag, setDrag] = useState<DragState | null>(null);
   const [guides, setGuides] = useState<SnapGuide[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
+  /** Text elements whose content spills past their box (editor-only warning). */
+  const [overflowIds, setOverflowIds] = useState<string[]>([]);
   const dragRef = useRef<DragState | null>(null);
   dragRef.current = drag;
   /** Pending arrow-key nudge, accumulated locally and committed once idle. */
@@ -183,6 +185,21 @@ export default function CanvasStage() {
     }
     return Promise.resolve();
   }, [clearPreview, applyOps, elements]);
+
+  // Editor-only warning: flag text that spills past its box so a user who
+  // shrank a box too far notices before presenting/exporting (R4-03).
+  useLayoutEffect(() => {
+    const ids: string[] = [];
+    stageRef.current
+      ?.querySelectorAll<HTMLElement>('[data-testid="slide-render"] .pk-text')
+      .forEach((node) => {
+        if (node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 2) {
+          const id = node.getAttribute('data-el-id');
+          if (id) ids.push(id);
+        }
+      });
+    setOverflowIds((prev) => (prev.join('|') === ids.join('|') ? prev : ids));
+  }, [slideHtml]);
 
   // If the element being edited was deleted externally (agent op, another
   // tab), drop the editing state so the canvas doesn't freeze (R2-01).
@@ -644,6 +661,25 @@ export default function CanvasStage() {
                 style={{ left: el.x - 3, top: el.y - 3, width: el.w + 6, height: el.h + 6 }}
               />
             ))}
+            {!diffView?.showBefore &&
+              overflowIds.map((id) => {
+                const el = elements.find((x) => x.id === id);
+                if (!el) return null;
+                return (
+                  <div
+                    key={`ovf-${id}`}
+                    data-testid={`overflow-badge-${id}`}
+                    title="텍스트가 상자를 넘칩니다 — 상자를 키우거나 글자 크기를 줄이세요"
+                    className="pointer-events-none absolute"
+                    style={{ left: el.x, top: el.y, width: el.w, height: el.h }}
+                  >
+                    <div className="absolute inset-0 border border-dashed border-ui-warn/80" />
+                    <div className="absolute -top-0.5 left-0 -translate-y-full rounded bg-ui-warn px-1 text-[10px] font-semibold text-black">
+                      overflow
+                    </div>
+                  </div>
+                );
+              })}
             {selected.map((el) => (
               <div
                 key={el.id}
