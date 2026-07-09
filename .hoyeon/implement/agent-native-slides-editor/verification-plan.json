@@ -1,0 +1,559 @@
+{
+  "schema": "hoyeon.prd-implement.verification-plan.v1",
+  "status": "ready",
+  "generatedAt": "2026-07-09T06:42:41.879Z",
+  "prdPath": ".hoyeon/prd/agent-native-slides-editor/prd.md",
+  "prdSha256": "cb886a5217afeed8c15a60d866eaf80fa1d9d5b1479c2726a4516d05bcfcf969",
+  "verificationContractHash": "ad5c0fb59015773e2acd66a0a954fb7d2301c367f3db8f16c72d6779856ba240",
+  "statePath": ".hoyeon/implement/agent-native-slides-editor/state.json",
+  "environment": {
+    "packageManager": null,
+    "packageScripts": [],
+    "browserTool": "chromux",
+    "serverStrategy": "no dev server script detected",
+    "serviceStrategy": "use repo-local dev/test commands; ask if services are required",
+    "dbStrategy": "no DB surface detected"
+  },
+  "checks": [
+    {
+      "id": "VP1",
+      "verificationId": "V1",
+      "level": "General",
+      "source": "verification_matrix",
+      "category": "command",
+      "tool": "verify-run",
+      "command": "pnpm build && pnpm typecheck && pnpm lint",
+      "target": null,
+      "covers": {
+        "requirements": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        "acceptanceCriteria": [],
+        "tasks": []
+      },
+      "artifactKinds": [
+        "command-log"
+      ],
+      "passCriteria": "모두 exit 0",
+      "requiredForDone": true,
+      "canBeBlocked": false,
+      "testMode": "build/static",
+      "testModeContract": {
+        "id": "TM1",
+        "mode": "build/static",
+        "normalizedMode": "build-static",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "covers": "타입체크/빌드/린트 리포 건강",
+        "humanDecision": "none"
+      },
+      "contract": {
+        "mode": "build/static",
+        "covers": "R1-R12",
+        "method": "`pnpm build && pnpm typecheck && pnpm lint`",
+        "artifact": "command-log",
+        "passCriteria": "모두 exit 0",
+        "environment": "local shell (Node 20+, pnpm)",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "canBeBlockedRaw": "no",
+        "safeProbe": "",
+        "liveProof": "",
+        "sideEffect": "",
+        "sensitiveDataPolicy": ""
+      },
+      "contractHash": "28783d450fc7da46aac84ef3deb637cc838602fe58ae4b6547c113eb1e3889d9",
+      "status": "planned",
+      "notes": []
+    },
+    {
+      "id": "VP2",
+      "verificationId": "V2",
+      "level": "General",
+      "source": "verification_matrix",
+      "category": "automated",
+      "tool": "verify-run",
+      "command": "pnpm test:schema",
+      "target": null,
+      "covers": {
+        "requirements": [
+          "R1"
+        ],
+        "acceptanceCriteria": [
+          "AC1",
+          "AC2"
+        ],
+        "tasks": []
+      },
+      "artifactKinds": [
+        "command-log"
+      ],
+      "passCriteria": "exit 0, 유효/위반 케이스 각각 1개 이상 포함",
+      "requiredForDone": true,
+      "canBeBlocked": false,
+      "testMode": "automated behavior",
+      "testModeContract": {
+        "id": "TM2",
+        "mode": "automated behavior",
+        "normalizedMode": "automated-behavior",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "covers": "스키마, ops/히스토리, MCP, export의 회귀",
+        "humanDecision": "none"
+      },
+      "contract": {
+        "mode": "automated behavior",
+        "covers": "R1, AC1, AC2(토큰 참조 규칙)",
+        "method": "`pnpm test:schema` (vitest - 검증기 유효/위반 픽스처)",
+        "artifact": "command-log",
+        "passCriteria": "exit 0, 유효/위반 케이스 각각 1개 이상 포함",
+        "environment": "local shell",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "canBeBlockedRaw": "no",
+        "safeProbe": "",
+        "liveProof": "",
+        "sideEffect": "",
+        "sensitiveDataPolicy": ""
+      },
+      "contractHash": "f5f510222e9cfe80b77db5b03e5fadd3cbf63df8bbfe449785e94691f7976eca",
+      "status": "planned",
+      "notes": []
+    },
+    {
+      "id": "VP3",
+      "verificationId": "V3",
+      "level": "General",
+      "source": "verification_matrix",
+      "category": "automated",
+      "tool": "verify-run",
+      "command": "pnpm test:history",
+      "target": null,
+      "covers": {
+        "requirements": [
+          "R4",
+          "R14"
+        ],
+        "acceptanceCriteria": [
+          "AC4",
+          "AC6",
+          "AC14"
+        ],
+        "tasks": []
+      },
+      "artifactKinds": [
+        "command-log"
+      ],
+      "passCriteria": "exit 0, AC4·AC6·AC14 분류 시나리오 테스트 존재",
+      "requiredForDone": true,
+      "canBeBlocked": false,
+      "testMode": "automated behavior",
+      "testModeContract": {
+        "id": "TM2",
+        "mode": "automated behavior",
+        "normalizedMode": "automated-behavior",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "covers": "스키마, ops/히스토리, MCP, export의 회귀",
+        "humanDecision": "none"
+      },
+      "contract": {
+        "mode": "automated behavior",
+        "covers": "R4, R14, AC4, AC6, AC14(계산)",
+        "method": "`pnpm test:history` (vitest - 이벤트 로그/undo 레인/체크포인트/다이제스트/diff 계산 단위 테스트)",
+        "artifact": "command-log",
+        "passCriteria": "exit 0, AC4·AC6·AC14 분류 시나리오 테스트 존재",
+        "environment": "local shell",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "canBeBlockedRaw": "no",
+        "safeProbe": "",
+        "liveProof": "",
+        "sideEffect": "",
+        "sensitiveDataPolicy": ""
+      },
+      "contractHash": "342c9ffa2756c5f85ebdc5214772c94c9d3386e438400379710fb16d7cba5bf3",
+      "status": "planned",
+      "notes": []
+    },
+    {
+      "id": "VP4",
+      "verificationId": "V4",
+      "level": "General",
+      "source": "verification_matrix",
+      "category": "automated",
+      "tool": "verify-run",
+      "command": "pnpm test:mcp",
+      "target": null,
+      "covers": {
+        "requirements": [
+          "R5",
+          "R6",
+          "R7",
+          "R13"
+        ],
+        "acceptanceCriteria": [
+          "AC5",
+          "AC6",
+          "AC7",
+          "AC8",
+          "AC13"
+        ],
+        "tasks": []
+      },
+      "artifactKinds": [
+        "command-log"
+      ],
+      "passCriteria": "exit 0, AC5 거부·AC13 왕복 케이스 포함",
+      "requiredForDone": true,
+      "canBeBlocked": false,
+      "testMode": "automated behavior",
+      "testModeContract": {
+        "id": "TM2",
+        "mode": "automated behavior",
+        "normalizedMode": "automated-behavior",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "covers": "스키마, ops/히스토리, MCP, export의 회귀",
+        "humanDecision": "none"
+      },
+      "contract": {
+        "mode": "automated behavior",
+        "covers": "R5-R7, R13, AC5, AC6, AC7, AC8, AC13",
+        "method": "`pnpm test:mcp` (데크 서버+MCP 통합 테스트 - 블라스트 반경 거부, 선택/가이드 노출, 다이제스트 소비, wait_for_prompt 왕복/타임아웃)",
+        "artifact": "command-log",
+        "passCriteria": "exit 0, AC5 거부·AC13 왕복 케이스 포함",
+        "environment": "local shell (헤드리스 데크 서버 자동 기동)",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "canBeBlockedRaw": "no",
+        "safeProbe": "",
+        "liveProof": "",
+        "sideEffect": "",
+        "sensitiveDataPolicy": ""
+      },
+      "contractHash": "73cfe202b044af57f389e550f956a057149d75145ae20053b0a97487e99368d9",
+      "status": "planned",
+      "notes": []
+    },
+    {
+      "id": "VP5",
+      "verificationId": "V5",
+      "level": "General",
+      "source": "verification_matrix",
+      "category": "browser",
+      "tool": "chromux",
+      "command": null,
+      "target": "browser target URL must be supplied",
+      "covers": {
+        "requirements": [
+          "R3",
+          "R11",
+          "R14"
+        ],
+        "acceptanceCriteria": [
+          "AC2",
+          "AC3",
+          "AC11",
+          "AC14"
+        ],
+        "tasks": []
+      },
+      "artifactKinds": [
+        "screenshot",
+        "console-log"
+      ],
+      "passCriteria": "exit 0, 편집 12종 중 핵심 플로우·테마 전환·재생/발표자 보기·diff 뷰 통과",
+      "requiredForDone": true,
+      "canBeBlocked": false,
+      "testMode": "browser/runtime",
+      "testModeContract": {
+        "id": "TM3",
+        "mode": "browser/runtime",
+        "normalizedMode": "browser-runtime",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "covers": "에디터 핵심 편집 플로우와 재생/발표자 보기",
+        "humanDecision": "최종 UX 손맛 판단은 사람"
+      },
+      "contract": {
+        "mode": "browser/runtime",
+        "covers": "R3, R11, R14, AC2(전환 UI), AC3, AC11, AC14(UI)",
+        "method": "`pnpm dev`로 에디터 기동(기본 http://localhost:5173) 후 `pnpm test:e2e` (Playwright)",
+        "artifact": "playwright-report + 스크린샷",
+        "passCriteria": "exit 0, 편집 12종 중 핵심 플로우·테마 전환·재생/발표자 보기·diff 뷰 통과",
+        "environment": "local shell + Chromium (Playwright가 dev 서버 자동 기동 허용)",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "canBeBlockedRaw": "no",
+        "safeProbe": "",
+        "liveProof": "",
+        "sideEffect": "",
+        "sensitiveDataPolicy": ""
+      },
+      "contractHash": "267b9ca6f9be03234a5b43fe9d7d121b35c205da97db524fe0ba7f44d02b22e2",
+      "status": "planned",
+      "notes": [
+        "No package.json dev script detected; target URL/server startup must be supplied before runtime QA."
+      ]
+    },
+    {
+      "id": "VP6",
+      "verificationId": "V6",
+      "level": "General",
+      "source": "verification_matrix",
+      "category": "automated",
+      "tool": "verify-run",
+      "command": "pnpm test:export",
+      "target": null,
+      "covers": {
+        "requirements": [
+          "R9",
+          "R10"
+        ],
+        "acceptanceCriteria": [
+          "AC9",
+          "AC10"
+        ],
+        "tasks": []
+      },
+      "artifactKinds": [
+        "command-log"
+      ],
+      "passCriteria": "exit 0",
+      "requiredForDone": true,
+      "canBeBlocked": false,
+      "testMode": "automated behavior",
+      "testModeContract": {
+        "id": "TM2",
+        "mode": "automated behavior",
+        "normalizedMode": "automated-behavior",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "covers": "스키마, ops/히스토리, MCP, export의 회귀",
+        "humanDecision": "none"
+      },
+      "contract": {
+        "mode": "automated behavior",
+        "covers": "R9, R10, AC9, AC10",
+        "method": "`pnpm test:export` (export 번들 외부요청 0 검사, PDF 페이지 수 = 슬라이드 수, 이미지 로컬라이즈)",
+        "artifact": "command-log + 번들/PDF 산출물",
+        "passCriteria": "exit 0",
+        "environment": "local shell + Chromium(PDF)",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "canBeBlockedRaw": "no",
+        "safeProbe": "",
+        "liveProof": "",
+        "sideEffect": "",
+        "sensitiveDataPolicy": ""
+      },
+      "contractHash": "9aa7cd343550c5bde3dea4f4bb29055728f6a2d6a01a2773690160ed410a8a70",
+      "status": "planned",
+      "notes": []
+    },
+    {
+      "id": "VP7",
+      "verificationId": "V7",
+      "level": "General",
+      "source": "verification_matrix",
+      "category": "automated",
+      "tool": "verify-run",
+      "command": "pnpm test:hook",
+      "target": null,
+      "covers": {
+        "requirements": [
+          "R12"
+        ],
+        "acceptanceCriteria": [
+          "AC12"
+        ],
+        "tasks": []
+      },
+      "artifactKinds": [
+        "command-log"
+      ],
+      "passCriteria": "exit 0, 요약 텍스트 출력 확인",
+      "requiredForDone": true,
+      "canBeBlocked": false,
+      "testMode": "automated behavior",
+      "testModeContract": {
+        "id": "TM2",
+        "mode": "automated behavior",
+        "normalizedMode": "automated-behavior",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "covers": "스키마, ops/히스토리, MCP, export의 회귀",
+        "humanDecision": "none"
+      },
+      "contract": {
+        "mode": "automated behavior",
+        "covers": "R12, AC12",
+        "method": "`pnpm test:hook` (hook 스니펫 스크립트를 픽스처 다이제스트로 단독 실행)",
+        "artifact": "command-log",
+        "passCriteria": "exit 0, 요약 텍스트 출력 확인",
+        "environment": "local shell",
+        "requiredForDone": true,
+        "requiredForDoneRaw": "yes",
+        "canBeBlocked": false,
+        "canBeBlockedRaw": "no",
+        "safeProbe": "",
+        "liveProof": "",
+        "sideEffect": "",
+        "sensitiveDataPolicy": ""
+      },
+      "contractHash": "73f425553ee3141e5ab2c9b2c0622d56ea2895066b584f914d07e1aa70d4b791",
+      "status": "planned",
+      "notes": []
+    }
+  ],
+  "coverage": {
+    "AC1": {
+      "title": "스키마 위반 deck.json(잘못된 타입/좌표/누락 ID/미지 토큰)에 검증기가 위치 특정 오류를 반환하고, 유효 파일은 통과한다. 위반 파일을 열면 에디터가 깨진 요소 표시 상태로 렌더링된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP2"
+      ],
+      "status": "covered"
+    },
+    "AC2": {
+      "title": "`init`에서 3종 셋을 선택할 수 있고, 생성된 샘플 덱은 토큰 참조만 사용하며, 테마 전환 시 요소 좌표/레이아웃은 유지된 채 색/타이포만 바뀐다. html-embed 요소는 \"테마 미적용\"으로 표시된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP2",
+        "VP5"
+      ],
+      "status": "covered"
+    },
+    "AC3": {
+      "title": "편집 기능 1~7, 9, 10이 에디터에서 마우스/키보드로 수행되고, 각 편집이 deck.json 파일에 반영된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP5"
+      ],
+      "status": "covered"
+    },
+    "AC4": {
+      "title": "Cmd+Z는 직전 사람 편집만 되돌리고 에이전트 변경에는 영향을 주지 않으며, 에이전트 변경은 체크포인트 목록에서 선택 복원으로 되돌려진다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP3"
+      ],
+      "status": "covered"
+    },
+    "AC5": {
+      "title": "핀 선택이 있는 상태에서 핀 밖 요소를 대상으로 한 apply_ops는 거부되어 오류를 반환하고 덱은 변하지 않는다. 핀이 없으면 덱 전체 ops가 허용된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP4"
+      ],
+      "status": "covered"
+    },
+    "AC6": {
+      "title": "사람이 편집한 뒤 에이전트가 다이제스트를 조회하면 마지막 체크포인트 이후의 변경 요약(요소 ID, 변경 종류)을 받고, 소비 후 재조회하면 빈 결과를 받는다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP3",
+        "VP4"
+      ],
+      "status": "covered"
+    },
+    "AC7": {
+      "title": "에디터에서 핀한 선택(요소/페이지)과 메모가 get_selection 응답에 그대로 나타난다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP4"
+      ],
+      "status": "covered"
+    },
+    "AC8": {
+      "title": "get_guidelines 응답에 전역 가이드 + 덱 가이드 + 현재 디자인 셋의 에이전트 지침이 병합되어 반환된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP4"
+      ],
+      "status": "covered"
+    },
+    "AC9": {
+      "title": "외부 URL 이미지를 (에디터 또는 apply_ops로) 삽입하면 `assets/`로 다운로드되고 deck.json 참조가 상대경로로 저장된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP6"
+      ],
+      "status": "covered"
+    },
+    "AC10": {
+      "title": "export된 정적 번들은 오프라인(외부 네트워크 요청 0)에서 렌더되고, PDF는 슬라이드 수와 동일한 페이지로 생성된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP6"
+      ],
+      "status": "covered"
+    },
+    "AC11": {
+      "title": "재생 모드가 풀스크린+키보드 넘김으로 동작하고, 발표자 보기에 노트와 다음 슬라이드가 표시된다.",
+      "requirements": [],
+      "coveredBy": [
+        "VP5"
+      ],
+      "status": "covered"
+    },
+    "AC12": {
+      "title": "hook 스니펫을 설치하면 미소비 다이제스트가 있을 때 세션 시작 시 요약 텍스트가 주입된다 (스니펫 스크립트 단독 실행으로 검증 가능).",
+      "requirements": [],
+      "coveredBy": [
+        "VP7"
+      ],
+      "status": "covered"
+    },
+    "AC13": {
+      "title": "에이전트가 wait_for_prompt를 호출하고 대기 중일 때 웹 에디터에서 프롬프트를 입력하면, 도구가 해당 텍스트와 핀 선택 정보를 반환한다. 입력이 없으면 정의된 타임아웃 후 \"no prompt\" 응답으...",
+      "requirements": [],
+      "coveredBy": [
+        "VP4"
+      ],
+      "status": "covered"
+    },
+    "AC14": {
+      "title": "에이전트가 apply_ops로 변경을 만들면 해당 체크포인트의 diff 뷰에 변경 요소 목록이 나타나고, 캔버스에서 변경 요소가 하이라이트되며, 이전 상태 미리보기 토글이 동작한다. diff 계산 함수는 요소 ...",
+      "requirements": [],
+      "coveredBy": [
+        "VP3",
+        "VP5"
+      ],
+      "status": "covered"
+    }
+  },
+  "gaps": [
+    {
+      "severity": "warning",
+      "code": "browser-server-missing",
+      "item": "environment",
+      "message": "Browser QA is required but no obvious app startup was detected (no dev/start/serve/preview script or docker-compose); confirm a startup command before browser verification"
+    }
+  ]
+}

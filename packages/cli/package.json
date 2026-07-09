@@ -1,0 +1,34 @@
+{
+  "name": "presentation-king",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "BYO-Agent presentation tool: agents draft slides over MCP, humans finish them in a local web editor.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "presentation-king": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "hooks"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@presentation-king/design-sets": "workspace:*",
+    "@presentation-king/renderer": "workspace:*",
+    "@presentation-king/schema": "workspace:*",
+    "@presentation-king/server": "workspace:*",
+    "playwright": "^1.53.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1"
+  }
+}

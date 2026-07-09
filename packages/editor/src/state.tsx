@@ -1,0 +1,208 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import type {
+  DeckIssue,
+  EditorDeck,
+  EditorSlide,
+  Op,
+  PinnedSelection,
+} from '@presentation-king/schema';
+import type { DesignSet } from '@presentation-king/design-sets';
+import { api, connectWs, type DeckPayload } from './api';
+
+export interface Toast {
+  id: number;
+  kind: 'info' | 'error';
+  text: string;
+}
+
+export type ViewMode = 'edit' | 'play';
+
+export interface DiffViewState {
+  rangeId: string;
+  showBefore: boolean;
+  changedElementIds: string[];
+  changedSlideIds: string[];
+  beforeDeck: EditorDeck | null;
+}
+
+interface EditorState {
+  deck: EditorDeck | null;
+  issues: DeckIssue[];
+  revision: number;
+  designSets: DesignSet[];
+  currentSlideId: string | null;
+  selectedIds: string[];
+  pin: PinnedSelection | null;
+  agentWaiting: boolean;
+  viewMode: ViewMode;
+  diffView: DiffViewState | null;
+  toasts: Toast[];
+
+  currentSlide: EditorSlide | null;
+  setCurrentSlideId(id: string): void;
+  setSelectedIds(ids: string[]): void;
+  applyOps(ops: Op[], label?: string): Promise<boolean>;
+  undo(): Promise<void>;
+  redo(): Promise<void>;
+  setPin(pin: PinnedSelection | null): Promise<void>;
+  setViewMode(mode: ViewMode): void;
+  setDiffView(state: DiffViewState | null): void;
+  toast(text: string, kind?: 'info' | 'error'): void;
+  refresh(): Promise<void>;
+}
+
+const Ctx = createContext<EditorState | null>(null);
+
+export function useEditor(): EditorState {
+  const value = useContext(Ctx);
+  if (!value) throw new Error('useEditor outside provider');
+  return value;
+}
+
+let toastCounter = 0;
+
+export function EditorProvider({ children }: { children: ReactNode }) {
+  const [payload, setPayload] = useState<DeckPayload | null>(null);
+  const [designSets, setDesignSets] = useState<DesignSet[]>([]);
+  const [currentSlideId, setCurrentSlideId] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [pin, setPinState] = useState<PinnedSelection | null>(null);
+  const [agentWaiting, setAgentWaiting] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>('edit');
+  const [diffView, setDiffView] = useState<DiffViewState | null>(null);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const currentSlideRef = useRef<string | null>(null);
+  currentSlideRef.current = currentSlideId;
+
+  const toast = useCallback((text: string, kind: 'info' | 'error' = 'info') => {
+    const id = ++toastCounter;
+    setToasts((prev) => [...prev, { id, kind, text }]);
+    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 4000);
+  }, []);
+
+  const refresh = useCallback(async () => {
+    const next = await api.deck();
+    setPayload(next);
+    const slides = next.deck.slides;
+    if (slides.length > 0 && !slides.some((s) => s.id === currentSlideRef.current)) {
+      setCurrentSlideId(slides[0]!.id);
+    }
+    if (slides.length === 0) setCurrentSlideId(null);
+  }, []);
+
+  const refreshSelection = useCallback(async () => {
+    const sel = await api.selection();
+    setPinState(sel.pin);
+    setAgentWaiting(sel.agentWaiting);
+  }, []);
+
+  useEffect(() => {
+    refresh().catch((err: Error) => toast(`Failed to load deck: ${err.message}`, 'error'));
+    refreshSelection().catch(() => undefined);
+    api
+      .designSets()
+      .then((r) => setDesignSets(r.sets))
+      .catch(() => undefined);
+    const disconnect = connectWs((event) => {
+      if (event.type === 'deck') refresh().catch(() => undefined);
+      if (event.type === 'selection' || event.type === 'prompt-state') {
+        refreshSelection().catch(() => undefined);
+      }
+    });
+    return disconnect;
+  }, [refresh, refreshSelection, toast]);
+
+  const applyOps = useCallback(
+    async (ops: Op[], label?: string) => {
+      if (ops.length === 0) return true;
+      try {
+        await api.applyOps(ops, label);
+        await refresh();
+        return true;
+      } catch (err) {
+        toast(err instanceof Error ? err.message : String(err), 'error');
+        return false;
+      }
+    },
+    [refresh, toast],
+  );
+
+  const undo = useCallback(async () => {
+    const result = await api.undo();
+    if (!result.ok && result.skippedReason) toast(result.skippedReason);
+    await refresh();
+  }, [refresh, toast]);
+
+  const redo = useCallback(async () => {
+    const result = await api.redo();
+    if (!result.ok && result.skippedReason) toast(result.skippedReason);
+    await refresh();
+  }, [refresh, toast]);
+
+  const setPin = useCallback(
+    async (next: PinnedSelection | null) => {
+      await api.setPin(next);
+      setPinState(next);
+    },
+    [],
+  );
+
+  const value = useMemo<EditorState>(() => {
+    const deck = payload?.deck ?? null;
+    const currentSlide = deck?.slides.find((s) => s.id === currentSlideId) ?? null;
+    return {
+      deck,
+      issues: payload?.issues ?? [],
+      revision: payload?.revision ?? 0,
+      designSets,
+      currentSlideId,
+      selectedIds,
+      pin,
+      agentWaiting,
+      viewMode,
+      diffView,
+      toasts,
+      currentSlide,
+      setCurrentSlideId: (id) => {
+        setCurrentSlideId(id);
+        setSelectedIds([]);
+      },
+      setSelectedIds,
+      applyOps,
+      undo,
+      redo,
+      setPin,
+      setViewMode,
+      setDiffView,
+      toast,
+      refresh,
+    };
+  }, [
+    payload,
+    designSets,
+    currentSlideId,
+    selectedIds,
+    pin,
+    agentWaiting,
+    viewMode,
+    diffView,
+    toasts,
+    applyOps,
+    undo,
+    redo,
+    setPin,
+    toast,
+    refresh,
+  ]);
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

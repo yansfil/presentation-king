@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "presentation-king — v1 walkthrough",
+    "designSet": "dark-tech"
+  },
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "slides": [
+    {
+      "id": "sl-title",
+      "name": "Title",
+      "notes": "Open with the one-liner. Pause after \"finish.\"",
+      "layout": "title",
+      "elements": [
+        {
+          "id": "el-t-kicker",
+          "x": 120,
+          "y": 170,
+          "w": 1040,
+          "h": 36,
+          "type": "text",
+          "text": "PRESENTATION-KING · V1",
+          "style": {
+            "token": "label"
+          }
+        },
+        {
+          "id": "el-t-title",
+          "x": 120,
+          "y": 230,
+          "w": 1040,
+          "h": 210,
+          "type": "text",
+          "text": "Agents draft.\nYou finish.",
+          "style": {
+            "token": "display"
+          }
+        },
+        {
+          "id": "el-t-sub",
+          "x": 120,
+          "y": 470,
+          "w": 900,
+          "h": 80,
+          "type": "text",
+          "text": "A local slide editor for decks your coding agent writes over MCP.",
+          "style": {
+            "token": "body-large"
+          }
+        },
+        {
+          "id": "el-t-byline",
+          "x": 120,
+          "y": 620,
+          "w": 700,
+          "h": 36,
+          "type": "text",
+          "text": "v1 walkthrough · dark tech set",
+          "style": {
+            "token": "caption"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sl-problem",
+      "name": "Problem",
+      "notes": "The pain: prose-driven pixel pushing.",
+      "layout": "content",
+      "elements": [
+        {
+          "id": "el-p-h",
+          "x": 80,
+          "y": 60,
+          "w": 1120,
+          "h": 80,
+          "type": "text",
+          "text": "Editing slides through chat is miserable",
+          "style": {
+            "token": "heading-2"
+          }
+        },
+        {
+          "id": "el-p-card",
+          "x": 80,
+          "y": 190,
+          "w": 1120,
+          "h": 300,
+          "type": "shape",
+          "shape": "rect",
+          "fill": "token:surface",
+          "radius": 8
+        },
+        {
+          "id": "el-p-quote",
+          "x": 130,
+          "y": 240,
+          "w": 1020,
+          "h": 200,
+          "type": "text",
+          "text": "\"Move that box left. No, the other box.\nA bit more. Now the title overlaps — undo. UNDO.\"",
+          "style": {
+            "token": "quote"
+          }
+        },
+        {
+          "id": "el-p-cap",
+          "x": 80,
+          "y": 540,
+          "w": 1120,
+          "h": 60,
+          "type": "text",
+          "text": "Every deck iteration burns tokens and patience on pixel nudges.",
+          "style": {
+            "token": "body"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sl-loop",
+      "name": "The loop",
+      "notes": "Left: agent lane. Right: human lane.",
+      "layout": "two-column",
+      "elements": [
+        {
+          "id": "el-l-h",
+          "x": 80,
+          "y": 60,
+          "w": 1120,
+          "h": 80,
+          "type": "text",
+          "text": "Two lanes, one deck",
+          "style": {
+            "token": "heading-2"
+          }
+        },
+        {
+          "id": "el-l-left",
+          "x": 80,
+          "y": 180,
+          "w": 540,
+          "h": 440,
+          "type": "shape",
+          "shape": "rect",
+          "fill": "token:surface",
+          "radius": 8
+        },
+        {
+          "id": "el-l-lh",
+          "x": 120,
+          "y": 220,
+          "w": 460,
+          "h": 44,
+          "type": "text",
+          "text": "Your agent",
+          "style": {
+            "token": "heading-3"
+          }
+        },
+        {
+          "id": "el-l-lb",
+          "x": 120,
+          "y": 290,
+          "w": 460,
+          "h": 290,
+          "type": "text",
+          "text": "Writes deck.json over MCP\n\napply_ops → atomic checkpoints\n\nReads your manual edits as a digest before touching anything",
+          "style": {
+            "token": "body"
+          }
+        },
+        {
+          "id": "el-l-right",
+          "x": 660,
+          "y": 180,
+          "w": 540,
+          "h": 440,
+          "type": "shape",
+          "shape": "rect",
+          "fill": "token:surface",
+          "radius": 8
+        },
+        {
+          "id": "el-l-rh",
+          "x": 700,
+          "y": 220,
+          "w": 460,
+          "h": 44,
+          "type": "text",
+          "text": "You",
+          "style": {
+            "token": "heading-3"
+          }
+        },
+        {
+          "id": "el-l-rb",
+          "x": 700,
+          "y": 290,
+          "w": 460,
+          "h": 290,
+          "type": "text",
+          "text": "Drag, snap, restyle in the editor\n\nCmd+Z only undoes your edits\n\nPin a selection — the agent cannot write outside it",
+          "style": {
+            "token": "body"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sl-blast",
+      "name": "Blast radius",
+      "notes": "The core guarantee — this is why MCP is the primary path.",
+      "layout": "section",
+      "elements": [
+        {
+          "id": "el-b-kicker",
+          "x": 120,
+          "y": 250,
+          "w": 1040,
+          "h": 36,
+          "type": "text",
+          "text": "THE GUARANTEE",
+          "style": {
+            "token": "label"
+          }
+        },
+        {
+          "id": "el-b-h",
+          "x": 120,
+          "y": 310,
+          "w": 1040,
+          "h": 140,
+          "type": "text",
+          "text": "Pinned means untouchable",
+          "style": {
+            "token": "heading-1"
+          }
+        },
+        {
+          "id": "el-b-b",
+          "x": 120,
+          "y": 470,
+          "w": 1000,
+          "h": 80,
+          "type": "text",
+          "text": "apply_ops outside your pinned selection is rejected at write time — the deck does not change.",
+          "style": {
+            "token": "body-large"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sl-data",
+      "name": "Surface",
+      "notes": "Feature surface at a glance. Table is html-embed — cell edits go through the agent.",
+      "layout": "full-bleed-data",
+      "elements": [
+        {
+          "id": "el-d-h",
+          "x": 80,
+          "y": 40,
+          "w": 1120,
+          "h": 60,
+          "type": "text",
+          "text": "v1 surface",
+          "style": {
+            "token": "heading-3"
+          }
+        },
+        {
+          "id": "el-d-table",
+          "x": 80,
+          "y": 130,
+          "w": 1120,
+          "h": 520,
+          "type": "html-embed",
+          "html": "<table style=\"width:100%;border-collapse:collapse;font-family:SF Mono,Menlo,monospace;font-size:20px;color:#e6edf3\"><thead><tr style=\"color:#22d3ee;text-align:left\"><th style=\"padding:14px;border-bottom:1px solid #2d333c\">Surface</th><th style=\"padding:14px;border-bottom:1px solid #2d333c\">You get</th></tr></thead><tbody><tr><td style=\"padding:14px;border-bottom:1px solid #21262e\">Editor</td><td style=\"padding:14px;border-bottom:1px solid #21262e\">12 editing features, snap guides, two undo lanes</td></tr><tr><td style=\"padding:14px;border-bottom:1px solid #21262e\">MCP</td><td style=\"padding:14px;border-bottom:1px solid #21262e\">9 tools incl. wait_for_prompt and change digest</td></tr><tr><td style=\"padding:14px;border-bottom:1px solid #21262e\">Design</td><td style=\"padding:14px;border-bottom:1px solid #21262e\">3 sets × 4 layers, theme switch preserves layout</td></tr><tr><td style=\"padding:14px\">Export</td><td style=\"padding:14px\">Offline static bundle + pixel-identical PDF</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "id": "sl-close",
+      "name": "Close",
+      "notes": "Call to action: npx presentation-king init",
+      "layout": "quote",
+      "elements": [
+        {
+          "id": "el-c-q",
+          "x": 160,
+          "y": 240,
+          "w": 960,
+          "h": 160,
+          "type": "text",
+          "text": "\"Stop describing pixel nudges in prose.\"",
+          "style": {
+            "token": "quote",
+            "align": "center"
+          }
+        },
+        {
+          "id": "el-c-cta",
+          "x": 160,
+          "y": 460,
+          "w": 960,
+          "h": 50,
+          "type": "text",
+          "text": "npx presentation-king init my-talk",
+          "style": {
+            "token": "code",
+            "align": "center"
+          }
+        }
+      ]
+    }
+  ]
+}

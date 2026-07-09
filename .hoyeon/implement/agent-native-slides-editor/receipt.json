@@ -1,0 +1,2065 @@
+{
+  "schema": "hoyeon.prd-implement.receipt.v1",
+  "status": "complete",
+  "summary": "agent-native-slides-editor v1 완료: TS 모노레포 6패키지(schema/design-sets/renderer/server+MCP/editor/cli). deck.json 씬그래프+검증기, 단일 렌더러(에디터=번들=PDF), 단일 데크 서버+단일 쓰기 큐, MCP 주경로 9도구+블라스트 반경 쓰기 시점 강제, 사람/에이전트 undo 레인 분리, 다이제스트, 디자인 셋 3종×4층+테마 전환, 편집 12종+diff 뷰+대기 모드, CLI init/serve/export, 에셋 로컬라이즈, 정적 번들(외부요청 0)+PDF, hook 스니펫+SKILL/README. V1~V7 전부 pass(66 자동 테스트+18 E2E), AC1~AC14 met, 충실도 리뷰+적대적 리뷰 pass. H1~H4 사람 게이트는 열림(샘플 덱 준비됨)",
+  "verifiedAt": "2026-07-09T07:56:00.655Z",
+  "reviewProfile": {
+    "profile": "high-risk",
+    "source": "auto",
+    "reason": "risk keywords found in PRD structure, tasks, ACs, or verification"
+  },
+  "counts": {
+    "executionOpen": 0,
+    "tasksOpen": 0,
+    "acOpen": 0,
+    "verificationOpen": 0,
+    "totalOpen": 0,
+    "blocked": {
+      "execution": 0,
+      "tasks": 0,
+      "acceptanceCriteria": 0,
+      "verification": 0,
+      "requiredVerification": 0
+    },
+    "requiredVerificationNotPassed": 0
+  },
+  "delivery": {
+    "schema": "hoyeon.delivery.v1",
+    "mode": "local",
+    "branch": "prd/agent-native-slides-editor",
+    "baseBranch": "master",
+    "prTemplate": null,
+    "ci": {
+      "watch": false,
+      "maxFixAttempts": 2
+    },
+    "staging": {
+      "include": [],
+      "exclude": []
+    },
+    "worktree": {
+      "enabled": false,
+      "path": "/Users/hoyeonlee/projects/presenation-king.worktrees/prd-agent-native-slides-editor",
+      "root": "/Users/hoyeonlee/projects/presenation-king.worktrees",
+      "link": [],
+      "copy": [],
+      "setup": [],
+      "current": false,
+      "skipped": false,
+      "preparation": null
+    },
+    "configPath": null,
+    "initializedAt": "2026-07-09T06:42:32.435Z"
+  },
+  "worktreeSnapshot": {
+    "capturedAt": "2026-07-09T07:56:00.678Z",
+    "headSha": null,
+    "statusHash": "051f44c8",
+    "entryCount": 93,
+    "entries": [
+      {
+        "status": "??",
+        "path": ".gitignore",
+        "originalPath": null,
+        "sha256": "cbc341979242cba1611756bc0717b61c46d92c990620c69c338758fb4b497cdb",
+        "bytes": 101
+      },
+      {
+        "status": "??",
+        "path": ".hoyeon/intake/agent-native-slides-editor/prd-handoff.md",
+        "originalPath": null,
+        "sha256": "27de717479194fe8e1f96ebd2146ff6051be62cd3bd46e462ac8ae68a2798b64",
+        "bytes": 10459
+      },
+      {
+        "status": "??",
+        "path": ".hoyeon/intake/agent-native-slides-editor/qa-log.md",
+        "originalPath": null,
+        "sha256": "cad8ccea685493e8e896f7ee8907140f9d2514f6a72810143779fc249e7f62c6",
+        "bytes": 14254
+      },
+      {
+        "status": "??",
+        "path": ".hoyeon/prd/agent-native-slides-editor/prd.md",
+        "originalPath": null,
+        "sha256": "cb886a5217afeed8c15a60d866eaf80fa1d9d5b1479c2726a4516d05bcfcf969",
+        "bytes": 25236
+      },
+      {
+        "status": "??",
+        "path": "agent/SKILL.md",
+        "originalPath": null,
+        "sha256": "e236928a6fb6358c637bea08850697793ff2776e12458f3e87d79594d5bd33c7",
+        "bytes": 5177
+      },
+      {
+        "status": "??",
+        "path": "agent/test/hook.test.ts",
+        "originalPath": null,
+        "sha256": "7613eb7602272524eba544a4ab42498b06143bafa6885b9ce9400d820b03c725",
+        "bytes": 2829
+      },
+      {
+        "status": "??",
+        "path": "e2e/.deck-run/deck.json",
+        "originalPath": null,
+        "sha256": "2066533ec394d7b7d160f62c48d928f3a93ec79a4ada4269ac280f007351256c",
+        "bytes": 3370
+      },
+      {
+        "status": "??",
+        "path": "e2e/.deck-run/guide.md",
+        "originalPath": null,
+        "sha256": "d6ad8ae94de710104d4525d9d3cc29b615b91e7f8e2e6ee1ba23af9c38fbeaf4",
+        "bytes": 44
+      },
+      {
+        "status": "??",
+        "path": "e2e/editing.spec.ts",
+        "originalPath": null,
+        "sha256": "648756962f0e3a72d2d0d9163d8ca87c84c051c744ecc6e6234f3032d23460b7",
+        "bytes": 10733
+      },
+      {
+        "status": "??",
+        "path": "e2e/fixtures/deck.json",
+        "originalPath": null,
+        "sha256": "b8a2149bd4634a4ce427929d2ddd398701a13905ddb743980c458f25e05845da",
+        "bytes": 2671
+      },
+      {
+        "status": "??",
+        "path": "e2e/helpers.ts",
+        "originalPath": null,
+        "sha256": "acec1cf8bcef8e619fca9e73e1a3ed87963aaa16e11b820277969b407355f851",
+        "bytes": 3196
+      },
+      {
+        "status": "??",
+        "path": "e2e/prepare-deck.mjs",
+        "originalPath": null,
+        "sha256": "d04ffb5f805d91f0cb25d94af3011480e8fd4cfad93e8f702443467a2a943b96",
+        "bytes": 518
+      },
+      {
+        "status": "??",
+        "path": "e2e/smoke.spec.ts",
+        "originalPath": null,
+        "sha256": "07083a26ec33dc998ae6b7b4e51ed967165820b839aa32581e26d20da853dc62",
+        "bytes": 208
+      },
+      {
+        "status": "??",
+        "path": "e2e/theme-play-diff.spec.ts",
+        "originalPath": null,
+        "sha256": "ce468eb627eadbf08db3c64db841e2d2af0be2532fbac730b86f7c69cf7d236a",
+        "bytes": 6838
+      },
+      {
+        "status": "??",
+        "path": "eslint.config.js",
+        "originalPath": null,
+        "sha256": "6921833925fe767ba1821b0509e645a33b02566af4147841d5d57f2955cfc789",
+        "bytes": 793
+      },
+      {
+        "status": "??",
+        "path": "examples/agent-generated-deck/deck.json",
+        "originalPath": null,
+        "sha256": "01ed63cba995c17c0d5c2d7346a37d03f749c04f8419bedce76146a3cfdea8b9",
+        "bytes": 8489
+      },
+      {
+        "status": "??",
+        "path": "examples/agent-generated-deck/guide.md",
+        "originalPath": null,
+        "sha256": "56bd1d69f33d6a29c80158ed86a3195ec595149690d9ce9be5c920aedc96d1e7",
+        "bytes": 148
+      },
+      {
+        "status": "??",
+        "path": "examples/sample-deck/deck.json",
+        "originalPath": null,
+        "sha256": "9927aee5c3dc04990b18de4006638b3bc6c3939265eaf95295ac8a59ff5a6a4e",
+        "bytes": 5111
+      },
+      {
+        "status": "??",
+        "path": "package.json",
+        "originalPath": null,
+        "sha256": "bed4bba2f3974b001e4a186e5584de48cadba734284655af39a139aa7eeb4537",
+        "bytes": 893
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/hooks/inject-digest.mjs",
+        "originalPath": null,
+        "sha256": "161a54b21bb9110e281ce007be734fde522ae8731ace886e51078b2878d9f53e",
+        "bytes": 1459
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/package.json",
+        "originalPath": null,
+        "sha256": "e0090f246e2f543436b3141ba368a40081762f8fe31fa83a18f40a68d91652c0",
+        "bytes": 840
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/src/bin.ts",
+        "originalPath": null,
+        "sha256": "62b21a53504d80a672445dcd9ef058af9087aefd2aad1b371c02d63489a40ad6",
+        "bytes": 3465
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/src/export.ts",
+        "originalPath": null,
+        "sha256": "2ccfdbcbc2d7e43a4bddec98493e8cf98cc0367f5bda74f0ccfcafaf0b3057cb",
+        "bytes": 2844
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/src/index.ts",
+        "originalPath": null,
+        "sha256": "f8ae33bffba91f1daf64187bb6fb00ed8a2cfb5553ab4c4bb4f57fa1fcabe0dc",
+        "bytes": 216
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/src/init.ts",
+        "originalPath": null,
+        "sha256": "d41a7694de346c3aba6047e6619694ece93fd8ccee235838bf2eb2679c202da2",
+        "bytes": 2658
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/src/sample-deck.ts",
+        "originalPath": null,
+        "sha256": "d8ca56dfdd27499f678847993f48187ed77e31e9c0bb96043afbf07e6b15116a",
+        "bytes": 3038
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/src/serve.ts",
+        "originalPath": null,
+        "sha256": "777a40d92e22285248f0d3f5a85819dd6340526996c897183d6bb33baaa4c322",
+        "bytes": 2253
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/test/export/export.test.ts",
+        "originalPath": null,
+        "sha256": "7b74785132f93cf7a1d67bd18b0ebc4816128758d138c792e84a4c1ee4b0d34e",
+        "bytes": 5488
+      },
+      {
+        "status": "??",
+        "path": "packages/cli/tsconfig.json",
+        "originalPath": null,
+        "sha256": "de13c968b4221a080e618f284deec4a2a1375eecf825b3e39defb57e12b420e1",
+        "bytes": 145
+      },
+      {
+        "status": "??",
+        "path": "packages/design-sets/package.json",
+        "originalPath": null,
+        "sha256": "ab6f41a3f1137d8b6eda31893e90dd8c919f056851bfdcff7df94151a552a410",
+        "bytes": 424
+      },
+      {
+        "status": "??",
+        "path": "packages/design-sets/src/index.ts",
+        "originalPath": null,
+        "sha256": "5a8fbfddd4ea5d9cf682a93edac595ed5c369d3cfd019355f4d08fa1170aca24",
+        "bytes": 115
+      },
+      {
+        "status": "??",
+        "path": "packages/design-sets/src/layouts.ts",
+        "originalPath": null,
+        "sha256": "0cf97e565df4a3c00db084724da57b407194f468dbec139132cc0c1dab8aa6f9",
+        "bytes": 2804
+      },
+      {
+        "status": "??",
+        "path": "packages/design-sets/src/resolve.ts",
+        "originalPath": null,
+        "sha256": "3539758b1c0c66d26881870692294b3071939c34bc8205a4bfa11525788c70eb",
+        "bytes": 2627
+      },
+      {
+        "status": "??",
+        "path": "packages/design-sets/src/sets.ts",
+        "originalPath": null,
+        "sha256": "5597f1df9012c4625a1315dd1ed6e5179d36a9c8b76658686f25a09e14d00e6f",
+        "bytes": 9194
+      },
+      {
+        "status": "??",
+        "path": "packages/design-sets/src/types.ts",
+        "originalPath": null,
+        "sha256": "b59dbea45337238d57e53a0ae1991aca5dab0ee386b6030fdc91d60a3056d705",
+        "bytes": 1766
+      },
+      {
+        "status": "??",
+        "path": "packages/design-sets/tsconfig.json",
+        "originalPath": null,
+        "sha256": "de13c968b4221a080e618f284deec4a2a1375eecf825b3e39defb57e12b420e1",
+        "bytes": 145
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/index.html",
+        "originalPath": null,
+        "sha256": "b09f23c87fe51467f102fc2d2d87a0dc61b46d0a0734d7b4e10862e3a3469071",
+        "bytes": 304
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/package.json",
+        "originalPath": null,
+        "sha256": "55d4c90d7a250596276c94a67273de6f7d9c8d2a054de45effb1123f089fa0bf",
+        "bytes": 682
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/api.ts",
+        "originalPath": null,
+        "sha256": "a90d88af2c1db809e5f64e0851d0bdc8410cbc7a5c729fedd21ae36dd4e16941",
+        "bytes": 3682
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/App.tsx",
+        "originalPath": null,
+        "sha256": "c4cad35288b74915172f0ec1fdc7eb46670ff28b8ef9a255f4da69371abf71ba",
+        "bytes": 2385
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/CanvasStage.tsx",
+        "originalPath": null,
+        "sha256": "2d4e42c9ace116d99821b786a6427a039b9216940b4b5fd38109f22d3a7aaf7d",
+        "bytes": 20805
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/Inspector.tsx",
+        "originalPath": null,
+        "sha256": "72f0c8477c0cbc828ffa6929709a40d99d0d19dadfba36a4e94b50e5bdc6879d",
+        "bytes": 17275
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/Panels.tsx",
+        "originalPath": null,
+        "sha256": "df73cf432a803bfcc50dfd7772262a5cd6ec654f10d5c90d886403a944b011e8",
+        "bytes": 8066
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/PlayMode.tsx",
+        "originalPath": null,
+        "sha256": "ec3500bfb5678df1363a4933f4121f9e5ed39f00ac5b1df48f261f4ee76e4c78",
+        "bytes": 3446
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/PresenterView.tsx",
+        "originalPath": null,
+        "sha256": "bdbbae28879efc8a2f0d935aa5789d7d55d1f64986e422f059642bf38abc3ef0",
+        "bytes": 4474
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/PromptBar.tsx",
+        "originalPath": null,
+        "sha256": "dd4503b5f13b8e42dbae137497d33342c6d17cde4ebcb96eb13839c6bd4efefe",
+        "bytes": 5077
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/SlideSidebar.tsx",
+        "originalPath": null,
+        "sha256": "18e4235bf7fe1161b6b15915e7bd8e00e934de45f2ebf7f7342cb352dbaebd34",
+        "bytes": 4554
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/components/Topbar.tsx",
+        "originalPath": null,
+        "sha256": "8b6f7f48943b8de4b47f7b5db54ca47dea7046001f7626e6eecf1b849e58706f",
+        "bytes": 3352
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/index.css",
+        "originalPath": null,
+        "sha256": "1b43f2b2e44e651adcb0d3ad635a01062fd8d39fc1d209bbccec6b8f4402c9bd",
+        "bytes": 789
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/main.tsx",
+        "originalPath": null,
+        "sha256": "8c9f8791b7df941efb1b1e10fdd916ca34d52ecc342f90e9c5bc742fc8628425",
+        "bytes": 231
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/snap.ts",
+        "originalPath": null,
+        "sha256": "6860d4291f659adfeb695de79f331c796e8172f953ff2bc53bb4b64d0751bb3a",
+        "bytes": 2380
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/src/state.tsx",
+        "originalPath": null,
+        "sha256": "a190b464395ef158baf91f4bbc7e69415347e37026cdd24e5e23aacdccb29f2c",
+        "bytes": 5650
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/tsconfig.json",
+        "originalPath": null,
+        "sha256": "2ad97996df1e6cef040ef753426ba8768f252a08b142a2a1b8272f3b22e3b16e",
+        "bytes": 314
+      },
+      {
+        "status": "??",
+        "path": "packages/editor/vite.config.ts",
+        "originalPath": null,
+        "sha256": "54ddfc586ac838ce6afcd3ccac1670b8db546d993c5a37181b24db352fcbe7be",
+        "bytes": 882
+      },
+      {
+        "status": "??",
+        "path": "packages/renderer/package.json",
+        "originalPath": null,
+        "sha256": "e1805f67e318a9153d3a50c6db82273406dcb52d8fa3f819f8d6d7c8ad616650",
+        "bytes": 474
+      },
+      {
+        "status": "??",
+        "path": "packages/renderer/src/document.ts",
+        "originalPath": null,
+        "sha256": "13bd95327b7f4691760d7397c28c1e35596df6e7641beb0a0180f8ed0e87c8c4",
+        "bytes": 4160
+      },
+      {
+        "status": "??",
+        "path": "packages/renderer/src/index.ts",
+        "originalPath": null,
+        "sha256": "ed0b6c4fcf0fdbb9f65ccd1f6dd57e98529a2ec5d275f729027c75b58ed80d59",
+        "bytes": 60
+      },
+      {
+        "status": "??",
+        "path": "packages/renderer/src/render.ts",
+        "originalPath": null,
+        "sha256": "1ee5e66d36afafd2fb4de5b9fba6cead1db9808df12bcd65702a972e31e5303e",
+        "bytes": 6724
+      },
+      {
+        "status": "??",
+        "path": "packages/renderer/tsconfig.json",
+        "originalPath": null,
+        "sha256": "72ffb922c6b19982bc079eb06ed09a37f44747e515ad15862599a4d2403bc776",
+        "bytes": 215
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/package.json",
+        "originalPath": null,
+        "sha256": "4674fea64459e1066432c215092de49e3ebe86249276e1ca2abb25c1d0c18aea",
+        "bytes": 393
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/src/diff.ts",
+        "originalPath": null,
+        "sha256": "e8d7b0260d05f32cac96a85d11b90dbd8093d379c528972713529c5b73fb6649",
+        "bytes": 6555
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/src/history.ts",
+        "originalPath": null,
+        "sha256": "52c7644c6d507c1578a696ce8ba2dd9c699d444297d8be237039f53d82f956d9",
+        "bytes": 11923
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/src/ids.ts",
+        "originalPath": null,
+        "sha256": "2a9f9b23c24b14d740c2489ceff092bb1476c6fbfa0e4f592a2b407b1745f103",
+        "bytes": 570
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/src/index.ts",
+        "originalPath": null,
+        "sha256": "e0b0299918f58a2eb16612ddf3c1d8efc24428f99c014eac04fa1f1273e6f043",
+        "bytes": 168
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/src/ops.ts",
+        "originalPath": null,
+        "sha256": "ee61479dd3d0bbdaddc6446ba8ab5a7d17ee933ad8bd7f547fdac6f006de6e0a",
+        "bytes": 11565
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/src/types.ts",
+        "originalPath": null,
+        "sha256": "83bab2c529940253b798cc05e334729a4e053f6afaed9b30f80c8d7fd5d37032",
+        "bytes": 3109
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/src/validate.ts",
+        "originalPath": null,
+        "sha256": "d18736991043ecc815d341df0401f6c967adac37aac39eaebc23819bf6425905",
+        "bytes": 12062
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/test/fixtures.ts",
+        "originalPath": null,
+        "sha256": "0ed990c7281edd721332ada3937ea743565d06f6101e64164a0a8d303591aef8",
+        "bytes": 1583
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/test/history/history.test.ts",
+        "originalPath": null,
+        "sha256": "7ceb8957eff7bb90a4d6d9692cdb05d73b85c6d6939b9c92007cb2f414ebd4de",
+        "bytes": 8428
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/test/schema/smoke.test.ts",
+        "originalPath": null,
+        "sha256": "fc140cba2da16e6434f9ae859a01474a9d1f45a690d58db07dbef0eb6dde4b3d",
+        "bytes": 220
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/test/schema/validator.test.ts",
+        "originalPath": null,
+        "sha256": "8fae029848c84cbf3c0817436c94b683f8c1a56b73c3723356470e629afe02ca",
+        "bytes": 4778
+      },
+      {
+        "status": "??",
+        "path": "packages/schema/tsconfig.json",
+        "originalPath": null,
+        "sha256": "1a9f0873fec04475a675b9b11b9402a9eca94c930c65a199019538b9f521b861",
+        "bytes": 137
+      },
+      {
+        "status": "??",
+        "path": "packages/server/package.json",
+        "originalPath": null,
+        "sha256": "0f51567fadfa976a0439e9522450ee7f211ea3e9c0babb9e45b2ffe9a157be20",
+        "bytes": 797
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/assets.ts",
+        "originalPath": null,
+        "sha256": "93e026105613e4b93b5e08da4edc0277fe4129819e678e4a69469e65a91bcbac",
+        "bytes": 2995
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/deck-server-bin.ts",
+        "originalPath": null,
+        "sha256": "9c511c894cfe7e709427803477c017828a007a0aa139f72712514937919b0c0e",
+        "bytes": 982
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/deck-store.ts",
+        "originalPath": null,
+        "sha256": "b261b8252a6c2c8db71c2b7218a2c3ca1e774ef1596ed4a1cfd5fd14fb336059",
+        "bytes": 12760
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/guidelines.ts",
+        "originalPath": null,
+        "sha256": "9545665c96ba233d71a1da434e0ed578f0c2aad7cc2fd6a4145c252dac1e475a",
+        "bytes": 2091
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/http.ts",
+        "originalPath": null,
+        "sha256": "c0378fe6871cc502611815f934d9d2d4692c872bb28a4b2441fedf36adb4d057",
+        "bytes": 9346
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/index.ts",
+        "originalPath": null,
+        "sha256": "06894d14f6ead5e32f88cc66b4ab422fe94f659439ee00035af1e928e593a049",
+        "bytes": 210
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/mcp-bin.ts",
+        "originalPath": null,
+        "sha256": "bc1b765bfa6063f845279f5153d63cb205280f61ba0bdb0dccbf29f4aefe61de",
+        "bytes": 1300
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/mcp.ts",
+        "originalPath": null,
+        "sha256": "affc1ae27329f01b41e3a5cbf91fa1d514df6594bd8659604fae9cdf74420bd5",
+        "bytes": 6066
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/screenshot.ts",
+        "originalPath": null,
+        "sha256": "84c062d635e2cb946a2f39f2da20b80d9cc572541b781006ceb35d5c8eca1544",
+        "bytes": 1614
+      },
+      {
+        "status": "??",
+        "path": "packages/server/src/server.ts",
+        "originalPath": null,
+        "sha256": "8bc32a55299c9c02d5458bb46d74381a5ea88cadc0e12874ba0bf5ab95929b29",
+        "bytes": 3532
+      },
+      {
+        "status": "??",
+        "path": "packages/server/test/mcp/mcp.test.ts",
+        "originalPath": null,
+        "sha256": "558b39e390354fc81c725ee6bff75389a48bcaea56d57bff748437321f2e5c31",
+        "bytes": 11083
+      },
+      {
+        "status": "??",
+        "path": "packages/server/tsconfig.json",
+        "originalPath": null,
+        "sha256": "51d4751aafc1547a477247217ac8ed8a8facf9650a82b27f13847814af2358e9",
+        "bytes": 193
+      },
+      {
+        "status": "??",
+        "path": "playwright.config.ts",
+        "originalPath": null,
+        "sha256": "0dab7d7224f40b51f21a0f6164b5382860612bdf0142d9d49659e0cf4946af32",
+        "bytes": 655
+      },
+      {
+        "status": "??",
+        "path": "pnpm-lock.yaml",
+        "originalPath": null,
+        "sha256": "69c08aa61101331de896445ebd2d82c81f131cee9b48689f55c26dbc96c2fad7",
+        "bytes": 123651
+      },
+      {
+        "status": "??",
+        "path": "pnpm-workspace.yaml",
+        "originalPath": null,
+        "sha256": "2a4b22e2df4a6f3fb3c355deea68a29820627a9379f0dd781a1409eeba90b40d",
+        "bytes": 125
+      },
+      {
+        "status": "??",
+        "path": "README.md",
+        "originalPath": null,
+        "sha256": "504e417b52bd321a3dda081a6b0b2f6ec481723f1fd47fb63c3342c93a98a584",
+        "bytes": 5454
+      },
+      {
+        "status": "??",
+        "path": "scripts/dev.ts",
+        "originalPath": null,
+        "sha256": "8a854790c660cf48b7c56277f7bb9e2d14e4f5e414ddccf5275493b656426147",
+        "bytes": 1795
+      },
+      {
+        "status": "??",
+        "path": "scripts/make-verification-deck.mjs",
+        "originalPath": null,
+        "sha256": "236487ef9f1fb064e78f4a488ad68284bf31bb48427f3ddca20bf69f562d6aa9",
+        "bytes": 7243
+      },
+      {
+        "status": "??",
+        "path": "tsconfig.base.json",
+        "originalPath": null,
+        "sha256": "dbd6b9a729974cd9194e3b70053e4b8296025ee9ed4ca76df491efbae32dc332",
+        "bytes": 411
+      },
+      {
+        "status": "??",
+        "path": "vitest.config.ts",
+        "originalPath": null,
+        "sha256": "048ff81251cda197cdbc7c1689eb28fa05f2397e7b0483f68ba0f4811f59e156",
+        "bytes": 686
+      }
+    ]
+  },
+  "executionPlan": {
+    "status": "ready",
+    "nodeCount": 14,
+    "openNodeCount": 0,
+    "blockingGapCount": 0,
+    "warningCount": 6,
+    "generatedAt": "2026-07-09T06:42:49.302Z"
+  },
+  "taskGraph": {
+    "status": "complete",
+    "nodeCount": 54,
+    "edgeCount": 222,
+    "openNodeCount": 0,
+    "blockingGapCount": 0,
+    "generatedAt": "2026-07-09T07:56:00.680Z"
+  },
+  "artifactCount": 35,
+  "requirementsFidelityReview": {
+    "status": "pass",
+    "summary": "의도/결정/구조 락/가드레일 전수 대조 PASS. V1~V7 Intent Checklist 전 항목 아티팩트 실증. 발견: 구간 핀 UI 미노출(minor), MCP 인프로세스 기동 수명(minor), D6 성능 봉투 미측정(후속 후보) — 모두 수용 수준",
+    "reportPath": ".hoyeon/implement/agent-native-slides-editor/review/requirements-fidelity-review.md",
+    "reportBytes": 11208,
+    "reportSha256": "699a2f83b2178dba54c1d683e67e4d5ce98f05b8ad56ae0fe1152a49ca640386",
+    "worktreeSnapshot": {
+      "capturedAt": "2026-07-09T07:49:43.940Z",
+      "headSha": null,
+      "statusHash": "051f44c8",
+      "entryCount": 93,
+      "entries": [
+        {
+          "status": "??",
+          "path": ".gitignore",
+          "originalPath": null,
+          "sha256": "cbc341979242cba1611756bc0717b61c46d92c990620c69c338758fb4b497cdb",
+          "bytes": 101
+        },
+        {
+          "status": "??",
+          "path": ".hoyeon/intake/agent-native-slides-editor/prd-handoff.md",
+          "originalPath": null,
+          "sha256": "27de717479194fe8e1f96ebd2146ff6051be62cd3bd46e462ac8ae68a2798b64",
+          "bytes": 10459
+        },
+        {
+          "status": "??",
+          "path": ".hoyeon/intake/agent-native-slides-editor/qa-log.md",
+          "originalPath": null,
+          "sha256": "cad8ccea685493e8e896f7ee8907140f9d2514f6a72810143779fc249e7f62c6",
+          "bytes": 14254
+        },
+        {
+          "status": "??",
+          "path": ".hoyeon/prd/agent-native-slides-editor/prd.md",
+          "originalPath": null,
+          "sha256": "cb886a5217afeed8c15a60d866eaf80fa1d9d5b1479c2726a4516d05bcfcf969",
+          "bytes": 25236
+        },
+        {
+          "status": "??",
+          "path": "agent/SKILL.md",
+          "originalPath": null,
+          "sha256": "e236928a6fb6358c637bea08850697793ff2776e12458f3e87d79594d5bd33c7",
+          "bytes": 5177
+        },
+        {
+          "status": "??",
+          "path": "agent/test/hook.test.ts",
+          "originalPath": null,
+          "sha256": "7613eb7602272524eba544a4ab42498b06143bafa6885b9ce9400d820b03c725",
+          "bytes": 2829
+        },
+        {
+          "status": "??",
+          "path": "e2e/.deck-run/deck.json",
+          "originalPath": null,
+          "sha256": "2066533ec394d7b7d160f62c48d928f3a93ec79a4ada4269ac280f007351256c",
+          "bytes": 3370
+        },
+        {
+          "status": "??",
+          "path": "e2e/.deck-run/guide.md",
+          "originalPath": null,
+          "sha256": "d6ad8ae94de710104d4525d9d3cc29b615b91e7f8e2e6ee1ba23af9c38fbeaf4",
+          "bytes": 44
+        },
+        {
+          "status": "??",
+          "path": "e2e/editing.spec.ts",
+          "originalPath": null,
+          "sha256": "648756962f0e3a72d2d0d9163d8ca87c84c051c744ecc6e6234f3032d23460b7",
+          "bytes": 10733
+        },
+        {
+          "status": "??",
+          "path": "e2e/fixtures/deck.json",
+          "originalPath": null,
+          "sha256": "b8a2149bd4634a4ce427929d2ddd398701a13905ddb743980c458f25e05845da",
+          "bytes": 2671
+        },
+        {
+          "status": "??",
+          "path": "e2e/helpers.ts",
+          "originalPath": null,
+          "sha256": "acec1cf8bcef8e619fca9e73e1a3ed87963aaa16e11b820277969b407355f851",
+          "bytes": 3196
+        },
+        {
+          "status": "??",
+          "path": "e2e/prepare-deck.mjs",
+          "originalPath": null,
+          "sha256": "d04ffb5f805d91f0cb25d94af3011480e8fd4cfad93e8f702443467a2a943b96",
+          "bytes": 518
+        },
+        {
+          "status": "??",
+          "path": "e2e/smoke.spec.ts",
+          "originalPath": null,
+          "sha256": "07083a26ec33dc998ae6b7b4e51ed967165820b839aa32581e26d20da853dc62",
+          "bytes": 208
+        },
+        {
+          "status": "??",
+          "path": "e2e/theme-play-diff.spec.ts",
+          "originalPath": null,
+          "sha256": "ce468eb627eadbf08db3c64db841e2d2af0be2532fbac730b86f7c69cf7d236a",
+          "bytes": 6838
+        },
+        {
+          "status": "??",
+          "path": "eslint.config.js",
+          "originalPath": null,
+          "sha256": "6921833925fe767ba1821b0509e645a33b02566af4147841d5d57f2955cfc789",
+          "bytes": 793
+        },
+        {
+          "status": "??",
+          "path": "examples/agent-generated-deck/deck.json",
+          "originalPath": null,
+          "sha256": "01ed63cba995c17c0d5c2d7346a37d03f749c04f8419bedce76146a3cfdea8b9",
+          "bytes": 8489
+        },
+        {
+          "status": "??",
+          "path": "examples/agent-generated-deck/guide.md",
+          "originalPath": null,
+          "sha256": "56bd1d69f33d6a29c80158ed86a3195ec595149690d9ce9be5c920aedc96d1e7",
+          "bytes": 148
+        },
+        {
+          "status": "??",
+          "path": "examples/sample-deck/deck.json",
+          "originalPath": null,
+          "sha256": "9927aee5c3dc04990b18de4006638b3bc6c3939265eaf95295ac8a59ff5a6a4e",
+          "bytes": 5111
+        },
+        {
+          "status": "??",
+          "path": "package.json",
+          "originalPath": null,
+          "sha256": "bed4bba2f3974b001e4a186e5584de48cadba734284655af39a139aa7eeb4537",
+          "bytes": 893
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/hooks/inject-digest.mjs",
+          "originalPath": null,
+          "sha256": "161a54b21bb9110e281ce007be734fde522ae8731ace886e51078b2878d9f53e",
+          "bytes": 1459
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/package.json",
+          "originalPath": null,
+          "sha256": "e0090f246e2f543436b3141ba368a40081762f8fe31fa83a18f40a68d91652c0",
+          "bytes": 840
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/bin.ts",
+          "originalPath": null,
+          "sha256": "62b21a53504d80a672445dcd9ef058af9087aefd2aad1b371c02d63489a40ad6",
+          "bytes": 3465
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/export.ts",
+          "originalPath": null,
+          "sha256": "2ccfdbcbc2d7e43a4bddec98493e8cf98cc0367f5bda74f0ccfcafaf0b3057cb",
+          "bytes": 2844
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/index.ts",
+          "originalPath": null,
+          "sha256": "f8ae33bffba91f1daf64187bb6fb00ed8a2cfb5553ab4c4bb4f57fa1fcabe0dc",
+          "bytes": 216
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/init.ts",
+          "originalPath": null,
+          "sha256": "d41a7694de346c3aba6047e6619694ece93fd8ccee235838bf2eb2679c202da2",
+          "bytes": 2658
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/sample-deck.ts",
+          "originalPath": null,
+          "sha256": "d8ca56dfdd27499f678847993f48187ed77e31e9c0bb96043afbf07e6b15116a",
+          "bytes": 3038
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/serve.ts",
+          "originalPath": null,
+          "sha256": "777a40d92e22285248f0d3f5a85819dd6340526996c897183d6bb33baaa4c322",
+          "bytes": 2253
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/test/export/export.test.ts",
+          "originalPath": null,
+          "sha256": "7b74785132f93cf7a1d67bd18b0ebc4816128758d138c792e84a4c1ee4b0d34e",
+          "bytes": 5488
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/tsconfig.json",
+          "originalPath": null,
+          "sha256": "de13c968b4221a080e618f284deec4a2a1375eecf825b3e39defb57e12b420e1",
+          "bytes": 145
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/package.json",
+          "originalPath": null,
+          "sha256": "ab6f41a3f1137d8b6eda31893e90dd8c919f056851bfdcff7df94151a552a410",
+          "bytes": 424
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/index.ts",
+          "originalPath": null,
+          "sha256": "5a8fbfddd4ea5d9cf682a93edac595ed5c369d3cfd019355f4d08fa1170aca24",
+          "bytes": 115
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/layouts.ts",
+          "originalPath": null,
+          "sha256": "0cf97e565df4a3c00db084724da57b407194f468dbec139132cc0c1dab8aa6f9",
+          "bytes": 2804
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/resolve.ts",
+          "originalPath": null,
+          "sha256": "3539758b1c0c66d26881870692294b3071939c34bc8205a4bfa11525788c70eb",
+          "bytes": 2627
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/sets.ts",
+          "originalPath": null,
+          "sha256": "5597f1df9012c4625a1315dd1ed6e5179d36a9c8b76658686f25a09e14d00e6f",
+          "bytes": 9194
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/types.ts",
+          "originalPath": null,
+          "sha256": "b59dbea45337238d57e53a0ae1991aca5dab0ee386b6030fdc91d60a3056d705",
+          "bytes": 1766
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/tsconfig.json",
+          "originalPath": null,
+          "sha256": "de13c968b4221a080e618f284deec4a2a1375eecf825b3e39defb57e12b420e1",
+          "bytes": 145
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/index.html",
+          "originalPath": null,
+          "sha256": "b09f23c87fe51467f102fc2d2d87a0dc61b46d0a0734d7b4e10862e3a3469071",
+          "bytes": 304
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/package.json",
+          "originalPath": null,
+          "sha256": "55d4c90d7a250596276c94a67273de6f7d9c8d2a054de45effb1123f089fa0bf",
+          "bytes": 682
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/api.ts",
+          "originalPath": null,
+          "sha256": "a90d88af2c1db809e5f64e0851d0bdc8410cbc7a5c729fedd21ae36dd4e16941",
+          "bytes": 3682
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/App.tsx",
+          "originalPath": null,
+          "sha256": "c4cad35288b74915172f0ec1fdc7eb46670ff28b8ef9a255f4da69371abf71ba",
+          "bytes": 2385
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/CanvasStage.tsx",
+          "originalPath": null,
+          "sha256": "2d4e42c9ace116d99821b786a6427a039b9216940b4b5fd38109f22d3a7aaf7d",
+          "bytes": 20805
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/Inspector.tsx",
+          "originalPath": null,
+          "sha256": "72f0c8477c0cbc828ffa6929709a40d99d0d19dadfba36a4e94b50e5bdc6879d",
+          "bytes": 17275
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/Panels.tsx",
+          "originalPath": null,
+          "sha256": "df73cf432a803bfcc50dfd7772262a5cd6ec654f10d5c90d886403a944b011e8",
+          "bytes": 8066
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/PlayMode.tsx",
+          "originalPath": null,
+          "sha256": "ec3500bfb5678df1363a4933f4121f9e5ed39f00ac5b1df48f261f4ee76e4c78",
+          "bytes": 3446
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/PresenterView.tsx",
+          "originalPath": null,
+          "sha256": "bdbbae28879efc8a2f0d935aa5789d7d55d1f64986e422f059642bf38abc3ef0",
+          "bytes": 4474
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/PromptBar.tsx",
+          "originalPath": null,
+          "sha256": "dd4503b5f13b8e42dbae137497d33342c6d17cde4ebcb96eb13839c6bd4efefe",
+          "bytes": 5077
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/SlideSidebar.tsx",
+          "originalPath": null,
+          "sha256": "18e4235bf7fe1161b6b15915e7bd8e00e934de45f2ebf7f7342cb352dbaebd34",
+          "bytes": 4554
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/Topbar.tsx",
+          "originalPath": null,
+          "sha256": "8b6f7f48943b8de4b47f7b5db54ca47dea7046001f7626e6eecf1b849e58706f",
+          "bytes": 3352
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/index.css",
+          "originalPath": null,
+          "sha256": "1b43f2b2e44e651adcb0d3ad635a01062fd8d39fc1d209bbccec6b8f4402c9bd",
+          "bytes": 789
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/main.tsx",
+          "originalPath": null,
+          "sha256": "8c9f8791b7df941efb1b1e10fdd916ca34d52ecc342f90e9c5bc742fc8628425",
+          "bytes": 231
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/snap.ts",
+          "originalPath": null,
+          "sha256": "6860d4291f659adfeb695de79f331c796e8172f953ff2bc53bb4b64d0751bb3a",
+          "bytes": 2380
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/state.tsx",
+          "originalPath": null,
+          "sha256": "a190b464395ef158baf91f4bbc7e69415347e37026cdd24e5e23aacdccb29f2c",
+          "bytes": 5650
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/tsconfig.json",
+          "originalPath": null,
+          "sha256": "2ad97996df1e6cef040ef753426ba8768f252a08b142a2a1b8272f3b22e3b16e",
+          "bytes": 314
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/vite.config.ts",
+          "originalPath": null,
+          "sha256": "54ddfc586ac838ce6afcd3ccac1670b8db546d993c5a37181b24db352fcbe7be",
+          "bytes": 882
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/package.json",
+          "originalPath": null,
+          "sha256": "e1805f67e318a9153d3a50c6db82273406dcb52d8fa3f819f8d6d7c8ad616650",
+          "bytes": 474
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/src/document.ts",
+          "originalPath": null,
+          "sha256": "13bd95327b7f4691760d7397c28c1e35596df6e7641beb0a0180f8ed0e87c8c4",
+          "bytes": 4160
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/src/index.ts",
+          "originalPath": null,
+          "sha256": "ed0b6c4fcf0fdbb9f65ccd1f6dd57e98529a2ec5d275f729027c75b58ed80d59",
+          "bytes": 60
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/src/render.ts",
+          "originalPath": null,
+          "sha256": "1ee5e66d36afafd2fb4de5b9fba6cead1db9808df12bcd65702a972e31e5303e",
+          "bytes": 6724
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/tsconfig.json",
+          "originalPath": null,
+          "sha256": "72ffb922c6b19982bc079eb06ed09a37f44747e515ad15862599a4d2403bc776",
+          "bytes": 215
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/package.json",
+          "originalPath": null,
+          "sha256": "4674fea64459e1066432c215092de49e3ebe86249276e1ca2abb25c1d0c18aea",
+          "bytes": 393
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/diff.ts",
+          "originalPath": null,
+          "sha256": "e8d7b0260d05f32cac96a85d11b90dbd8093d379c528972713529c5b73fb6649",
+          "bytes": 6555
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/history.ts",
+          "originalPath": null,
+          "sha256": "52c7644c6d507c1578a696ce8ba2dd9c699d444297d8be237039f53d82f956d9",
+          "bytes": 11923
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/ids.ts",
+          "originalPath": null,
+          "sha256": "2a9f9b23c24b14d740c2489ceff092bb1476c6fbfa0e4f592a2b407b1745f103",
+          "bytes": 570
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/index.ts",
+          "originalPath": null,
+          "sha256": "e0b0299918f58a2eb16612ddf3c1d8efc24428f99c014eac04fa1f1273e6f043",
+          "bytes": 168
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/ops.ts",
+          "originalPath": null,
+          "sha256": "ee61479dd3d0bbdaddc6446ba8ab5a7d17ee933ad8bd7f547fdac6f006de6e0a",
+          "bytes": 11565
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/types.ts",
+          "originalPath": null,
+          "sha256": "83bab2c529940253b798cc05e334729a4e053f6afaed9b30f80c8d7fd5d37032",
+          "bytes": 3109
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/validate.ts",
+          "originalPath": null,
+          "sha256": "d18736991043ecc815d341df0401f6c967adac37aac39eaebc23819bf6425905",
+          "bytes": 12062
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/fixtures.ts",
+          "originalPath": null,
+          "sha256": "0ed990c7281edd721332ada3937ea743565d06f6101e64164a0a8d303591aef8",
+          "bytes": 1583
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/history/history.test.ts",
+          "originalPath": null,
+          "sha256": "7ceb8957eff7bb90a4d6d9692cdb05d73b85c6d6939b9c92007cb2f414ebd4de",
+          "bytes": 8428
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/schema/smoke.test.ts",
+          "originalPath": null,
+          "sha256": "fc140cba2da16e6434f9ae859a01474a9d1f45a690d58db07dbef0eb6dde4b3d",
+          "bytes": 220
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/schema/validator.test.ts",
+          "originalPath": null,
+          "sha256": "8fae029848c84cbf3c0817436c94b683f8c1a56b73c3723356470e629afe02ca",
+          "bytes": 4778
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/tsconfig.json",
+          "originalPath": null,
+          "sha256": "1a9f0873fec04475a675b9b11b9402a9eca94c930c65a199019538b9f521b861",
+          "bytes": 137
+        },
+        {
+          "status": "??",
+          "path": "packages/server/package.json",
+          "originalPath": null,
+          "sha256": "0f51567fadfa976a0439e9522450ee7f211ea3e9c0babb9e45b2ffe9a157be20",
+          "bytes": 797
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/assets.ts",
+          "originalPath": null,
+          "sha256": "93e026105613e4b93b5e08da4edc0277fe4129819e678e4a69469e65a91bcbac",
+          "bytes": 2995
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/deck-server-bin.ts",
+          "originalPath": null,
+          "sha256": "9c511c894cfe7e709427803477c017828a007a0aa139f72712514937919b0c0e",
+          "bytes": 982
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/deck-store.ts",
+          "originalPath": null,
+          "sha256": "b261b8252a6c2c8db71c2b7218a2c3ca1e774ef1596ed4a1cfd5fd14fb336059",
+          "bytes": 12760
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/guidelines.ts",
+          "originalPath": null,
+          "sha256": "9545665c96ba233d71a1da434e0ed578f0c2aad7cc2fd6a4145c252dac1e475a",
+          "bytes": 2091
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/http.ts",
+          "originalPath": null,
+          "sha256": "c0378fe6871cc502611815f934d9d2d4692c872bb28a4b2441fedf36adb4d057",
+          "bytes": 9346
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/index.ts",
+          "originalPath": null,
+          "sha256": "06894d14f6ead5e32f88cc66b4ab422fe94f659439ee00035af1e928e593a049",
+          "bytes": 210
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/mcp-bin.ts",
+          "originalPath": null,
+          "sha256": "bc1b765bfa6063f845279f5153d63cb205280f61ba0bdb0dccbf29f4aefe61de",
+          "bytes": 1300
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/mcp.ts",
+          "originalPath": null,
+          "sha256": "affc1ae27329f01b41e3a5cbf91fa1d514df6594bd8659604fae9cdf74420bd5",
+          "bytes": 6066
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/screenshot.ts",
+          "originalPath": null,
+          "sha256": "84c062d635e2cb946a2f39f2da20b80d9cc572541b781006ceb35d5c8eca1544",
+          "bytes": 1614
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/server.ts",
+          "originalPath": null,
+          "sha256": "8bc32a55299c9c02d5458bb46d74381a5ea88cadc0e12874ba0bf5ab95929b29",
+          "bytes": 3532
+        },
+        {
+          "status": "??",
+          "path": "packages/server/test/mcp/mcp.test.ts",
+          "originalPath": null,
+          "sha256": "558b39e390354fc81c725ee6bff75389a48bcaea56d57bff748437321f2e5c31",
+          "bytes": 11083
+        },
+        {
+          "status": "??",
+          "path": "packages/server/tsconfig.json",
+          "originalPath": null,
+          "sha256": "51d4751aafc1547a477247217ac8ed8a8facf9650a82b27f13847814af2358e9",
+          "bytes": 193
+        },
+        {
+          "status": "??",
+          "path": "playwright.config.ts",
+          "originalPath": null,
+          "sha256": "0dab7d7224f40b51f21a0f6164b5382860612bdf0142d9d49659e0cf4946af32",
+          "bytes": 655
+        },
+        {
+          "status": "??",
+          "path": "pnpm-lock.yaml",
+          "originalPath": null,
+          "sha256": "69c08aa61101331de896445ebd2d82c81f131cee9b48689f55c26dbc96c2fad7",
+          "bytes": 123651
+        },
+        {
+          "status": "??",
+          "path": "pnpm-workspace.yaml",
+          "originalPath": null,
+          "sha256": "2a4b22e2df4a6f3fb3c355deea68a29820627a9379f0dd781a1409eeba90b40d",
+          "bytes": 125
+        },
+        {
+          "status": "??",
+          "path": "README.md",
+          "originalPath": null,
+          "sha256": "504e417b52bd321a3dda081a6b0b2f6ec481723f1fd47fb63c3342c93a98a584",
+          "bytes": 5454
+        },
+        {
+          "status": "??",
+          "path": "scripts/dev.ts",
+          "originalPath": null,
+          "sha256": "8a854790c660cf48b7c56277f7bb9e2d14e4f5e414ddccf5275493b656426147",
+          "bytes": 1795
+        },
+        {
+          "status": "??",
+          "path": "scripts/make-verification-deck.mjs",
+          "originalPath": null,
+          "sha256": "236487ef9f1fb064e78f4a488ad68284bf31bb48427f3ddca20bf69f562d6aa9",
+          "bytes": 7243
+        },
+        {
+          "status": "??",
+          "path": "tsconfig.base.json",
+          "originalPath": null,
+          "sha256": "dbd6b9a729974cd9194e3b70053e4b8296025ee9ed4ca76df491efbae32dc332",
+          "bytes": 411
+        },
+        {
+          "status": "??",
+          "path": "vitest.config.ts",
+          "originalPath": null,
+          "sha256": "048ff81251cda197cdbc7c1689eb28fa05f2397e7b0483f68ba0f4811f59e156",
+          "bytes": 686
+        }
+      ]
+    },
+    "recordedAt": "2026-07-09T07:49:43.940Z"
+  },
+  "finalReview": {
+    "status": "pass",
+    "summary": "독립 적대적 리뷰 PASS: 충실도 리뷰 sha 일치+신선, 93파일 워크트리 무드리프트, 35 아티팩트 전수 해시 검증, PDF 직접 파싱(6p=6슬라이드), AC5 소스 레벨 재검증, V5 편차는 PRD 허용 조항 확인. 발견 4건 전부 non-blocking(후속 후보)",
+    "reportPath": ".hoyeon/implement/agent-native-slides-editor/review/final-review.md",
+    "reportBytes": 8077,
+    "reportSha256": "f00768f5b9182d145ac10dd8c155e4c6ce10e8e8e971e2f59a9d7d4521eba3df",
+    "worktreeSnapshot": {
+      "capturedAt": "2026-07-09T07:55:47.005Z",
+      "headSha": null,
+      "statusHash": "051f44c8",
+      "entryCount": 93,
+      "entries": [
+        {
+          "status": "??",
+          "path": ".gitignore",
+          "originalPath": null,
+          "sha256": "cbc341979242cba1611756bc0717b61c46d92c990620c69c338758fb4b497cdb",
+          "bytes": 101
+        },
+        {
+          "status": "??",
+          "path": ".hoyeon/intake/agent-native-slides-editor/prd-handoff.md",
+          "originalPath": null,
+          "sha256": "27de717479194fe8e1f96ebd2146ff6051be62cd3bd46e462ac8ae68a2798b64",
+          "bytes": 10459
+        },
+        {
+          "status": "??",
+          "path": ".hoyeon/intake/agent-native-slides-editor/qa-log.md",
+          "originalPath": null,
+          "sha256": "cad8ccea685493e8e896f7ee8907140f9d2514f6a72810143779fc249e7f62c6",
+          "bytes": 14254
+        },
+        {
+          "status": "??",
+          "path": ".hoyeon/prd/agent-native-slides-editor/prd.md",
+          "originalPath": null,
+          "sha256": "cb886a5217afeed8c15a60d866eaf80fa1d9d5b1479c2726a4516d05bcfcf969",
+          "bytes": 25236
+        },
+        {
+          "status": "??",
+          "path": "agent/SKILL.md",
+          "originalPath": null,
+          "sha256": "e236928a6fb6358c637bea08850697793ff2776e12458f3e87d79594d5bd33c7",
+          "bytes": 5177
+        },
+        {
+          "status": "??",
+          "path": "agent/test/hook.test.ts",
+          "originalPath": null,
+          "sha256": "7613eb7602272524eba544a4ab42498b06143bafa6885b9ce9400d820b03c725",
+          "bytes": 2829
+        },
+        {
+          "status": "??",
+          "path": "e2e/.deck-run/deck.json",
+          "originalPath": null,
+          "sha256": "2066533ec394d7b7d160f62c48d928f3a93ec79a4ada4269ac280f007351256c",
+          "bytes": 3370
+        },
+        {
+          "status": "??",
+          "path": "e2e/.deck-run/guide.md",
+          "originalPath": null,
+          "sha256": "d6ad8ae94de710104d4525d9d3cc29b615b91e7f8e2e6ee1ba23af9c38fbeaf4",
+          "bytes": 44
+        },
+        {
+          "status": "??",
+          "path": "e2e/editing.spec.ts",
+          "originalPath": null,
+          "sha256": "648756962f0e3a72d2d0d9163d8ca87c84c051c744ecc6e6234f3032d23460b7",
+          "bytes": 10733
+        },
+        {
+          "status": "??",
+          "path": "e2e/fixtures/deck.json",
+          "originalPath": null,
+          "sha256": "b8a2149bd4634a4ce427929d2ddd398701a13905ddb743980c458f25e05845da",
+          "bytes": 2671
+        },
+        {
+          "status": "??",
+          "path": "e2e/helpers.ts",
+          "originalPath": null,
+          "sha256": "acec1cf8bcef8e619fca9e73e1a3ed87963aaa16e11b820277969b407355f851",
+          "bytes": 3196
+        },
+        {
+          "status": "??",
+          "path": "e2e/prepare-deck.mjs",
+          "originalPath": null,
+          "sha256": "d04ffb5f805d91f0cb25d94af3011480e8fd4cfad93e8f702443467a2a943b96",
+          "bytes": 518
+        },
+        {
+          "status": "??",
+          "path": "e2e/smoke.spec.ts",
+          "originalPath": null,
+          "sha256": "07083a26ec33dc998ae6b7b4e51ed967165820b839aa32581e26d20da853dc62",
+          "bytes": 208
+        },
+        {
+          "status": "??",
+          "path": "e2e/theme-play-diff.spec.ts",
+          "originalPath": null,
+          "sha256": "ce468eb627eadbf08db3c64db841e2d2af0be2532fbac730b86f7c69cf7d236a",
+          "bytes": 6838
+        },
+        {
+          "status": "??",
+          "path": "eslint.config.js",
+          "originalPath": null,
+          "sha256": "6921833925fe767ba1821b0509e645a33b02566af4147841d5d57f2955cfc789",
+          "bytes": 793
+        },
+        {
+          "status": "??",
+          "path": "examples/agent-generated-deck/deck.json",
+          "originalPath": null,
+          "sha256": "01ed63cba995c17c0d5c2d7346a37d03f749c04f8419bedce76146a3cfdea8b9",
+          "bytes": 8489
+        },
+        {
+          "status": "??",
+          "path": "examples/agent-generated-deck/guide.md",
+          "originalPath": null,
+          "sha256": "56bd1d69f33d6a29c80158ed86a3195ec595149690d9ce9be5c920aedc96d1e7",
+          "bytes": 148
+        },
+        {
+          "status": "??",
+          "path": "examples/sample-deck/deck.json",
+          "originalPath": null,
+          "sha256": "9927aee5c3dc04990b18de4006638b3bc6c3939265eaf95295ac8a59ff5a6a4e",
+          "bytes": 5111
+        },
+        {
+          "status": "??",
+          "path": "package.json",
+          "originalPath": null,
+          "sha256": "bed4bba2f3974b001e4a186e5584de48cadba734284655af39a139aa7eeb4537",
+          "bytes": 893
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/hooks/inject-digest.mjs",
+          "originalPath": null,
+          "sha256": "161a54b21bb9110e281ce007be734fde522ae8731ace886e51078b2878d9f53e",
+          "bytes": 1459
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/package.json",
+          "originalPath": null,
+          "sha256": "e0090f246e2f543436b3141ba368a40081762f8fe31fa83a18f40a68d91652c0",
+          "bytes": 840
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/bin.ts",
+          "originalPath": null,
+          "sha256": "62b21a53504d80a672445dcd9ef058af9087aefd2aad1b371c02d63489a40ad6",
+          "bytes": 3465
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/export.ts",
+          "originalPath": null,
+          "sha256": "2ccfdbcbc2d7e43a4bddec98493e8cf98cc0367f5bda74f0ccfcafaf0b3057cb",
+          "bytes": 2844
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/index.ts",
+          "originalPath": null,
+          "sha256": "f8ae33bffba91f1daf64187bb6fb00ed8a2cfb5553ab4c4bb4f57fa1fcabe0dc",
+          "bytes": 216
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/init.ts",
+          "originalPath": null,
+          "sha256": "d41a7694de346c3aba6047e6619694ece93fd8ccee235838bf2eb2679c202da2",
+          "bytes": 2658
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/sample-deck.ts",
+          "originalPath": null,
+          "sha256": "d8ca56dfdd27499f678847993f48187ed77e31e9c0bb96043afbf07e6b15116a",
+          "bytes": 3038
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/src/serve.ts",
+          "originalPath": null,
+          "sha256": "777a40d92e22285248f0d3f5a85819dd6340526996c897183d6bb33baaa4c322",
+          "bytes": 2253
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/test/export/export.test.ts",
+          "originalPath": null,
+          "sha256": "7b74785132f93cf7a1d67bd18b0ebc4816128758d138c792e84a4c1ee4b0d34e",
+          "bytes": 5488
+        },
+        {
+          "status": "??",
+          "path": "packages/cli/tsconfig.json",
+          "originalPath": null,
+          "sha256": "de13c968b4221a080e618f284deec4a2a1375eecf825b3e39defb57e12b420e1",
+          "bytes": 145
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/package.json",
+          "originalPath": null,
+          "sha256": "ab6f41a3f1137d8b6eda31893e90dd8c919f056851bfdcff7df94151a552a410",
+          "bytes": 424
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/index.ts",
+          "originalPath": null,
+          "sha256": "5a8fbfddd4ea5d9cf682a93edac595ed5c369d3cfd019355f4d08fa1170aca24",
+          "bytes": 115
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/layouts.ts",
+          "originalPath": null,
+          "sha256": "0cf97e565df4a3c00db084724da57b407194f468dbec139132cc0c1dab8aa6f9",
+          "bytes": 2804
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/resolve.ts",
+          "originalPath": null,
+          "sha256": "3539758b1c0c66d26881870692294b3071939c34bc8205a4bfa11525788c70eb",
+          "bytes": 2627
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/sets.ts",
+          "originalPath": null,
+          "sha256": "5597f1df9012c4625a1315dd1ed6e5179d36a9c8b76658686f25a09e14d00e6f",
+          "bytes": 9194
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/src/types.ts",
+          "originalPath": null,
+          "sha256": "b59dbea45337238d57e53a0ae1991aca5dab0ee386b6030fdc91d60a3056d705",
+          "bytes": 1766
+        },
+        {
+          "status": "??",
+          "path": "packages/design-sets/tsconfig.json",
+          "originalPath": null,
+          "sha256": "de13c968b4221a080e618f284deec4a2a1375eecf825b3e39defb57e12b420e1",
+          "bytes": 145
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/index.html",
+          "originalPath": null,
+          "sha256": "b09f23c87fe51467f102fc2d2d87a0dc61b46d0a0734d7b4e10862e3a3469071",
+          "bytes": 304
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/package.json",
+          "originalPath": null,
+          "sha256": "55d4c90d7a250596276c94a67273de6f7d9c8d2a054de45effb1123f089fa0bf",
+          "bytes": 682
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/api.ts",
+          "originalPath": null,
+          "sha256": "a90d88af2c1db809e5f64e0851d0bdc8410cbc7a5c729fedd21ae36dd4e16941",
+          "bytes": 3682
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/App.tsx",
+          "originalPath": null,
+          "sha256": "c4cad35288b74915172f0ec1fdc7eb46670ff28b8ef9a255f4da69371abf71ba",
+          "bytes": 2385
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/CanvasStage.tsx",
+          "originalPath": null,
+          "sha256": "2d4e42c9ace116d99821b786a6427a039b9216940b4b5fd38109f22d3a7aaf7d",
+          "bytes": 20805
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/Inspector.tsx",
+          "originalPath": null,
+          "sha256": "72f0c8477c0cbc828ffa6929709a40d99d0d19dadfba36a4e94b50e5bdc6879d",
+          "bytes": 17275
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/Panels.tsx",
+          "originalPath": null,
+          "sha256": "df73cf432a803bfcc50dfd7772262a5cd6ec654f10d5c90d886403a944b011e8",
+          "bytes": 8066
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/PlayMode.tsx",
+          "originalPath": null,
+          "sha256": "ec3500bfb5678df1363a4933f4121f9e5ed39f00ac5b1df48f261f4ee76e4c78",
+          "bytes": 3446
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/PresenterView.tsx",
+          "originalPath": null,
+          "sha256": "bdbbae28879efc8a2f0d935aa5789d7d55d1f64986e422f059642bf38abc3ef0",
+          "bytes": 4474
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/PromptBar.tsx",
+          "originalPath": null,
+          "sha256": "dd4503b5f13b8e42dbae137497d33342c6d17cde4ebcb96eb13839c6bd4efefe",
+          "bytes": 5077
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/SlideSidebar.tsx",
+          "originalPath": null,
+          "sha256": "18e4235bf7fe1161b6b15915e7bd8e00e934de45f2ebf7f7342cb352dbaebd34",
+          "bytes": 4554
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/components/Topbar.tsx",
+          "originalPath": null,
+          "sha256": "8b6f7f48943b8de4b47f7b5db54ca47dea7046001f7626e6eecf1b849e58706f",
+          "bytes": 3352
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/index.css",
+          "originalPath": null,
+          "sha256": "1b43f2b2e44e651adcb0d3ad635a01062fd8d39fc1d209bbccec6b8f4402c9bd",
+          "bytes": 789
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/main.tsx",
+          "originalPath": null,
+          "sha256": "8c9f8791b7df941efb1b1e10fdd916ca34d52ecc342f90e9c5bc742fc8628425",
+          "bytes": 231
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/snap.ts",
+          "originalPath": null,
+          "sha256": "6860d4291f659adfeb695de79f331c796e8172f953ff2bc53bb4b64d0751bb3a",
+          "bytes": 2380
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/src/state.tsx",
+          "originalPath": null,
+          "sha256": "a190b464395ef158baf91f4bbc7e69415347e37026cdd24e5e23aacdccb29f2c",
+          "bytes": 5650
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/tsconfig.json",
+          "originalPath": null,
+          "sha256": "2ad97996df1e6cef040ef753426ba8768f252a08b142a2a1b8272f3b22e3b16e",
+          "bytes": 314
+        },
+        {
+          "status": "??",
+          "path": "packages/editor/vite.config.ts",
+          "originalPath": null,
+          "sha256": "54ddfc586ac838ce6afcd3ccac1670b8db546d993c5a37181b24db352fcbe7be",
+          "bytes": 882
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/package.json",
+          "originalPath": null,
+          "sha256": "e1805f67e318a9153d3a50c6db82273406dcb52d8fa3f819f8d6d7c8ad616650",
+          "bytes": 474
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/src/document.ts",
+          "originalPath": null,
+          "sha256": "13bd95327b7f4691760d7397c28c1e35596df6e7641beb0a0180f8ed0e87c8c4",
+          "bytes": 4160
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/src/index.ts",
+          "originalPath": null,
+          "sha256": "ed0b6c4fcf0fdbb9f65ccd1f6dd57e98529a2ec5d275f729027c75b58ed80d59",
+          "bytes": 60
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/src/render.ts",
+          "originalPath": null,
+          "sha256": "1ee5e66d36afafd2fb4de5b9fba6cead1db9808df12bcd65702a972e31e5303e",
+          "bytes": 6724
+        },
+        {
+          "status": "??",
+          "path": "packages/renderer/tsconfig.json",
+          "originalPath": null,
+          "sha256": "72ffb922c6b19982bc079eb06ed09a37f44747e515ad15862599a4d2403bc776",
+          "bytes": 215
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/package.json",
+          "originalPath": null,
+          "sha256": "4674fea64459e1066432c215092de49e3ebe86249276e1ca2abb25c1d0c18aea",
+          "bytes": 393
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/diff.ts",
+          "originalPath": null,
+          "sha256": "e8d7b0260d05f32cac96a85d11b90dbd8093d379c528972713529c5b73fb6649",
+          "bytes": 6555
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/history.ts",
+          "originalPath": null,
+          "sha256": "52c7644c6d507c1578a696ce8ba2dd9c699d444297d8be237039f53d82f956d9",
+          "bytes": 11923
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/ids.ts",
+          "originalPath": null,
+          "sha256": "2a9f9b23c24b14d740c2489ceff092bb1476c6fbfa0e4f592a2b407b1745f103",
+          "bytes": 570
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/index.ts",
+          "originalPath": null,
+          "sha256": "e0b0299918f58a2eb16612ddf3c1d8efc24428f99c014eac04fa1f1273e6f043",
+          "bytes": 168
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/ops.ts",
+          "originalPath": null,
+          "sha256": "ee61479dd3d0bbdaddc6446ba8ab5a7d17ee933ad8bd7f547fdac6f006de6e0a",
+          "bytes": 11565
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/types.ts",
+          "originalPath": null,
+          "sha256": "83bab2c529940253b798cc05e334729a4e053f6afaed9b30f80c8d7fd5d37032",
+          "bytes": 3109
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/src/validate.ts",
+          "originalPath": null,
+          "sha256": "d18736991043ecc815d341df0401f6c967adac37aac39eaebc23819bf6425905",
+          "bytes": 12062
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/fixtures.ts",
+          "originalPath": null,
+          "sha256": "0ed990c7281edd721332ada3937ea743565d06f6101e64164a0a8d303591aef8",
+          "bytes": 1583
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/history/history.test.ts",
+          "originalPath": null,
+          "sha256": "7ceb8957eff7bb90a4d6d9692cdb05d73b85c6d6939b9c92007cb2f414ebd4de",
+          "bytes": 8428
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/schema/smoke.test.ts",
+          "originalPath": null,
+          "sha256": "fc140cba2da16e6434f9ae859a01474a9d1f45a690d58db07dbef0eb6dde4b3d",
+          "bytes": 220
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/test/schema/validator.test.ts",
+          "originalPath": null,
+          "sha256": "8fae029848c84cbf3c0817436c94b683f8c1a56b73c3723356470e629afe02ca",
+          "bytes": 4778
+        },
+        {
+          "status": "??",
+          "path": "packages/schema/tsconfig.json",
+          "originalPath": null,
+          "sha256": "1a9f0873fec04475a675b9b11b9402a9eca94c930c65a199019538b9f521b861",
+          "bytes": 137
+        },
+        {
+          "status": "??",
+          "path": "packages/server/package.json",
+          "originalPath": null,
+          "sha256": "0f51567fadfa976a0439e9522450ee7f211ea3e9c0babb9e45b2ffe9a157be20",
+          "bytes": 797
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/assets.ts",
+          "originalPath": null,
+          "sha256": "93e026105613e4b93b5e08da4edc0277fe4129819e678e4a69469e65a91bcbac",
+          "bytes": 2995
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/deck-server-bin.ts",
+          "originalPath": null,
+          "sha256": "9c511c894cfe7e709427803477c017828a007a0aa139f72712514937919b0c0e",
+          "bytes": 982
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/deck-store.ts",
+          "originalPath": null,
+          "sha256": "b261b8252a6c2c8db71c2b7218a2c3ca1e774ef1596ed4a1cfd5fd14fb336059",
+          "bytes": 12760
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/guidelines.ts",
+          "originalPath": null,
+          "sha256": "9545665c96ba233d71a1da434e0ed578f0c2aad7cc2fd6a4145c252dac1e475a",
+          "bytes": 2091
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/http.ts",
+          "originalPath": null,
+          "sha256": "c0378fe6871cc502611815f934d9d2d4692c872bb28a4b2441fedf36adb4d057",
+          "bytes": 9346
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/index.ts",
+          "originalPath": null,
+          "sha256": "06894d14f6ead5e32f88cc66b4ab422fe94f659439ee00035af1e928e593a049",
+          "bytes": 210
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/mcp-bin.ts",
+          "originalPath": null,
+          "sha256": "bc1b765bfa6063f845279f5153d63cb205280f61ba0bdb0dccbf29f4aefe61de",
+          "bytes": 1300
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/mcp.ts",
+          "originalPath": null,
+          "sha256": "affc1ae27329f01b41e3a5cbf91fa1d514df6594bd8659604fae9cdf74420bd5",
+          "bytes": 6066
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/screenshot.ts",
+          "originalPath": null,
+          "sha256": "84c062d635e2cb946a2f39f2da20b80d9cc572541b781006ceb35d5c8eca1544",
+          "bytes": 1614
+        },
+        {
+          "status": "??",
+          "path": "packages/server/src/server.ts",
+          "originalPath": null,
+          "sha256": "8bc32a55299c9c02d5458bb46d74381a5ea88cadc0e12874ba0bf5ab95929b29",
+          "bytes": 3532
+        },
+        {
+          "status": "??",
+          "path": "packages/server/test/mcp/mcp.test.ts",
+          "originalPath": null,
+          "sha256": "558b39e390354fc81c725ee6bff75389a48bcaea56d57bff748437321f2e5c31",
+          "bytes": 11083
+        },
+        {
+          "status": "??",
+          "path": "packages/server/tsconfig.json",
+          "originalPath": null,
+          "sha256": "51d4751aafc1547a477247217ac8ed8a8facf9650a82b27f13847814af2358e9",
+          "bytes": 193
+        },
+        {
+          "status": "??",
+          "path": "playwright.config.ts",
+          "originalPath": null,
+          "sha256": "0dab7d7224f40b51f21a0f6164b5382860612bdf0142d9d49659e0cf4946af32",
+          "bytes": 655
+        },
+        {
+          "status": "??",
+          "path": "pnpm-lock.yaml",
+          "originalPath": null,
+          "sha256": "69c08aa61101331de896445ebd2d82c81f131cee9b48689f55c26dbc96c2fad7",
+          "bytes": 123651
+        },
+        {
+          "status": "??",
+          "path": "pnpm-workspace.yaml",
+          "originalPath": null,
+          "sha256": "2a4b22e2df4a6f3fb3c355deea68a29820627a9379f0dd781a1409eeba90b40d",
+          "bytes": 125
+        },
+        {
+          "status": "??",
+          "path": "README.md",
+          "originalPath": null,
+          "sha256": "504e417b52bd321a3dda081a6b0b2f6ec481723f1fd47fb63c3342c93a98a584",
+          "bytes": 5454
+        },
+        {
+          "status": "??",
+          "path": "scripts/dev.ts",
+          "originalPath": null,
+          "sha256": "8a854790c660cf48b7c56277f7bb9e2d14e4f5e414ddccf5275493b656426147",
+          "bytes": 1795
+        },
+        {
+          "status": "??",
+          "path": "scripts/make-verification-deck.mjs",
+          "originalPath": null,
+          "sha256": "236487ef9f1fb064e78f4a488ad68284bf31bb48427f3ddca20bf69f562d6aa9",
+          "bytes": 7243
+        },
+        {
+          "status": "??",
+          "path": "tsconfig.base.json",
+          "originalPath": null,
+          "sha256": "dbd6b9a729974cd9194e3b70053e4b8296025ee9ed4ca76df491efbae32dc332",
+          "bytes": 411
+        },
+        {
+          "status": "??",
+          "path": "vitest.config.ts",
+          "originalPath": null,
+          "sha256": "048ff81251cda197cdbc7c1689eb28fa05f2397e7b0483f68ba0f4811f59e156",
+          "bytes": 686
+        }
+      ]
+    },
+    "recordedAt": "2026-07-09T07:55:47.005Z"
+  },
+  "evidenceHash": "eada776d"
+}

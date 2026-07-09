@@ -1,0 +1,3317 @@
+{
+  "schema": "hoyeon.prd-implement.taskgraph.v2",
+  "generatedAt": "2026-07-09T07:56:00.680Z",
+  "prdPath": ".hoyeon/prd/agent-native-slides-editor/prd.md",
+  "status": "complete",
+  "summary": {
+    "nodeCount": 54,
+    "edgeCount": 222,
+    "openNodeCount": 0,
+    "blockingGapCount": 0,
+    "executionNodeCount": 14,
+    "openExecutionNodeCount": 0
+  },
+  "nodes": [
+    {
+      "id": "VP0",
+      "kind": "verification_plan",
+      "title": "Generate and resolve verification plan",
+      "status": "ready",
+      "closed": true,
+      "blockingGapCount": 0,
+      "checkCount": 7,
+      "evidenceCount": 0,
+      "artifactCount": 0
+    },
+    {
+      "id": "EP0",
+      "kind": "execution_plan",
+      "title": "Generate execution plan from PRD tasks",
+      "status": "ready",
+      "closed": true,
+      "blockingGapCount": 0,
+      "nodeCount": 14,
+      "evidenceCount": 0,
+      "artifactCount": 0
+    },
+    {
+      "id": "T1",
+      "kind": "task_rollup",
+      "title": "모노레포 부트스트랩 + 최소 테스트 하네스(단위/통합/Playwright 실행 골격). Covers R1 기반, 전 V의 전제.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R1"
+      ],
+      "acceptanceCriteria": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:41:39.947Z",
+          "text": "Execution roll-up: N1 complete; ACs none met; required Verification V1, V2 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T2",
+      "kind": "task_rollup",
+      "title": "deck.json 스키마 + 검증기 + 깨진 요소 표시 정책. Covers R1, AC1.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R1"
+      ],
+      "acceptanceCriteria": [
+        "AC1"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.328Z",
+          "text": "Execution roll-up: N2 complete; ACs AC1 met; required Verification V1, V2 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T3",
+      "kind": "task_rollup",
+      "title": "공유 렌더러 (에디터 캔버스 = export HTML = PDF 원본). Covers R3, R10 기반.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R3",
+        "R10"
+      ],
+      "acceptanceCriteria": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:42:12.126Z",
+          "text": "Execution roll-up: N3 complete; ACs none met; required Verification V1, V5, V6 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T4",
+      "kind": "task_rollup",
+      "title": "디자인 셋 3종 (4층 전부) + init 셋 선택 + 테마 전환. Covers R2, AC2.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R2"
+      ],
+      "acceptanceCriteria": [
+        "AC2"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.383Z",
+          "text": "Execution roll-up: N4 complete; ACs AC2 met; required Verification V1, V2, V5 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T5",
+      "kind": "task_rollup",
+      "title": "캔버스 에디터 편집 기능 (이동/리사이즈/스냅, 인라인 텍스트, 멀티선택, 토큰 스타일, 팔레트, z-order, 슬라이드 조작, 정렬/분배). Covers R3, AC3.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R3"
+      ],
+      "acceptanceCriteria": [
+        "AC3"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.439Z",
+          "text": "Execution roll-up: N5 complete; ACs AC3 met; required Verification V1, V5 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T6",
+      "kind": "task_rollup",
+      "title": "편집 이벤트 로그 + 사람 레인 undo/redo + 에이전트 체크포인트 복원. Covers R4, AC4.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R4"
+      ],
+      "acceptanceCriteria": [
+        "AC4"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.492Z",
+          "text": "Execution roll-up: N6 complete; ACs AC4 met; required Verification V1, V3 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T7",
+      "kind": "task_rollup",
+      "title": "데크 서버(단일 쓰기 큐, 헤드리스 기동) + MCP 서버(도구 세트, 블라스트 반경 강제, 다이제스트 조회/소비, 스크린샷). Covers R5, AC5, AC6.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R5"
+      ],
+      "acceptanceCriteria": [
+        "AC5",
+        "AC6"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.601Z",
+          "text": "Execution roll-up: N7 complete; ACs AC5, AC6 met; required Verification V1, V3, V4 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T8",
+      "kind": "task_rollup",
+      "title": "선택 핀+메모 플로우 + 가이드 2층 편집 패널 + get_guidelines 병합. Covers R6, R7, AC7, AC8.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R6",
+        "R7"
+      ],
+      "acceptanceCriteria": [
+        "AC7",
+        "AC8"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:18.877Z",
+          "text": "Execution roll-up: N8 complete; ACs AC7, AC8 met; required Verification V1, V4 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T9",
+      "kind": "task_rollup",
+      "title": "CLI(init/serve/export) + 에셋 파이프라인(외부 이미지 로컬라이즈). Covers R8, R9, AC9.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R8",
+        "R9"
+      ],
+      "acceptanceCriteria": [
+        "AC9"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:18.938Z",
+          "text": "Execution roll-up: N9 complete; ACs AC9 met; required Verification V1, V6 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T10",
+      "kind": "task_rollup",
+      "title": "Export 정적 번들 + PDF, 재생 모드 + 발표자 보기. Covers R10, R11, AC10, AC11.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R10",
+        "R11"
+      ],
+      "acceptanceCriteria": [
+        "AC10",
+        "AC11"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.050Z",
+          "text": "Execution roll-up: N10 complete; ACs AC10, AC11 met; required Verification V1, V5, V6 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T11",
+      "kind": "task_rollup",
+      "title": "Claude Code hook 스니펫 + 에이전트용 SKILL/README 문서 (대기 모드 사용법 포함). Covers R12, AC12.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R12"
+      ],
+      "acceptanceCriteria": [
+        "AC12"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.105Z",
+          "text": "Execution roll-up: N11 complete; ACs AC12 met; required Verification V1, V7 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T12",
+      "kind": "task_rollup",
+      "title": "검증 일괄 실행 + 사람 검증 준비(에이전트로 실제 샘플 덱 1개 생성해 마감 시나리오 세팅). 순수 검증 태스크.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [],
+      "acceptanceCriteria": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.270Z",
+          "text": "Execution roll-up: N12 complete; ACs none met; required Verification none passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T13",
+      "kind": "task_rollup",
+      "title": "대기 모드: 웹 에디터 프롬프트 입력창 + 데크 서버 프롬프트 큐 + wait_for_prompt MCP 도구(타임아웃-재호출 패턴). Covers R13, AC13.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R13"
+      ],
+      "acceptanceCriteria": [
+        "AC13"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.160Z",
+          "text": "Execution roll-up: N13 complete; ACs AC13 met; required Verification V4 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "T14",
+      "kind": "task_rollup",
+      "title": "변경 diff 뷰: 이벤트 로그 기반 시맨틱 diff 계산 + 변경 목록/캔버스 하이라이트/이전 상태 미리보기 UI. Covers R14, AC14.",
+      "status": "complete",
+      "closed": true,
+      "requirements": [
+        "R14"
+      ],
+      "acceptanceCriteria": [
+        "AC14"
+      ],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.215Z",
+          "text": "Execution roll-up: N14 complete; ACs AC14 met; required Verification V3, V5 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N1",
+      "kind": "execution_node",
+      "title": "모노레포 부트스트랩 + 최소 테스트 하네스(단위/통합/Playwright 실행 골격). Covers R1 기반, 전 V의 전제.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T1",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R1"
+        ],
+        "acceptanceCriteria": [],
+        "verification": [
+          "V1",
+          "V2"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T06:50:38.460Z",
+          "text": "pnpm workspaces 모노레포(schema/design-sets/renderer/server/editor/cli) 생성. pnpm build+typecheck+lint exit 0, pnpm test:schema 스모크 1 passed, pnpm test:e2e Playwright 스모크 1 passed (chromium). pnpm 스크립트 계약(build/typecheck/lint/test:schema|history|mcp|export|hook|e2e, dev) 확립."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N2",
+      "kind": "execution_node",
+      "title": "deck.json 스키마 + 검증기 + 깨진 요소 표시 정책. Covers R1, AC1.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T2",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R1"
+        ],
+        "acceptanceCriteria": [
+          "AC1"
+        ],
+        "verification": [
+          "V1",
+          "V2"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T06:55:25.683Z",
+          "text": "packages/schema: deck.json zod 스키마+validateDeck(위치 특정 오류: path+slideId+elementId), parseDeckLenient(깨진 요소 격리 정책), ops(applyOps 원자 적용+inverse, 블라스트 반경 checkBlastRadius), diffDecks. pnpm test:schema 14 passed (유효/위반 픽스처: 타입/좌표/누락 ID/중복 ID/미지 토큰/캔버스). AC1 에디터 렌더링 부분은 T5에서 완성."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N3",
+      "kind": "execution_node",
+      "title": "공유 렌더러 (에디터 캔버스 = export HTML = PDF 원본). Covers R3, R10 기반.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T3",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R3",
+          "R10"
+        ],
+        "acceptanceCriteria": [],
+        "verification": [
+          "V1",
+          "V5",
+          "V6"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T06:59:36.684Z",
+          "text": "packages/renderer: 단일 렌더러 모듈(renderElement/renderSlide + renderExportDocument/renderPrintDocument, SLIDE_BASE_CSS 공유). 에디터/export/PDF가 같은 renderSlide를 소비하는 구조. 빌드+타입체크 exit 0. 소비자 연결은 T5(에디터 캔버스)/T10(export/PDF)에서 E2E 검증."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N4",
+      "kind": "execution_node",
+      "title": "디자인 셋 3종 (4층 전부) + init 셋 선택 + 테마 전환. Covers R2, AC2.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T4",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R2"
+        ],
+        "acceptanceCriteria": [
+          "AC2"
+        ],
+        "verification": [
+          "V1",
+          "V2",
+          "V5"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:35:38.480Z",
+          "text": "디자인 셋 3종(minimal-light/dark-tech/bold-business) × 4층(토큰/스타일 사전/레이아웃 템플릿 7종/에이전트 지침). init 셋 선택(--set + TTY 인터랙티브), 테마 전환 E2E(좌표 불변+색 변화+embed 배지). 샘플 덱 토큰 전용 검증 test:export passed. 시스템 폰트 스택만 사용(오프라인 번들 보장)."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N5",
+      "kind": "execution_node",
+      "title": "캔버스 에디터 편집 기능 (이동/리사이즈/스냅, 인라인 텍스트, 멀티선택, 토큰 스타일, 팔레트, z-order, 슬라이드 조작, 정렬/분배). Covers R3, AC3.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T5",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R3"
+        ],
+        "acceptanceCriteria": [
+          "AC3"
+        ],
+        "verification": [
+          "V1",
+          "V5"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:31:33.182Z",
+          "text": "packages/editor: 캔버스 에디터(드래그 이동+스냅 가이드, 리사이즈 핸들, 화살표 nudge, 인라인 텍스트 편집, shift+클릭/마퀴 멀티선택, 토큰 스타일 패널+hex 탈출구, 팔레트 추가/복제/삭제, z-order, 슬라이드 추가/복제/삭제/드래그 재정렬, 정렬/분배). pnpm test:e2e 18 passed — AC3 전 플로우, AC1 깨진 요소 렌더링 포함. ColorPicker remount 버그 발견·수정."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N6",
+      "kind": "execution_node",
+      "title": "편집 이벤트 로그 + 사람 레인 undo/redo + 에이전트 체크포인트 복원. Covers R4, AC4.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T6",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R4"
+        ],
+        "acceptanceCriteria": [
+          "AC4"
+        ],
+        "verification": [
+          "V1",
+          "V3"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:07:48.757Z",
+          "text": "packages/schema/src/history.ts: 공통 이벤트 로그 HistoryLog(사람 레인 undo/redo, 에이전트 체크포인트+복원, 다이제스트 baseline, ranges diff 도출, 스냅샷 영속화). pnpm test:history 14 passed (레인 분리/대상 소멸 no-op/체크포인트 복원/다이제스트/diff 분류). 서버 /api/undo·redo·checkpoints/restore로 노출, 에디터 Cmd+Z 바인딩은 T5."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N7",
+      "kind": "execution_node",
+      "title": "데크 서버(단일 쓰기 큐, 헤드리스 기동) + MCP 서버(도구 세트, 블라스트 반경 강제, 다이제스트 조회/소비, 스크린샷). Covers R5, AC5, AC6.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T7",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R5"
+        ],
+        "acceptanceCriteria": [
+          "AC5",
+          "AC6"
+        ],
+        "verification": [
+          "V1",
+          "V3",
+          "V4"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:07:48.811Z",
+          "text": "packages/server: DeckStore 단일 쓰기 큐(D1), BlastRadius 쓰기 시점 강제(D2), HTTP/WS API, MCP stdio 씬 클라이언트(get_deck/get_selection/apply_ops/get_screenshot/get_guidelines/get_user_changes/ack_user_changes/wait_for_prompt), 헤드리스 자동 기동(.pk/server.json 발견). pnpm test:mcp 12 passed — AC5 거부+덱 불변, AC6 소비 후 빈 결과, AC13 왕복/타임아웃, 스크린샷 PNG."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N8",
+      "kind": "execution_node",
+      "title": "선택 핀+메모 플로우 + 가이드 2층 편집 패널 + get_guidelines 병합. Covers R6, R7, AC7, AC8.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T8",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R6",
+          "R7"
+        ],
+        "acceptanceCriteria": [
+          "AC7",
+          "AC8"
+        ],
+        "verification": [
+          "V1",
+          "V4"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:31:33.237Z",
+          "text": "핀+메모 플로우(PromptBar) + 가이드 2층 편집 패널(GuidePanel) + get_selection/get_guidelines 병합. V4 (AC7 핀·메모 노출, AC8 전역+덱+디자인셋 병합) + E2E pin/guide 패널 테스트 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N9",
+      "kind": "execution_node",
+      "title": "CLI(init/serve/export) + 에셋 파이프라인(외부 이미지 로컬라이즈). Covers R8, R9, AC9.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T9",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R8",
+          "R9"
+        ],
+        "acceptanceCriteria": [
+          "AC9"
+        ],
+        "verification": [
+          "V1",
+          "V6"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:35:38.537Z",
+          "text": "packages/cli: init(셋 선택+샘플 덱+guide.md+assets/), serve(에디터 정적 빌드 서빙+서버 재사용), export(bundle/pdf), mcp 서브커맨드. 에셋 파이프라인 localizeOpsAssets(외부 URL 자동 다운로드+상대경로 재작성, human/agent 공통). 빌드된 bin.js로 init/export/serve 스모크 통과, test:export AC9 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N10",
+      "kind": "execution_node",
+      "title": "Export 정적 번들 + PDF, 재생 모드 + 발표자 보기. Covers R10, R11, AC10, AC11.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T10",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R10",
+          "R11"
+        ],
+        "acceptanceCriteria": [
+          "AC10",
+          "AC11"
+        ],
+        "verification": [
+          "V1",
+          "V5",
+          "V6"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:35:38.593Z",
+          "text": "Export 정적 번들(자기완결, Playwright 외부요청 0 검증, 뷰어 키보드 내비) + PDF(Chromium 인쇄, pdf-lib 페이지 수=슬라이드 수 검증). 재생 모드(풀스크린+키보드) + 발표자 보기(노트+다음 슬라이드+BroadcastChannel 동기화) E2E passed. 단일 렌더러 공유."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N11",
+      "kind": "execution_node",
+      "title": "Claude Code hook 스니펫 + 에이전트용 SKILL/README 문서 (대기 모드 사용법 포함). Covers R12, AC12.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T11",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R12"
+        ],
+        "acceptanceCriteria": [
+          "AC12"
+        ],
+        "verification": [
+          "V1",
+          "V7"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:38:19.508Z",
+          "text": "packages/cli/hooks/inject-digest.mjs(SessionStart 스니펫, .pk/digest.json 단독 판독, 무소음 종료) + DeckStore digest 사이드카 영속화. pnpm test:hook 4 passed (픽스처 단독 실행 + 실편집 E2E). README.md(설치/MCP 설정/hook 스니펫) + agent/SKILL.md(도구/블라스트 반경/대기 모드 타임아웃-재호출 패턴 명시)."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N12",
+      "kind": "execution_node",
+      "title": "검증 일괄 실행 + 사람 검증 준비(에이전트로 실제 샘플 덱 1개 생성해 마감 시나리오 세팅). 순수 검증 태스크.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T12",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [],
+        "acceptanceCriteria": [],
+        "verification": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.269Z",
+          "text": "V1~V7 verify-run 전부 pass(명령 로그+Playwright 스크린샷/리포트+export 번들/PDF 아티팩트 등록). 사람 검증 준비: examples/agent-generated-deck(에이전트 레인 apply_ops 3배치로 생성한 6슬라이드 실덱, 체크포인트 3개) + 스크린샷 3장 + 'pnpm --filter presentation-king exec node dist/bin.js serve examples/agent-generated-deck'로 마감 시나리오 실행 가능"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N13",
+      "kind": "execution_node",
+      "title": "대기 모드: 웹 에디터 프롬프트 입력창 + 데크 서버 프롬프트 큐 + wait_for_prompt MCP 도구(타임아웃-재호출 패턴). Covers R13, AC13.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T13",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R13"
+        ],
+        "acceptanceCriteria": [
+          "AC13"
+        ],
+        "verification": [
+          "V4"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:31:33.293Z",
+          "text": "대기 모드: 에디터 프롬프트 입력창(큐잉/전달 표시, agent waiting 인디케이터) + 서버 프롬프트 큐(waitForPrompt 타임아웃-재호출) + wait_for_prompt MCP 도구. V4 왕복/타임아웃 + E2E queued→wait 수신 테스트 passed (AC13)."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "N14",
+      "kind": "execution_node",
+      "title": "변경 diff 뷰: 이벤트 로그 기반 시맨틱 diff 계산 + 변경 목록/캔버스 하이라이트/이전 상태 미리보기 UI. Covers R14, AC14.",
+      "status": "complete",
+      "closed": true,
+      "sourceTask": "T14",
+      "dependsOn": [],
+      "writeScope": [
+        "deck.json",
+        "assets/",
+        "guide.md"
+      ],
+      "parallelSafe": true,
+      "risk": "medium",
+      "owner": null,
+      "covers": {
+        "requirements": [
+          "R14"
+        ],
+        "acceptanceCriteria": [
+          "AC14"
+        ],
+        "verification": [
+          "V3",
+          "V5"
+        ]
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:31:33.349Z",
+          "text": "diff 뷰: HistoryLog.ranges() 이벤트 로그 도출 시맨틱 diff + DiffPanel(변경 목록/체크포인트·세션 구분) + 캔버스 하이라이트 + 이전 상태 미리보기 토글. V3 분류 단위테스트 + E2E AC14 시나리오 passed."
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC1",
+      "kind": "acceptance_criterion",
+      "title": "스키마 위반 deck.json(잘못된 타입/좌표/누락 ID/미지 토큰)에 검증기가 위치 특정 오류를 반환하고, 유효 파일은 통과한다. 위반 파일을 열면 에디터가 깨진 요소 표시 상태로 렌더링된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.327Z",
+          "text": "V2 test:schema 14 passed(타입/좌표/누락ID/중복ID/미지토큰 위치 특정 오류+유효 통과) + V5 E2E 'broken deck renders' (sl-broken 슬라이드: .pk-broken 표시+issues 배지+유효 이웃 정상 렌더, 크래시 없음)"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC2",
+      "kind": "acceptance_criterion",
+      "title": "`init`에서 3종 셋을 선택할 수 있고, 생성된 샘플 덱은 토큰 참조만 사용하며, 테마 전환 시 요소 좌표/레이아웃은 유지된 채 색/타이포만 바뀐다. html-embed 요소는 \"테마 미적용\"으로 표시된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.383Z",
+          "text": "V6 init 샘플 덱 토큰 전용 검증 passed + V5 E2E 테마 전환(전 슬라이드 geometry JSON 불변, 배경색 변화, .pk-embed-badge 'theme not applied' 표시) + init 3종 셋 선택(--set/인터랙티브)"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC3",
+      "kind": "acceptance_criterion",
+      "title": "편집 기능 1~7, 9, 10이 에디터에서 마우스/키보드로 수행되고, 각 편집이 deck.json 파일에 반영된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.439Z",
+          "text": "V5 E2E 11개 편집 테스트: 드래그 이동+스냅, 화살표 nudge(1/10), 리사이즈 핸들, 인라인 텍스트, shift+클릭/마퀴 멀티선택, 정렬/분배, 팔레트 추가/Cmd+D/Delete, z-order, 슬라이드 추가/복제/삭제/드래그 재정렬, 토큰 스타일+hex — 각 편집을 /api/deck(deck.json 영속) 폴링으로 검증"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC4",
+      "kind": "acceptance_criterion",
+      "title": "Cmd+Z는 직전 사람 편집만 되돌리고 에이전트 변경에는 영향을 주지 않으며, 에이전트 변경은 체크포인트 목록에서 선택 복원으로 되돌려진다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.491Z",
+          "text": "V3 history 단위(레인 분리, 대상 소멸 no-op+알림, 체크포인트 복원이 사람 편집 보존) + V5 E2E undo lanes(Cmd+Z가 사람 편집만 되돌리고 에이전트 변경 유지, redo, 체크포인트 패널 복원으로 에이전트 변경만 복귀)"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC5",
+      "kind": "acceptance_criterion",
+      "title": "핀 선택이 있는 상태에서 핀 밖 요소를 대상으로 한 apply_ops는 거부되어 오류를 반환하고 덱은 변하지 않는다. 핀이 없으면 덱 전체 ops가 허용된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.545Z",
+          "text": "V4 MCP 통합: 핀 상태에서 핀 밖 요소 apply_ops → isError+blast radius 메시지+deck.json 바이트 동일(불변), 핀 내 op 허용, 덱 레벨 op(set_theme) 거부, 핀 해제 시 덱 전체 허용"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC6",
+      "kind": "acceptance_criterion",
+      "title": "사람이 편집한 뒤 에이전트가 다이제스트를 조회하면 마지막 체크포인트 이후의 변경 요약(요소 ID, 변경 종류)을 받고, 소비 후 재조회하면 빈 결과를 받는다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.601Z",
+          "text": "V3(digest 요소ID+변경종류, ack 후 빈 결과, 체크포인트가 세션 닫음) + V4 MCP get_user_changes(el-2 moved)→ack_user_changes→재조회 isEmpty"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC7",
+      "kind": "acceptance_criterion",
+      "title": "에디터에서 핀한 선택(요소/페이지)과 메모가 get_selection 응답에 그대로 나타난다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:43:53.654Z",
+          "text": "V4 get_selection이 핀 요소/슬라이드 ID+메모('이 박스만 더 크게') 그대로 반환 + V5 E2E 핀 UI(pin-btn→/api/selection에 elementId+note 노출)"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC8",
+      "kind": "acceptance_criterion",
+      "title": "get_guidelines 응답에 전역 가이드 + 덱 가이드 + 현재 디자인 셋의 에이전트 지침이 병합되어 반환된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:18.876Z",
+          "text": "V4 get_guidelines에 전역(~/.presentation-king/guide.md, PK_HOME_DIR 픽스처)+덱 guide.md+디자인 셋 지침(Minimal Light) 병합 확인 + V5 E2E 가이드 패널 저장→/api/guidelines 병합 반영"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC9",
+      "kind": "acceptance_criterion",
+      "title": "외부 URL 이미지를 (에디터 또는 apply_ops로) 삽입하면 `assets/`로 다운로드되고 deck.json 참조가 상대경로로 저장된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:18.938Z",
+          "text": "V6: 로컬 http 서버의 외부 PNG URL을 add_element로 삽입→assets/에 다운로드+deck.json src 상대경로(assets/...) 재작성+파일 존재 확인. 에디터(POST /api/assets)와 apply_ops 공통 경로(localizeOpsAssets)"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC10",
+      "kind": "acceptance_criterion",
+      "title": "export된 정적 번들은 오프라인(외부 네트워크 요청 0)에서 렌더되고, PDF는 슬라이드 수와 동일한 페이지로 생성된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:18.994Z",
+          "text": "V6: 번들을 file://로 열어 Playwright request 추적 — 외부 요청 0, .pk-frame=슬라이드 수, 키보드 내비 동작. PDF pdf-lib 페이지 수=슬라이드 수. 에이전트 덱 export 산출물(artifacts/export) 등록"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC11",
+      "kind": "acceptance_criterion",
+      "title": "재생 모드가 풀스크린+키보드 넘김으로 동작하고, 발표자 보기에 노트와 다음 슬라이드가 표시된다.",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.050Z",
+          "text": "V5 E2E: 재생 모드(풀스크린 surface, →/←/End 내비, counter, Escape 종료) + 발표자 보기(노트 텍스트, 다음 슬라이드 미리보기, 키 내비 동기화)"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC12",
+      "kind": "acceptance_criterion",
+      "title": "hook 스니펫을 설치하면 미소비 다이제스트가 있을 때 세션 시작 시 요약 텍스트가 주입된다 (스니펫 스크립트 단독 실행으로 검증 가능).",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.104Z",
+          "text": "V7 test:hook 4 passed: 픽스처 다이제스트 단독 실행 시 요약 텍스트 출력(요소ID+변경종류), 소비됨/부재 시 무소음 exit 0, 실제 편집→digest.json→hook 출력 E2E"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC13",
+      "kind": "acceptance_criterion",
+      "title": "에이전트가 wait_for_prompt를 호출하고 대기 중일 때 웹 에디터에서 프롬프트를 입력하면, 도구가 해당 텍스트와 핀 선택 정보를 반환한다. 입력이 없으면 정의된 타임아웃 후 \"no prompt\" 응답으...",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.159Z",
+          "text": "V4: wait_for_prompt 타임아웃 시 no_prompt(재호출 유도), 대기 중 에디터 POST /api/prompt → 텍스트+핀 선택 반환 왕복. V5 E2E: 대기자 없을 때 큐잉 표시 후 다음 wait가 큐 프롬프트+핀 수신"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "AC14",
+      "kind": "acceptance_criterion",
+      "title": "에이전트가 apply_ops로 변경을 만들면 해당 체크포인트의 diff 뷰에 변경 요소 목록이 나타나고, 캔버스에서 변경 요소가 하이라이트되며, 이전 상태 미리보기 토글이 동작한다. diff 계산 함수는 요소 ...",
+      "status": "met",
+      "closed": true,
+      "requirements": [],
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:44:19.214Z",
+          "text": "V3 diff 분류(added/removed/moved/resized/style/text/slide ops 정확 분류, ranges 체크포인트/세션 교대+before/after 스냅샷) + V5 E2E diff 뷰(변경 목록 moved/added, 캔버스 하이라이트, 이전 상태 토글에서 추가 요소 부재 확인)"
+        }
+      ],
+      "artifacts": [],
+      "evidenceCount": 1,
+      "artifactCount": 0
+    },
+    {
+      "id": "V1",
+      "kind": "verification",
+      "title": "`pnpm build && pnpm typecheck && pnpm lint`",
+      "status": "pass",
+      "closed": true,
+      "level": "General",
+      "category": "command",
+      "tool": "verify-run",
+      "requiredForDone": true,
+      "covers": {
+        "requirements": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        "acceptanceCriteria": [],
+        "tasks": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:39:59.405Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-39-59-404Z.log (d794a75f78f7) - verify-run failed: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'"
+        },
+        {
+          "ts": "2026-07-09T07:39:59.406Z",
+          "text": "Command failed with exit code 1: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-39-59-404Z.log"
+        },
+        {
+          "ts": "2026-07-09T07:41:39.947Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-41-39-946Z.log (3d2eea0eaaee) - verify-run passed: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'"
+        },
+        {
+          "ts": "2026-07-09T07:41:39.947Z",
+          "text": "Command passed with exit code 0: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-41-39-946Z.log"
+        },
+        {
+          "ts": "2026-07-09T07:46:26.243Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-46-26-241Z.log (743f93c5abed) - verify-run passed: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'"
+        },
+        {
+          "ts": "2026-07-09T07:46:26.243Z",
+          "text": "Command passed with exit code 0: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-46-26-241Z.log"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifactId": "V1-command-log-2026-07-09T07-39-59-405Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-39-59-404Z.log",
+          "description": "verify-run failed: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'",
+          "createdAt": "2026-07-09T07:39:59.405Z",
+          "bytes": 2361,
+          "sha256": "d794a75f78f7c6968fb6c40cb62505eeb57b7e5e5c43fa16d9d5aa757d2fd830",
+          "mimeHint": "text/plain",
+          "command": "bash -lc 'pnpm build && pnpm typecheck && pnpm lint'",
+          "contractCommand": "pnpm build && pnpm typecheck && pnpm lint",
+          "deviationId": null,
+          "exitCode": 1,
+          "startedAt": "2026-07-09T07:39:52.244Z",
+          "finishedAt": "2026-07-09T07:39:59.404Z"
+        },
+        {
+          "artifactId": "V1-command-log-2026-07-09T07-41-39-947Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-41-39-946Z.log",
+          "description": "verify-run passed: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'",
+          "createdAt": "2026-07-09T07:41:39.947Z",
+          "bytes": 2092,
+          "sha256": "3d2eea0eaaee0cde5a9f9cb4d2b3728aafa2a7812c957a3ef77955057d52c0dc",
+          "mimeHint": "text/plain",
+          "command": "bash -lc 'pnpm build && pnpm typecheck && pnpm lint'",
+          "contractCommand": "pnpm build && pnpm typecheck && pnpm lint",
+          "deviationId": null,
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:41:33.200Z",
+          "finishedAt": "2026-07-09T07:41:39.946Z"
+        },
+        {
+          "artifactId": "V1-command-log-2026-07-09T07-46-26-243Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V1-2026-07-09T07-46-26-241Z.log",
+          "description": "verify-run passed: bash -lc 'pnpm build && pnpm typecheck && pnpm lint'",
+          "createdAt": "2026-07-09T07:46:26.243Z",
+          "bytes": 2092,
+          "sha256": "743f93c5abed531e30dc7a477dff5e5489bfe5e3d57f8da8820550f725965cb9",
+          "mimeHint": "text/plain",
+          "command": "bash -lc 'pnpm build && pnpm typecheck && pnpm lint'",
+          "contractCommand": "pnpm build && pnpm typecheck && pnpm lint",
+          "deviationId": null,
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:46:19.240Z",
+          "finishedAt": "2026-07-09T07:46:26.241Z"
+        }
+      ],
+      "evidenceCount": 6,
+      "artifactCount": 3
+    },
+    {
+      "id": "V2",
+      "kind": "verification",
+      "title": "`pnpm test:schema` (vitest - 검증기 유효/위반 픽스처)",
+      "status": "pass",
+      "closed": true,
+      "level": "General",
+      "category": "automated",
+      "tool": "verify-run",
+      "requiredForDone": true,
+      "covers": {
+        "requirements": [
+          "R1"
+        ],
+        "acceptanceCriteria": [
+          "AC1",
+          "AC2"
+        ],
+        "tasks": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:40:08.879Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V2-2026-07-09T07-40-08-877Z.log (c24981e63b73) - verify-run passed: pnpm test:schema"
+        },
+        {
+          "ts": "2026-07-09T07:40:08.879Z",
+          "text": "Command passed with exit code 0: pnpm test:schema. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V2-2026-07-09T07-40-08-877Z.log"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifactId": "V2-command-log-2026-07-09T07-40-08-879Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V2-2026-07-09T07-40-08-877Z.log",
+          "description": "verify-run passed: pnpm test:schema",
+          "createdAt": "2026-07-09T07:40:08.879Z",
+          "bytes": 684,
+          "sha256": "c24981e63b7315fbd3d568b3eb38398b8cda0d248bf8c2ade94c3afb30f293b1",
+          "mimeHint": "text/plain",
+          "command": "pnpm test:schema",
+          "contractCommand": "pnpm test:schema",
+          "deviationId": null,
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:40:08.095Z",
+          "finishedAt": "2026-07-09T07:40:08.877Z"
+        }
+      ],
+      "evidenceCount": 2,
+      "artifactCount": 1
+    },
+    {
+      "id": "V3",
+      "kind": "verification",
+      "title": "`pnpm test:history` (vitest - 이벤트 로그/undo 레인/체크포인트/다이제스트/diff 계산 단위 테스트)",
+      "status": "pass",
+      "closed": true,
+      "level": "General",
+      "category": "automated",
+      "tool": "verify-run",
+      "requiredForDone": true,
+      "covers": {
+        "requirements": [
+          "R4",
+          "R14"
+        ],
+        "acceptanceCriteria": [
+          "AC4",
+          "AC6",
+          "AC14"
+        ],
+        "tasks": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:40:09.709Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V3-2026-07-09T07-40-09-708Z.log (cf272a3e864f) - verify-run passed: pnpm test:history"
+        },
+        {
+          "ts": "2026-07-09T07:40:09.709Z",
+          "text": "Command passed with exit code 0: pnpm test:history. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V3-2026-07-09T07-40-09-708Z.log"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifactId": "V3-command-log-2026-07-09T07-40-09-709Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V3-2026-07-09T07-40-09-708Z.log",
+          "description": "verify-run passed: pnpm test:history",
+          "createdAt": "2026-07-09T07:40:09.709Z",
+          "bytes": 625,
+          "sha256": "cf272a3e864f025217feb4920fa1e5389658a596d18c5dfb674fee9537ee7110",
+          "mimeHint": "text/plain",
+          "command": "pnpm test:history",
+          "contractCommand": "pnpm test:history",
+          "deviationId": null,
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:40:08.937Z",
+          "finishedAt": "2026-07-09T07:40:09.708Z"
+        }
+      ],
+      "evidenceCount": 2,
+      "artifactCount": 1
+    },
+    {
+      "id": "V4",
+      "kind": "verification",
+      "title": "`pnpm test:mcp` (데크 서버+MCP 통합 테스트 - 블라스트 반경 거부, 선택/가이드 노출, 다이제스트 소비, wait_for_prompt 왕복/타임아웃)",
+      "status": "pass",
+      "closed": true,
+      "level": "General",
+      "category": "automated",
+      "tool": "verify-run",
+      "requiredForDone": true,
+      "covers": {
+        "requirements": [
+          "R5",
+          "R6",
+          "R7",
+          "R13"
+        ],
+        "acceptanceCriteria": [
+          "AC5",
+          "AC6",
+          "AC7",
+          "AC8",
+          "AC13"
+        ],
+        "tasks": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:40:18.018Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V4-2026-07-09T07-40-18-017Z.log (27188783a2e8) - verify-run passed: pnpm test:mcp"
+        },
+        {
+          "ts": "2026-07-09T07:40:18.018Z",
+          "text": "Command passed with exit code 0: pnpm test:mcp. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V4-2026-07-09T07-40-18-017Z.log"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifactId": "V4-command-log-2026-07-09T07-40-18-018Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V4-2026-07-09T07-40-18-017Z.log",
+          "description": "verify-run passed: pnpm test:mcp",
+          "createdAt": "2026-07-09T07:40:18.018Z",
+          "bytes": 881,
+          "sha256": "27188783a2e897ae9d506619386f6ad9458e3e87baa90004a764d01c61aabb10",
+          "mimeHint": "text/plain",
+          "command": "pnpm test:mcp",
+          "contractCommand": "pnpm test:mcp",
+          "deviationId": null,
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:40:09.769Z",
+          "finishedAt": "2026-07-09T07:40:18.017Z"
+        }
+      ],
+      "evidenceCount": 2,
+      "artifactCount": 1
+    },
+    {
+      "id": "V5",
+      "kind": "verification",
+      "title": "`pnpm dev`로 에디터 기동(기본 http://localhost:5173) 후 `pnpm test:e2e` (Playwright)",
+      "status": "pass",
+      "closed": true,
+      "level": "General",
+      "category": "browser",
+      "tool": "chromux",
+      "requiredForDone": true,
+      "covers": {
+        "requirements": [
+          "R3",
+          "R11",
+          "R14"
+        ],
+        "acceptanceCriteria": [
+          "AC2",
+          "AC3",
+          "AC11",
+          "AC14"
+        ],
+        "tasks": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:42:12.125Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V5-2026-07-09T07-42-12-124Z.log (c7aadddfff8d) - verify-run passed: pnpm test:e2e"
+        },
+        {
+          "ts": "2026-07-09T07:42:12.126Z",
+          "text": "Command passed with exit code 0: pnpm test:e2e. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V5-2026-07-09T07-42-12-124Z.log"
+        },
+        {
+          "ts": "2026-07-09T07:42:51.141Z",
+          "text": "Artifact recorded: browser .hoyeon/implement/agent-native-slides-editor/artifacts/browser/playwright-report.html (5f31870c0f61) - Playwright HTML report: 18 tests passed (AC1/AC2/AC3/AC4/AC7/AC8/AC11/AC13 UI/AC14)"
+        },
+        {
+          "ts": "2026-07-09T07:42:51.196Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-undo-lanes-Cmd-Z-r-ced67-e-reverts-agent-change-AC4--chromium.png (9ba5ff5b91dc) - E2E 종료 시점 스크린샷: undo 레인 분리+체크포인트 복원 (AC4)"
+        },
+        {
+          "ts": "2026-07-09T07:42:51.250Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-theme-swit-c0eb5-lors-embeds-show-badge-AC2--chromium.png (356e5709def7) - E2E 스크린샷: 테마 전환 좌표 유지+embed 배지 (AC2 UI)"
+        },
+        {
+          "ts": "2026-07-09T07:42:51.308Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-diff-view--82eb9-previews-before-state-AC14--chromium.png (b2ecd911a41b) - E2E 스크린샷: diff 뷰 변경 목록+하이라이트+이전 상태 토글 (AC14 UI)"
+        },
+        {
+          "ts": "2026-07-09T07:42:51.366Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-play-mode--05f65-e-keyboard-navigation-AC11--chromium.png (8bd9c0a42bac) - E2E 스크린샷: 재생 모드 키보드 내비게이션 (AC11)"
+        },
+        {
+          "ts": "2026-07-09T07:42:51.423Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/editor-first-look.png (9213d2cd93e6) - 에디터 전체 UI (사이드바/캔버스/인스펙터/프롬프트 바)"
+        },
+        {
+          "ts": "2026-07-09T07:43:53.164Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/agent-deck-sl-title.png (53e58846518e) - 사람 검증(H3)용 에이전트 생성 덱 타이틀 슬라이드 (get_screenshot 파이프라인 렌더)"
+        },
+        {
+          "ts": "2026-07-09T07:43:53.218Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/agent-deck-sl-loop.png (7159718a0427) - 에이전트 생성 덱 two-column 슬라이드 (dark-tech 셋 4층 적용)"
+        },
+        {
+          "ts": "2026-07-09T07:43:53.271Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/agent-deck-sl-data.png (2a8b370c55ad) - 에이전트 생성 덱 html-embed 테이블 슬라이드"
+        },
+        {
+          "ts": "2026-07-09T07:45:00.206Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-arrow-keys-nudge-s-a69d5-and-by-10-with-shift-AC3-1--chromium.png (791f98bacb4a) - Playwright E2E 종료 스크린샷: editing-arrow-keys-nudge-s-a69d5-and-by-10-with-shift-AC3-1--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:00.467Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-broken-deck-render-1544f-lement-and-issue-badge-AC1--chromium.png (cf2a63092a1a) - Playwright E2E 종료 스크린샷: editing-broken-deck-render-1544f-lement-and-issue-badge-AC1--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:00.738Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-click-selects-drag-d957f-ap-deck-json-updates-AC3-1--chromium.png (d72d24df1880) - Playwright E2E 종료 스크린샷: editing-click-selects-drag-d957f-ap-deck-json-updates-AC3-1--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:00.993Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-double-click-edits-text-inline-AC3-2--chromium.png (c30558af1e49) - Playwright E2E 종료 스크린샷: editing-double-click-edits-text-inline-AC3-2--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:01.224Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-multi-select-via-s-18674-gn-and-distribute-AC3-3-10--chromium.png (17e1db75964e) - Playwright E2E 종료 스크린샷: editing-multi-select-via-s-18674-gn-and-distribute-AC3-3-10--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:01.475Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-palette-adds-text--da92a-cates-Delete-removes-AC3-5--chromium.png (1d19c0f97341) - Playwright E2E 종료 스크린샷: editing-palette-adds-text--da92a-cates-Delete-removes-AC3-5--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:01.713Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-resize-via-handle-updates-w-h-AC3-1--chromium.png (b999df5aa280) - Playwright E2E 종료 스크린샷: editing-resize-via-handle-updates-w-h-AC3-1--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:01.988Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-slide-add-duplicate-delete-drag-reorder-AC3-7--chromium.png (8c8ee28183a3) - Playwright E2E 종료 스크린샷: editing-slide-add-duplicate-delete-drag-reorder-AC3-7--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:02.266Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-token-scoped-style-change-hex-escape-hatch-AC3-4--chromium.png (258a2a165d49) - Playwright E2E 종료 스크린샷: editing-token-scoped-style-change-hex-escape-hatch-AC3-4--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:02.769Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-z-order-bring-to-front-send-to-back-AC3-6--chromium.png (fd2302138f8d) - Playwright E2E 종료 스크린샷: editing-z-order-bring-to-front-send-to-back-AC3-6--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:03.040Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/smoke-editor-shell-loads-chromium.png (e67d90a6d180) - Playwright E2E 종료 스크린샷: smoke-editor-shell-loads-chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:03.467Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-guide-pane-c6649-t-guidelines-merges-AC8-UI--chromium.png (46c2a1a8195b) - Playwright E2E 종료 스크린샷: theme-play-diff-guide-pane-c6649-t-guidelines-merges-AC8-UI--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:03.738Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-pin-note-f-74d95-queues-prompts-AC7-AC13-UI--chromium.png (d35449801d1e) - Playwright E2E 종료 스크린샷: theme-play-diff-pin-note-f-74d95-queues-prompts-AC7-AC13-UI--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:45:04.183Z",
+          "text": "Artifact recorded: screenshot .hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-presenter--3bfe4-ide-synced-navigation-AC11--chromium.png (ebf4152b87db) - Playwright E2E 종료 스크린샷: theme-play-diff-presenter--3bfe4-ide-synced-navigation-AC11--chromium"
+        },
+        {
+          "ts": "2026-07-09T07:46:34.502Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V5-2026-07-09T07-46-34-501Z.log (69424720d718) - verify-run passed: pnpm test:e2e"
+        },
+        {
+          "ts": "2026-07-09T07:46:34.502Z",
+          "text": "Command passed with exit code 0: pnpm test:e2e. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V5-2026-07-09T07-46-34-501Z.log"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifactId": "V5-command-log-2026-07-09T07-42-12-125Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V5-2026-07-09T07-42-12-124Z.log",
+          "description": "verify-run passed: pnpm test:e2e",
+          "createdAt": "2026-07-09T07:42:12.125Z",
+          "bytes": 2776,
+          "sha256": "c7aadddfff8d53caa02e62775263fce165099a0c3ec1d2d01241195de9281f1c",
+          "mimeHint": "text/plain",
+          "command": "pnpm test:e2e",
+          "contractCommand": "pnpm dev",
+          "deviationId": "D1",
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:42:04.130Z",
+          "finishedAt": "2026-07-09T07:42:12.123Z"
+        },
+        {
+          "artifactId": "V5-browser-2026-07-09T07-42-51-141Z",
+          "kind": "browser",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/playwright-report.html",
+          "description": "Playwright HTML report: 18 tests passed (AC1/AC2/AC3/AC4/AC7/AC8/AC11/AC13 UI/AC14)",
+          "createdAt": "2026-07-09T07:42:51.141Z",
+          "bytes": 549062,
+          "sha256": "5f31870c0f61dc65c44228c0a5f50142f805a0115ed13dcbc845493862978256",
+          "mimeHint": "application/octet-stream"
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-42-51-195Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-undo-lanes-Cmd-Z-r-ced67-e-reverts-agent-change-AC4--chromium.png",
+          "description": "E2E 종료 시점 스크린샷: undo 레인 분리+체크포인트 복원 (AC4)",
+          "createdAt": "2026-07-09T07:42:51.196Z",
+          "bytes": 71157,
+          "sha256": "9ba5ff5b91dc1fe8ca1248cea4e9db34fb0caeef03d35fdf39083cd729aa591d",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-42-51-250Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-theme-swit-c0eb5-lors-embeds-show-badge-AC2--chromium.png",
+          "description": "E2E 스크린샷: 테마 전환 좌표 유지+embed 배지 (AC2 UI)",
+          "createdAt": "2026-07-09T07:42:51.250Z",
+          "bytes": 57967,
+          "sha256": "356e5709def793fd23e775d7714f13d0577c20652fe2dd1879bc724e8f881e18",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-42-51-308Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-diff-view--82eb9-previews-before-state-AC14--chromium.png",
+          "description": "E2E 스크린샷: diff 뷰 변경 목록+하이라이트+이전 상태 토글 (AC14 UI)",
+          "createdAt": "2026-07-09T07:42:51.308Z",
+          "bytes": 105336,
+          "sha256": "b2ecd911a41b2d0c52ecf414e4c1a0a0c9ad21ab63489a7c0b223efd348eff9e",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-42-51-366Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-play-mode--05f65-e-keyboard-navigation-AC11--chromium.png",
+          "description": "E2E 스크린샷: 재생 모드 키보드 내비게이션 (AC11)",
+          "createdAt": "2026-07-09T07:42:51.366Z",
+          "bytes": 60710,
+          "sha256": "8bd9c0a42bacf6bcbf977a16b5269cf49669dffc205fc385d4cf2286d9a11259",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-42-51-423Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/editor-first-look.png",
+          "description": "에디터 전체 UI (사이드바/캔버스/인스펙터/프롬프트 바)",
+          "createdAt": "2026-07-09T07:42:51.423Z",
+          "bytes": 90463,
+          "sha256": "9213d2cd93e612dad2410793eb2df2b58d8598c6b4408aad9dca662973f7379d",
+          "mimeHint": "image/png",
+          "width": 1560,
+          "height": 940
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-43-53-164Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/agent-deck-sl-title.png",
+          "description": "사람 검증(H3)용 에이전트 생성 덱 타이틀 슬라이드 (get_screenshot 파이프라인 렌더)",
+          "createdAt": "2026-07-09T07:43:53.164Z",
+          "bytes": 42853,
+          "sha256": "53e58846518e5465b486cad377c000d862ff8dfc254f58ac5a3d459be458f514",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-43-53-218Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/agent-deck-sl-loop.png",
+          "description": "에이전트 생성 덱 two-column 슬라이드 (dark-tech 셋 4층 적용)",
+          "createdAt": "2026-07-09T07:43:53.218Z",
+          "bytes": 51359,
+          "sha256": "7159718a0427663806bfe2247f605ff912d169c522b208e6531b9f30555f6a2a",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-43-53-271Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/screenshots/agent-deck-sl-data.png",
+          "description": "에이전트 생성 덱 html-embed 테이블 슬라이드",
+          "createdAt": "2026-07-09T07:43:53.271Z",
+          "bytes": 43760,
+          "sha256": "2a8b370c55ad71bf70adef80b765ad248b06ceb3785e9af8c54682ca90d18b49",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-00-206Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-arrow-keys-nudge-s-a69d5-and-by-10-with-shift-AC3-1--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-arrow-keys-nudge-s-a69d5-and-by-10-with-shift-AC3-1--chromium",
+          "createdAt": "2026-07-09T07:45:00.206Z",
+          "bytes": 61614,
+          "sha256": "791f98bacb4afc27f662b2c21aa7f2893bf17bcbae8b75b1d6c3beccfd18d36f",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-00-467Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-broken-deck-render-1544f-lement-and-issue-badge-AC1--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-broken-deck-render-1544f-lement-and-issue-badge-AC1--chromium",
+          "createdAt": "2026-07-09T07:45:00.467Z",
+          "bytes": 58345,
+          "sha256": "cf2a63092a1af068fbae3e0a969eba0787255e1a48eccc559775e4b94cd9896f",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-00-737Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-click-selects-drag-d957f-ap-deck-json-updates-AC3-1--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-click-selects-drag-d957f-ap-deck-json-updates-AC3-1--chromium",
+          "createdAt": "2026-07-09T07:45:00.738Z",
+          "bytes": 61699,
+          "sha256": "d72d24df1880ccea1d31075a85544e6f5cf42180db5b75111b24b848cfb6611b",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-00-993Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-double-click-edits-text-inline-AC3-2--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-double-click-edits-text-inline-AC3-2--chromium",
+          "createdAt": "2026-07-09T07:45:00.993Z",
+          "bytes": 69292,
+          "sha256": "c30558af1e49fa218a133bf323cd4e054230124c5a532ec9d5553055ef430b4c",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-01-223Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-multi-select-via-s-18674-gn-and-distribute-AC3-3-10--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-multi-select-via-s-18674-gn-and-distribute-AC3-3-10--chromium",
+          "createdAt": "2026-07-09T07:45:01.224Z",
+          "bytes": 59419,
+          "sha256": "17e1db75964ebb075b5f1f4fba9921a05dc29be205bc44fdb7fbeeb4d14563db",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-01-475Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-palette-adds-text--da92a-cates-Delete-removes-AC3-5--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-palette-adds-text--da92a-cates-Delete-removes-AC3-5--chromium",
+          "createdAt": "2026-07-09T07:45:01.475Z",
+          "bytes": 60335,
+          "sha256": "1d19c0f973415f7eb093d5c41cce979149ef9d031bf0c57542b94c5e2616979a",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-01-712Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-resize-via-handle-updates-w-h-AC3-1--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-resize-via-handle-updates-w-h-AC3-1--chromium",
+          "createdAt": "2026-07-09T07:45:01.713Z",
+          "bytes": 61879,
+          "sha256": "b999df5aa28052280cee5ab50e34493461dae9a73b571de26a0dddb2405de445",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-01-988Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-slide-add-duplicate-delete-drag-reorder-AC3-7--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-slide-add-duplicate-delete-drag-reorder-AC3-7--chromium",
+          "createdAt": "2026-07-09T07:45:01.988Z",
+          "bytes": 51293,
+          "sha256": "8c8ee28183a3689d25b0362eafc3ac15a5d65437af0eb04aa500ddc7e2820e2a",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-02-266Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-token-scoped-style-change-hex-escape-hatch-AC3-4--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-token-scoped-style-change-hex-escape-hatch-AC3-4--chromium",
+          "createdAt": "2026-07-09T07:45:02.266Z",
+          "bytes": 70346,
+          "sha256": "258a2a165d495c9caf2e833f67e8aead3137d032a86dc9a7839bbf2fc6df02e0",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-02-769Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/editing-z-order-bring-to-front-send-to-back-AC3-6--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: editing-z-order-bring-to-front-send-to-back-AC3-6--chromium",
+          "createdAt": "2026-07-09T07:45:02.769Z",
+          "bytes": 65554,
+          "sha256": "fd2302138f8d08aa3bc95552da87839493407e97bb1c281ab0ec982d9aef6b87",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-03-040Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/smoke-editor-shell-loads-chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: smoke-editor-shell-loads-chromium",
+          "createdAt": "2026-07-09T07:45:03.040Z",
+          "bytes": 60306,
+          "sha256": "e67d90a6d1806be7f67a4aca3f6b0b97e41bbf2e9f78777f2969075ba123b89d",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-03-467Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-guide-pane-c6649-t-guidelines-merges-AC8-UI--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: theme-play-diff-guide-pane-c6649-t-guidelines-merges-AC8-UI--chromium",
+          "createdAt": "2026-07-09T07:45:03.467Z",
+          "bytes": 72600,
+          "sha256": "46c2a1a8195b9fea33f581656e94d4d4e1708567c8864d6f048f2acd6a119a47",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-03-737Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-pin-note-f-74d95-queues-prompts-AC7-AC13-UI--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: theme-play-diff-pin-note-f-74d95-queues-prompts-AC7-AC13-UI--chromium",
+          "createdAt": "2026-07-09T07:45:03.738Z",
+          "bytes": 71382,
+          "sha256": "d35449801d1e05f5f1bf078eb28086fbc1a736df4c7d52aad6970f9e4c1c4225",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-screenshot-2026-07-09T07-45-04-183Z",
+          "kind": "screenshot",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/browser/theme-play-diff-presenter--3bfe4-ide-synced-navigation-AC11--chromium.png",
+          "description": "Playwright E2E 종료 스크린샷: theme-play-diff-presenter--3bfe4-ide-synced-navigation-AC11--chromium",
+          "createdAt": "2026-07-09T07:45:04.183Z",
+          "bytes": 22781,
+          "sha256": "ebf4152b87db8d0c0bad9992b5dd59e332c0bea4719e10aa4c56eb7a507a4331",
+          "mimeHint": "image/png",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "artifactId": "V5-command-log-2026-07-09T07-46-34-502Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V5-2026-07-09T07-46-34-501Z.log",
+          "description": "verify-run passed: pnpm test:e2e",
+          "createdAt": "2026-07-09T07:46:34.502Z",
+          "bytes": 2440,
+          "sha256": "69424720d71806c632826a601bb6452142d6567feda0baafa27167fec8232eea",
+          "mimeHint": "text/plain",
+          "command": "pnpm test:e2e",
+          "contractCommand": "pnpm dev",
+          "deviationId": "D2",
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:46:26.310Z",
+          "finishedAt": "2026-07-09T07:46:34.501Z"
+        }
+      ],
+      "evidenceCount": 27,
+      "artifactCount": 25
+    },
+    {
+      "id": "V6",
+      "kind": "verification",
+      "title": "`pnpm test:export` (export 번들 외부요청 0 검사, PDF 페이지 수 = 슬라이드 수, 이미지 로컬라이즈)",
+      "status": "pass",
+      "closed": true,
+      "level": "General",
+      "category": "automated",
+      "tool": "verify-run",
+      "requiredForDone": true,
+      "covers": {
+        "requirements": [
+          "R9",
+          "R10"
+        ],
+        "acceptanceCriteria": [
+          "AC9",
+          "AC10"
+        ],
+        "tasks": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:40:28.400Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V6-2026-07-09T07-40-28-398Z.log (c6115b73dbfd) - verify-run passed: pnpm test:export"
+        },
+        {
+          "ts": "2026-07-09T07:40:28.400Z",
+          "text": "Command passed with exit code 0: pnpm test:export. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V6-2026-07-09T07-40-28-398Z.log"
+        },
+        {
+          "ts": "2026-07-09T07:43:19.046Z",
+          "text": "Artifact recorded: file .hoyeon/implement/agent-native-slides-editor/artifacts/export/bundle/index.html (409ffb4a7b20) - 에이전트 생성 덱의 자기완결 정적 번들 (오프라인 뷰어, 외부요청 0은 test:export에서 검증)"
+        },
+        {
+          "ts": "2026-07-09T07:43:19.100Z",
+          "text": "Artifact recorded: file .hoyeon/implement/agent-native-slides-editor/artifacts/export/agent-generated-deck.pdf (433605934677) - 에이전트 생성 덱 PDF (6 슬라이드 = 6 페이지, Chromium 인쇄 경로)"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifactId": "V6-command-log-2026-07-09T07-40-28-400Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V6-2026-07-09T07-40-28-398Z.log",
+          "description": "verify-run passed: pnpm test:export",
+          "createdAt": "2026-07-09T07:40:28.400Z",
+          "bytes": 790,
+          "sha256": "c6115b73dbfd3b715c0627b05592c315e3e56737921783e3090e728ba0735118",
+          "mimeHint": "text/plain",
+          "command": "pnpm test:export",
+          "contractCommand": "pnpm test:export",
+          "deviationId": null,
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:40:25.827Z",
+          "finishedAt": "2026-07-09T07:40:28.398Z"
+        },
+        {
+          "artifactId": "V6-file-2026-07-09T07-43-19-045Z",
+          "kind": "file",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/export/bundle/index.html",
+          "description": "에이전트 생성 덱의 자기완결 정적 번들 (오프라인 뷰어, 외부요청 0은 test:export에서 검증)",
+          "createdAt": "2026-07-09T07:43:19.046Z",
+          "bytes": 13446,
+          "sha256": "409ffb4a7b200603104bf1d64984ebf1de212e5ab8873d1d1bbfe4f6d6ef613f",
+          "mimeHint": "application/octet-stream"
+        },
+        {
+          "artifactId": "V6-file-2026-07-09T07-43-19-099Z",
+          "kind": "file",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/export/agent-generated-deck.pdf",
+          "description": "에이전트 생성 덱 PDF (6 슬라이드 = 6 페이지, Chromium 인쇄 경로)",
+          "createdAt": "2026-07-09T07:43:19.100Z",
+          "bytes": 205687,
+          "sha256": "4336059346771c2ce7a8c150a1a5b2e3e72fa8fe55dd8a7e20a7e5deba4bedf9",
+          "mimeHint": "application/octet-stream"
+        }
+      ],
+      "evidenceCount": 4,
+      "artifactCount": 3
+    },
+    {
+      "id": "V7",
+      "kind": "verification",
+      "title": "`pnpm test:hook` (hook 스니펫 스크립트를 픽스처 다이제스트로 단독 실행)",
+      "status": "pass",
+      "closed": true,
+      "level": "General",
+      "category": "automated",
+      "tool": "verify-run",
+      "requiredForDone": true,
+      "covers": {
+        "requirements": [
+          "R12"
+        ],
+        "acceptanceCriteria": [
+          "AC12"
+        ],
+        "tasks": []
+      },
+      "evidence": [
+        {
+          "ts": "2026-07-09T07:40:29.448Z",
+          "text": "Artifact recorded: command-log .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V7-2026-07-09T07-40-29-446Z.log (e4e873c096db) - verify-run passed: pnpm test:hook"
+        },
+        {
+          "ts": "2026-07-09T07:40:29.448Z",
+          "text": "Command passed with exit code 0: pnpm test:hook. Log: .hoyeon/implement/agent-native-slides-editor/artifacts/logs/V7-2026-07-09T07-40-29-446Z.log"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifactId": "V7-command-log-2026-07-09T07-40-29-448Z",
+          "kind": "command-log",
+          "path": ".hoyeon/implement/agent-native-slides-editor/artifacts/logs/V7-2026-07-09T07-40-29-446Z.log",
+          "description": "verify-run passed: pnpm test:hook",
+          "createdAt": "2026-07-09T07:40:29.448Z",
+          "bytes": 581,
+          "sha256": "e4e873c096dbc5c4e717107c7e5cd1edc03fd168e251d1332384e789f0aae709",
+          "mimeHint": "text/plain",
+          "command": "pnpm test:hook",
+          "contractCommand": "pnpm test:hook",
+          "deviationId": null,
+          "exitCode": 0,
+          "startedAt": "2026-07-09T07:40:28.466Z",
+          "finishedAt": "2026-07-09T07:40:29.446Z"
+        }
+      ],
+      "evidenceCount": 2,
+      "artifactCount": 1
+    },
+    {
+      "id": "REQ_FIDELITY_REVIEW",
+      "kind": "requirements_fidelity_review",
+      "title": "Requirements fidelity review",
+      "status": "pass",
+      "closed": true,
+      "evidenceCount": 1,
+      "artifactCount": 1
+    },
+    {
+      "id": "REVIEW",
+      "kind": "final_review",
+      "title": "Adversarial final review",
+      "status": "pass",
+      "closed": true,
+      "requiredForDone": true,
+      "evidenceCount": 1,
+      "artifactCount": 1
+    },
+    {
+      "id": "FINALIZE",
+      "kind": "receipt",
+      "title": "Final receipt",
+      "status": "complete",
+      "closed": true,
+      "evidenceCount": 1,
+      "artifactCount": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "VP0",
+      "to": "EP0",
+      "type": "unblocks",
+      "reason": "execution planning starts after verification planning"
+    },
+    {
+      "from": "EP0",
+      "to": "N1",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T1",
+      "to": "N1",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N1",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N1",
+      "to": "V2",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N2",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T2",
+      "to": "N2",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N2",
+      "to": "AC1",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N2",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N2",
+      "to": "V2",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N3",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T3",
+      "to": "N3",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N3",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N3",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N3",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N4",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T4",
+      "to": "N4",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N4",
+      "to": "AC2",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N4",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N4",
+      "to": "V2",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N4",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N5",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T5",
+      "to": "N5",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N5",
+      "to": "AC3",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N5",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N5",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N6",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T6",
+      "to": "N6",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N6",
+      "to": "AC4",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N6",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N6",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N7",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T7",
+      "to": "N7",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N7",
+      "to": "AC5",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N7",
+      "to": "AC6",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N7",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N7",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N7",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N8",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T8",
+      "to": "N8",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N8",
+      "to": "AC7",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N8",
+      "to": "AC8",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N8",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N8",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N9",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T9",
+      "to": "N9",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N9",
+      "to": "AC9",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N9",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N9",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N10",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T10",
+      "to": "N10",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N10",
+      "to": "AC10",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N10",
+      "to": "AC11",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N10",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N10",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N10",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N11",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T11",
+      "to": "N11",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N11",
+      "to": "AC12",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N11",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N11",
+      "to": "V7",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N12",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T12",
+      "to": "N12",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "EP0",
+      "to": "N13",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T13",
+      "to": "N13",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N13",
+      "to": "AC13",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N13",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "EP0",
+      "to": "N14",
+      "type": "unblocks",
+      "reason": "execution node comes from the execution plan"
+    },
+    {
+      "from": "T14",
+      "to": "N14",
+      "type": "decomposes_to",
+      "reason": "PRD task is executed through this implementation node"
+    },
+    {
+      "from": "N14",
+      "to": "AC14",
+      "type": "satisfies",
+      "reason": "execution node covers this acceptance criterion"
+    },
+    {
+      "from": "N14",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "N14",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "execution node is proven by this verification item"
+    },
+    {
+      "from": "VP0",
+      "to": "V1",
+      "type": "plans",
+      "reason": "verification check comes from the verification plan"
+    },
+    {
+      "from": "T1",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R1"
+    },
+    {
+      "from": "T2",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R1"
+    },
+    {
+      "from": "T4",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R2"
+    },
+    {
+      "from": "T3",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R3"
+    },
+    {
+      "from": "T5",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R3"
+    },
+    {
+      "from": "T6",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R4"
+    },
+    {
+      "from": "T7",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R5"
+    },
+    {
+      "from": "T8",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R6"
+    },
+    {
+      "from": "T9",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R8"
+    },
+    {
+      "from": "T10",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R10"
+    },
+    {
+      "from": "T11",
+      "to": "V1",
+      "type": "verified_by",
+      "reason": "verification covers R12"
+    },
+    {
+      "from": "VP0",
+      "to": "V2",
+      "type": "plans",
+      "reason": "verification check comes from the verification plan"
+    },
+    {
+      "from": "AC1",
+      "to": "V2",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC2",
+      "to": "V2",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "T1",
+      "to": "V2",
+      "type": "verified_by",
+      "reason": "verification covers R1"
+    },
+    {
+      "from": "T2",
+      "to": "V2",
+      "type": "verified_by",
+      "reason": "verification covers R1"
+    },
+    {
+      "from": "VP0",
+      "to": "V3",
+      "type": "plans",
+      "reason": "verification check comes from the verification plan"
+    },
+    {
+      "from": "AC4",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC6",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC14",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "T6",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "verification covers R4"
+    },
+    {
+      "from": "T14",
+      "to": "V3",
+      "type": "verified_by",
+      "reason": "verification covers R14"
+    },
+    {
+      "from": "VP0",
+      "to": "V4",
+      "type": "plans",
+      "reason": "verification check comes from the verification plan"
+    },
+    {
+      "from": "AC5",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC6",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC7",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC8",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC13",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "T7",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers R5"
+    },
+    {
+      "from": "T8",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers R6"
+    },
+    {
+      "from": "T13",
+      "to": "V4",
+      "type": "verified_by",
+      "reason": "verification covers R13"
+    },
+    {
+      "from": "VP0",
+      "to": "V5",
+      "type": "plans",
+      "reason": "verification check comes from the verification plan"
+    },
+    {
+      "from": "AC2",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC3",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC11",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC14",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "T3",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers R3"
+    },
+    {
+      "from": "T5",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers R3"
+    },
+    {
+      "from": "T10",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers R11"
+    },
+    {
+      "from": "T14",
+      "to": "V5",
+      "type": "verified_by",
+      "reason": "verification covers R14"
+    },
+    {
+      "from": "VP0",
+      "to": "V6",
+      "type": "plans",
+      "reason": "verification check comes from the verification plan"
+    },
+    {
+      "from": "AC9",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "AC10",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "T9",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "verification covers R9"
+    },
+    {
+      "from": "T3",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "verification covers R10"
+    },
+    {
+      "from": "T10",
+      "to": "V6",
+      "type": "verified_by",
+      "reason": "verification covers R10"
+    },
+    {
+      "from": "VP0",
+      "to": "V7",
+      "type": "plans",
+      "reason": "verification check comes from the verification plan"
+    },
+    {
+      "from": "AC12",
+      "to": "V7",
+      "type": "verified_by",
+      "reason": "verification covers this acceptance criterion"
+    },
+    {
+      "from": "T11",
+      "to": "V7",
+      "type": "verified_by",
+      "reason": "verification covers R12"
+    },
+    {
+      "from": "T1",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T1",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T2",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T2",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T3",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T3",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T4",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T4",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T5",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T5",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T6",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T6",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T7",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T7",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T8",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T8",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T9",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T9",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T10",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T10",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T11",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T11",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T12",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T12",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T13",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T13",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "T14",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "T14",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N1",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N1",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N2",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N2",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N3",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N3",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N4",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N4",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N5",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N5",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N6",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N6",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N7",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N7",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N8",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N8",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N9",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N9",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N10",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N10",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N11",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N11",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N12",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N12",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N13",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N13",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "N14",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "N14",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC1",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC1",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC2",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC2",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC3",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC3",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC4",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC4",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC5",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC5",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC6",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC6",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC7",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC7",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC8",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC8",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC9",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC9",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC10",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC10",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC11",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC11",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC12",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC12",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC13",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC13",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "AC14",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "AC14",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "V1",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "V1",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "V2",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "V2",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "V3",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "V3",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "V4",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "V4",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "V5",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "V5",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "V6",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "V6",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "V7",
+      "to": "REQ_FIDELITY_REVIEW",
+      "type": "requirements_review_input",
+      "reason": "requirements reviewer must audit this item against original user intent and PRD decisions"
+    },
+    {
+      "from": "V7",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit this item and its evidence"
+    },
+    {
+      "from": "REQ_FIDELITY_REVIEW",
+      "to": "REVIEW",
+      "type": "review_input",
+      "reason": "final reviewer must audit the requirements fidelity verdict"
+    },
+    {
+      "from": "REVIEW",
+      "to": "FINALIZE",
+      "type": "gates",
+      "reason": "receipt can be written only after passing final review"
+    }
+  ]
+}

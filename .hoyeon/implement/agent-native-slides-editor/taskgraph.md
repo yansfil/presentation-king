@@ -1,0 +1,515 @@
+# Task Graph: agent-native-slides-editor
+
+- PRD: .hoyeon/prd/agent-native-slides-editor/prd.md
+- Status: complete
+- Generated: 2026-07-09T07:56:00.680Z
+- Nodes: 54
+- Edges: 222
+- Open nodes: 0
+- Verification blocking gaps: 0
+
+## Nodes
+
+- [x] VP0 (verification_plan) - ready: Generate and resolve verification plan
+  - Evidence: 0
+  - Artifacts: 0
+- [x] EP0 (execution_plan) - ready: Generate execution plan from PRD tasks
+  - Evidence: 0
+  - Artifacts: 0
+- [x] T1 (task_rollup) - complete: 모노레포 부트스트랩 + 최소 테스트 하네스(단위/통합/Playwright 실행 골격). Covers R1 기반, 전 V의 전제.
+  - Requirements: R1
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T2 (task_rollup) - complete: deck.json 스키마 + 검증기 + 깨진 요소 표시 정책. Covers R1, AC1.
+  - Requirements: R1
+  - Acceptance Criteria: AC1
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T3 (task_rollup) - complete: 공유 렌더러 (에디터 캔버스 = export HTML = PDF 원본). Covers R3, R10 기반.
+  - Requirements: R3, R10
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T4 (task_rollup) - complete: 디자인 셋 3종 (4층 전부) + init 셋 선택 + 테마 전환. Covers R2, AC2.
+  - Requirements: R2
+  - Acceptance Criteria: AC2
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T5 (task_rollup) - complete: 캔버스 에디터 편집 기능 (이동/리사이즈/스냅, 인라인 텍스트, 멀티선택, 토큰 스타일, 팔레트, z-order, 슬라이드 조작, 정렬/분배). Covers R3, AC3.
+  - Requirements: R3
+  - Acceptance Criteria: AC3
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T6 (task_rollup) - complete: 편집 이벤트 로그 + 사람 레인 undo/redo + 에이전트 체크포인트 복원. Covers R4, AC4.
+  - Requirements: R4
+  - Acceptance Criteria: AC4
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T7 (task_rollup) - complete: 데크 서버(단일 쓰기 큐, 헤드리스 기동) + MCP 서버(도구 세트, 블라스트 반경 강제, 다이제스트 조회/소비, 스크린샷). Covers R5, AC5, AC6.
+  - Requirements: R5
+  - Acceptance Criteria: AC5, AC6
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T8 (task_rollup) - complete: 선택 핀+메모 플로우 + 가이드 2층 편집 패널 + get_guidelines 병합. Covers R6, R7, AC7, AC8.
+  - Requirements: R6, R7
+  - Acceptance Criteria: AC7, AC8
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T9 (task_rollup) - complete: CLI(init/serve/export) + 에셋 파이프라인(외부 이미지 로컬라이즈). Covers R8, R9, AC9.
+  - Requirements: R8, R9
+  - Acceptance Criteria: AC9
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T10 (task_rollup) - complete: Export 정적 번들 + PDF, 재생 모드 + 발표자 보기. Covers R10, R11, AC10, AC11.
+  - Requirements: R10, R11
+  - Acceptance Criteria: AC10, AC11
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T11 (task_rollup) - complete: Claude Code hook 스니펫 + 에이전트용 SKILL/README 문서 (대기 모드 사용법 포함). Covers R12, AC12.
+  - Requirements: R12
+  - Acceptance Criteria: AC12
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T12 (task_rollup) - complete: 검증 일괄 실행 + 사람 검증 준비(에이전트로 실제 샘플 덱 1개 생성해 마감 시나리오 세팅). 순수 검증 태스크.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T13 (task_rollup) - complete: 대기 모드: 웹 에디터 프롬프트 입력창 + 데크 서버 프롬프트 큐 + wait_for_prompt MCP 도구(타임아웃-재호출 패턴). Covers R13, AC13.
+  - Requirements: R13
+  - Acceptance Criteria: AC13
+  - Evidence: 1
+  - Artifacts: 0
+- [x] T14 (task_rollup) - complete: 변경 diff 뷰: 이벤트 로그 기반 시맨틱 diff 계산 + 변경 목록/캔버스 하이라이트/이전 상태 미리보기 UI. Covers R14, AC14.
+  - Requirements: R14
+  - Acceptance Criteria: AC14
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N1 (execution_node) - complete: 모노레포 부트스트랩 + 최소 테스트 하네스(단위/통합/Playwright 실행 골격). Covers R1 기반, 전 V의 전제.
+  - Source Task: T1
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R1; V: V1, V2
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N2 (execution_node) - complete: deck.json 스키마 + 검증기 + 깨진 요소 표시 정책. Covers R1, AC1.
+  - Source Task: T2
+  - Write Scope: deck.json
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R1; AC: AC1; V: V1, V2
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N3 (execution_node) - complete: 공유 렌더러 (에디터 캔버스 = export HTML = PDF 원본). Covers R3, R10 기반.
+  - Source Task: T3
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R3, R10; V: V1, V5, V6
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N4 (execution_node) - complete: 디자인 셋 3종 (4층 전부) + init 셋 선택 + 테마 전환. Covers R2, AC2.
+  - Source Task: T4
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R2; AC: AC2; V: V1, V2, V5
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N5 (execution_node) - complete: 캔버스 에디터 편집 기능 (이동/리사이즈/스냅, 인라인 텍스트, 멀티선택, 토큰 스타일, 팔레트, z-order, 슬라이드 조작, 정렬/분배). Covers R3, AC3.
+  - Source Task: T5
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R3; AC: AC3; V: V1, V5
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N6 (execution_node) - complete: 편집 이벤트 로그 + 사람 레인 undo/redo + 에이전트 체크포인트 복원. Covers R4, AC4.
+  - Source Task: T6
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R4; AC: AC4; V: V1, V3
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N7 (execution_node) - complete: 데크 서버(단일 쓰기 큐, 헤드리스 기동) + MCP 서버(도구 세트, 블라스트 반경 강제, 다이제스트 조회/소비, 스크린샷). Covers R5, AC5, AC6.
+  - Source Task: T7
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R5; AC: AC5, AC6; V: V1, V3, V4
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N8 (execution_node) - complete: 선택 핀+메모 플로우 + 가이드 2층 편집 패널 + get_guidelines 병합. Covers R6, R7, AC7, AC8.
+  - Source Task: T8
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R6, R7; AC: AC7, AC8; V: V1, V4
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N9 (execution_node) - complete: CLI(init/serve/export) + 에셋 파이프라인(외부 이미지 로컬라이즈). Covers R8, R9, AC9.
+  - Source Task: T9
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R8, R9; AC: AC9; V: V1, V6
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N10 (execution_node) - complete: Export 정적 번들 + PDF, 재생 모드 + 발표자 보기. Covers R10, R11, AC10, AC11.
+  - Source Task: T10
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R10, R11; AC: AC10, AC11; V: V1, V5, V6
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N11 (execution_node) - complete: Claude Code hook 스니펫 + 에이전트용 SKILL/README 문서 (대기 모드 사용법 포함). Covers R12, AC12.
+  - Source Task: T11
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R12; AC: AC12; V: V1, V7
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N12 (execution_node) - complete: 검증 일괄 실행 + 사람 검증 준비(에이전트로 실제 샘플 덱 1개 생성해 마감 시나리오 세팅). 순수 검증 태스크.
+  - Source Task: T12
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: unmapped
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N13 (execution_node) - complete: 대기 모드: 웹 에디터 프롬프트 입력창 + 데크 서버 프롬프트 큐 + wait_for_prompt MCP 도구(타임아웃-재호출 패턴). Covers R13, AC13.
+  - Source Task: T13
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R13; AC: AC13; V: V4
+  - Evidence: 1
+  - Artifacts: 0
+- [x] N14 (execution_node) - complete: 변경 diff 뷰: 이벤트 로그 기반 시맨틱 diff 계산 + 변경 목록/캔버스 하이라이트/이전 상태 미리보기 UI. Covers R14, AC14.
+  - Source Task: T14
+  - Write Scope: deck.json, assets/, guide.md
+  - Risk: medium
+  - Parallel Safe: yes
+  - Covers: R: R14; AC: AC14; V: V3, V5
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC1 (acceptance_criterion) - met: 스키마 위반 deck.json(잘못된 타입/좌표/누락 ID/미지 토큰)에 검증기가 위치 특정 오류를 반환하고, 유효 파일은 통과한다. 위반 파일을 열면 에디터가 깨진 요소 표시 상태로 렌더링된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC2 (acceptance_criterion) - met: `init`에서 3종 셋을 선택할 수 있고, 생성된 샘플 덱은 토큰 참조만 사용하며, 테마 전환 시 요소 좌표/레이아웃은 유지된 채 색/타이포만 바뀐다. html-embed 요소는 "테마 미적용"으로 표시된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC3 (acceptance_criterion) - met: 편집 기능 1~7, 9, 10이 에디터에서 마우스/키보드로 수행되고, 각 편집이 deck.json 파일에 반영된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC4 (acceptance_criterion) - met: Cmd+Z는 직전 사람 편집만 되돌리고 에이전트 변경에는 영향을 주지 않으며, 에이전트 변경은 체크포인트 목록에서 선택 복원으로 되돌려진다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC5 (acceptance_criterion) - met: 핀 선택이 있는 상태에서 핀 밖 요소를 대상으로 한 apply_ops는 거부되어 오류를 반환하고 덱은 변하지 않는다. 핀이 없으면 덱 전체 ops가 허용된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC6 (acceptance_criterion) - met: 사람이 편집한 뒤 에이전트가 다이제스트를 조회하면 마지막 체크포인트 이후의 변경 요약(요소 ID, 변경 종류)을 받고, 소비 후 재조회하면 빈 결과를 받는다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC7 (acceptance_criterion) - met: 에디터에서 핀한 선택(요소/페이지)과 메모가 get_selection 응답에 그대로 나타난다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC8 (acceptance_criterion) - met: get_guidelines 응답에 전역 가이드 + 덱 가이드 + 현재 디자인 셋의 에이전트 지침이 병합되어 반환된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC9 (acceptance_criterion) - met: 외부 URL 이미지를 (에디터 또는 apply_ops로) 삽입하면 `assets/`로 다운로드되고 deck.json 참조가 상대경로로 저장된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC10 (acceptance_criterion) - met: export된 정적 번들은 오프라인(외부 네트워크 요청 0)에서 렌더되고, PDF는 슬라이드 수와 동일한 페이지로 생성된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC11 (acceptance_criterion) - met: 재생 모드가 풀스크린+키보드 넘김으로 동작하고, 발표자 보기에 노트와 다음 슬라이드가 표시된다.
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC12 (acceptance_criterion) - met: hook 스니펫을 설치하면 미소비 다이제스트가 있을 때 세션 시작 시 요약 텍스트가 주입된다 (스니펫 스크립트 단독 실행으로 검증 가능).
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC13 (acceptance_criterion) - met: 에이전트가 wait_for_prompt를 호출하고 대기 중일 때 웹 에디터에서 프롬프트를 입력하면, 도구가 해당 텍스트와 핀 선택 정보를 반환한다. 입력이 없으면 정의된 타임아웃 후 "no prompt" 응답으...
+  - Evidence: 1
+  - Artifacts: 0
+- [x] AC14 (acceptance_criterion) - met: 에이전트가 apply_ops로 변경을 만들면 해당 체크포인트의 diff 뷰에 변경 요소 목록이 나타나고, 캔버스에서 변경 요소가 하이라이트되며, 이전 상태 미리보기 토글이 동작한다. diff 계산 함수는 요소 ...
+  - Evidence: 1
+  - Artifacts: 0
+- [x] V1 (verification) - pass: `pnpm build && pnpm typecheck && pnpm lint`
+  - Covers: R: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+  - Tool: verify-run
+  - Required For Done: yes
+  - Evidence: 6
+  - Artifacts: 3
+- [x] V2 (verification) - pass: `pnpm test:schema` (vitest - 검증기 유효/위반 픽스처)
+  - Covers: R: R1; AC: AC1, AC2
+  - Tool: verify-run
+  - Required For Done: yes
+  - Evidence: 2
+  - Artifacts: 1
+- [x] V3 (verification) - pass: `pnpm test:history` (vitest - 이벤트 로그/undo 레인/체크포인트/다이제스트/diff 계산 단위 테스트)
+  - Covers: R: R4, R14; AC: AC4, AC6, AC14
+  - Tool: verify-run
+  - Required For Done: yes
+  - Evidence: 2
+  - Artifacts: 1
+- [x] V4 (verification) - pass: `pnpm test:mcp` (데크 서버+MCP 통합 테스트 - 블라스트 반경 거부, 선택/가이드 노출, 다이제스트 소비, wait_for_prompt 왕복/타임아웃)
+  - Covers: R: R5, R6, R7, R13; AC: AC5, AC6, AC7, AC8, AC13
+  - Tool: verify-run
+  - Required For Done: yes
+  - Evidence: 2
+  - Artifacts: 1
+- [x] V5 (verification) - pass: `pnpm dev`로 에디터 기동(기본 http://localhost:5173) 후 `pnpm test:e2e` (Playwright)
+  - Covers: R: R3, R11, R14; AC: AC2, AC3, AC11, AC14
+  - Tool: chromux
+  - Required For Done: yes
+  - Evidence: 27
+  - Artifacts: 25
+- [x] V6 (verification) - pass: `pnpm test:export` (export 번들 외부요청 0 검사, PDF 페이지 수 = 슬라이드 수, 이미지 로컬라이즈)
+  - Covers: R: R9, R10; AC: AC9, AC10
+  - Tool: verify-run
+  - Required For Done: yes
+  - Evidence: 4
+  - Artifacts: 3
+- [x] V7 (verification) - pass: `pnpm test:hook` (hook 스니펫 스크립트를 픽스처 다이제스트로 단독 실행)
+  - Covers: R: R12; AC: AC12
+  - Tool: verify-run
+  - Required For Done: yes
+  - Evidence: 2
+  - Artifacts: 1
+- [x] REQ_FIDELITY_REVIEW (requirements_fidelity_review) - pass: Requirements fidelity review
+  - Evidence: 1
+  - Artifacts: 1
+- [x] REVIEW (final_review) - pass: Adversarial final review
+  - Required For Done: yes
+  - Evidence: 1
+  - Artifacts: 1
+- [x] FINALIZE (receipt) - complete: Final receipt
+  - Evidence: 1
+  - Artifacts: 1
+
+## Edges
+
+- VP0 -> EP0 (unblocks): execution planning starts after verification planning
+- EP0 -> N1 (unblocks): execution node comes from the execution plan
+- T1 -> N1 (decomposes_to): PRD task is executed through this implementation node
+- N1 -> V1 (verified_by): execution node is proven by this verification item
+- N1 -> V2 (verified_by): execution node is proven by this verification item
+- EP0 -> N2 (unblocks): execution node comes from the execution plan
+- T2 -> N2 (decomposes_to): PRD task is executed through this implementation node
+- N2 -> AC1 (satisfies): execution node covers this acceptance criterion
+- N2 -> V1 (verified_by): execution node is proven by this verification item
+- N2 -> V2 (verified_by): execution node is proven by this verification item
+- EP0 -> N3 (unblocks): execution node comes from the execution plan
+- T3 -> N3 (decomposes_to): PRD task is executed through this implementation node
+- N3 -> V1 (verified_by): execution node is proven by this verification item
+- N3 -> V5 (verified_by): execution node is proven by this verification item
+- N3 -> V6 (verified_by): execution node is proven by this verification item
+- EP0 -> N4 (unblocks): execution node comes from the execution plan
+- T4 -> N4 (decomposes_to): PRD task is executed through this implementation node
+- N4 -> AC2 (satisfies): execution node covers this acceptance criterion
+- N4 -> V1 (verified_by): execution node is proven by this verification item
+- N4 -> V2 (verified_by): execution node is proven by this verification item
+- N4 -> V5 (verified_by): execution node is proven by this verification item
+- EP0 -> N5 (unblocks): execution node comes from the execution plan
+- T5 -> N5 (decomposes_to): PRD task is executed through this implementation node
+- N5 -> AC3 (satisfies): execution node covers this acceptance criterion
+- N5 -> V1 (verified_by): execution node is proven by this verification item
+- N5 -> V5 (verified_by): execution node is proven by this verification item
+- EP0 -> N6 (unblocks): execution node comes from the execution plan
+- T6 -> N6 (decomposes_to): PRD task is executed through this implementation node
+- N6 -> AC4 (satisfies): execution node covers this acceptance criterion
+- N6 -> V1 (verified_by): execution node is proven by this verification item
+- N6 -> V3 (verified_by): execution node is proven by this verification item
+- EP0 -> N7 (unblocks): execution node comes from the execution plan
+- T7 -> N7 (decomposes_to): PRD task is executed through this implementation node
+- N7 -> AC5 (satisfies): execution node covers this acceptance criterion
+- N7 -> AC6 (satisfies): execution node covers this acceptance criterion
+- N7 -> V1 (verified_by): execution node is proven by this verification item
+- N7 -> V3 (verified_by): execution node is proven by this verification item
+- N7 -> V4 (verified_by): execution node is proven by this verification item
+- EP0 -> N8 (unblocks): execution node comes from the execution plan
+- T8 -> N8 (decomposes_to): PRD task is executed through this implementation node
+- N8 -> AC7 (satisfies): execution node covers this acceptance criterion
+- N8 -> AC8 (satisfies): execution node covers this acceptance criterion
+- N8 -> V1 (verified_by): execution node is proven by this verification item
+- N8 -> V4 (verified_by): execution node is proven by this verification item
+- EP0 -> N9 (unblocks): execution node comes from the execution plan
+- T9 -> N9 (decomposes_to): PRD task is executed through this implementation node
+- N9 -> AC9 (satisfies): execution node covers this acceptance criterion
+- N9 -> V1 (verified_by): execution node is proven by this verification item
+- N9 -> V6 (verified_by): execution node is proven by this verification item
+- EP0 -> N10 (unblocks): execution node comes from the execution plan
+- T10 -> N10 (decomposes_to): PRD task is executed through this implementation node
+- N10 -> AC10 (satisfies): execution node covers this acceptance criterion
+- N10 -> AC11 (satisfies): execution node covers this acceptance criterion
+- N10 -> V1 (verified_by): execution node is proven by this verification item
+- N10 -> V5 (verified_by): execution node is proven by this verification item
+- N10 -> V6 (verified_by): execution node is proven by this verification item
+- EP0 -> N11 (unblocks): execution node comes from the execution plan
+- T11 -> N11 (decomposes_to): PRD task is executed through this implementation node
+- N11 -> AC12 (satisfies): execution node covers this acceptance criterion
+- N11 -> V1 (verified_by): execution node is proven by this verification item
+- N11 -> V7 (verified_by): execution node is proven by this verification item
+- EP0 -> N12 (unblocks): execution node comes from the execution plan
+- T12 -> N12 (decomposes_to): PRD task is executed through this implementation node
+- EP0 -> N13 (unblocks): execution node comes from the execution plan
+- T13 -> N13 (decomposes_to): PRD task is executed through this implementation node
+- N13 -> AC13 (satisfies): execution node covers this acceptance criterion
+- N13 -> V4 (verified_by): execution node is proven by this verification item
+- EP0 -> N14 (unblocks): execution node comes from the execution plan
+- T14 -> N14 (decomposes_to): PRD task is executed through this implementation node
+- N14 -> AC14 (satisfies): execution node covers this acceptance criterion
+- N14 -> V3 (verified_by): execution node is proven by this verification item
+- N14 -> V5 (verified_by): execution node is proven by this verification item
+- VP0 -> V1 (plans): verification check comes from the verification plan
+- T1 -> V1 (verified_by): verification covers R1
+- T2 -> V1 (verified_by): verification covers R1
+- T4 -> V1 (verified_by): verification covers R2
+- T3 -> V1 (verified_by): verification covers R3
+- T5 -> V1 (verified_by): verification covers R3
+- T6 -> V1 (verified_by): verification covers R4
+- T7 -> V1 (verified_by): verification covers R5
+- T8 -> V1 (verified_by): verification covers R6
+- T9 -> V1 (verified_by): verification covers R8
+- T10 -> V1 (verified_by): verification covers R10
+- T11 -> V1 (verified_by): verification covers R12
+- VP0 -> V2 (plans): verification check comes from the verification plan
+- AC1 -> V2 (verified_by): verification covers this acceptance criterion
+- AC2 -> V2 (verified_by): verification covers this acceptance criterion
+- T1 -> V2 (verified_by): verification covers R1
+- T2 -> V2 (verified_by): verification covers R1
+- VP0 -> V3 (plans): verification check comes from the verification plan
+- AC4 -> V3 (verified_by): verification covers this acceptance criterion
+- AC6 -> V3 (verified_by): verification covers this acceptance criterion
+- AC14 -> V3 (verified_by): verification covers this acceptance criterion
+- T6 -> V3 (verified_by): verification covers R4
+- T14 -> V3 (verified_by): verification covers R14
+- VP0 -> V4 (plans): verification check comes from the verification plan
+- AC5 -> V4 (verified_by): verification covers this acceptance criterion
+- AC6 -> V4 (verified_by): verification covers this acceptance criterion
+- AC7 -> V4 (verified_by): verification covers this acceptance criterion
+- AC8 -> V4 (verified_by): verification covers this acceptance criterion
+- AC13 -> V4 (verified_by): verification covers this acceptance criterion
+- T7 -> V4 (verified_by): verification covers R5
+- T8 -> V4 (verified_by): verification covers R6
+- T13 -> V4 (verified_by): verification covers R13
+- VP0 -> V5 (plans): verification check comes from the verification plan
+- AC2 -> V5 (verified_by): verification covers this acceptance criterion
+- AC3 -> V5 (verified_by): verification covers this acceptance criterion
+- AC11 -> V5 (verified_by): verification covers this acceptance criterion
+- AC14 -> V5 (verified_by): verification covers this acceptance criterion
+- T3 -> V5 (verified_by): verification covers R3
+- T5 -> V5 (verified_by): verification covers R3
+- T10 -> V5 (verified_by): verification covers R11
+- T14 -> V5 (verified_by): verification covers R14
+- VP0 -> V6 (plans): verification check comes from the verification plan
+- AC9 -> V6 (verified_by): verification covers this acceptance criterion
+- AC10 -> V6 (verified_by): verification covers this acceptance criterion
+- T9 -> V6 (verified_by): verification covers R9
+- T3 -> V6 (verified_by): verification covers R10
+- T10 -> V6 (verified_by): verification covers R10
+- VP0 -> V7 (plans): verification check comes from the verification plan
+- AC12 -> V7 (verified_by): verification covers this acceptance criterion
+- T11 -> V7 (verified_by): verification covers R12
+- T1 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T1 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T2 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T2 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T3 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T3 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T4 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T4 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T5 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T5 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T6 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T6 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T7 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T7 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T8 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T8 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T9 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T9 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T10 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T10 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T11 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T11 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T12 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T12 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T13 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T13 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- T14 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- T14 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N1 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N1 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N2 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N2 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N3 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N3 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N4 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N4 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N5 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N5 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N6 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N6 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N7 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N7 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N8 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N8 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N9 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N9 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N10 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N10 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N11 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N11 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N12 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N12 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N13 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N13 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- N14 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- N14 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC1 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC1 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC2 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC2 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC3 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC3 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC4 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC4 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC5 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC5 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC6 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC6 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC7 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC7 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC8 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC8 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC9 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC9 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC10 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC10 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC11 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC11 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC12 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC12 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC13 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC13 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- AC14 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- AC14 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- V1 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- V1 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- V2 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- V2 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- V3 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- V3 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- V4 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- V4 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- V5 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- V5 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- V6 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- V6 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- V7 -> REQ_FIDELITY_REVIEW (requirements_review_input): requirements reviewer must audit this item against original user intent and PRD decisions
+- V7 -> REVIEW (review_input): final reviewer must audit this item and its evidence
+- REQ_FIDELITY_REVIEW -> REVIEW (review_input): final reviewer must audit the requirements fidelity verdict
+- REVIEW -> FINALIZE (gates): receipt can be written only after passing final review

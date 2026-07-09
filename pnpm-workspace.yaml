@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+
+onlyBuiltDependencies:
+  - esbuild
+  - "@tailwindcss/oxide"
+  - playwright
+  - playwright-chromium

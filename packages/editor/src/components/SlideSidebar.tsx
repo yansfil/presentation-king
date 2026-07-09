@@ -1,0 +1,127 @@
+import { useMemo, useState } from 'react';
+import { newSlideId, type EditorSlide } from '@presentation-king/schema';
+import { renderSlide } from '@presentation-king/renderer';
+import { useEditor } from '../state';
+
+const THUMB_SCALE = 0.115;
+
+function Thumb({ slide }: { slide: EditorSlide }) {
+  const { deck } = useEditor();
+  const html = useMemo(
+    () => (deck ? renderSlide(deck, slide, { mode: 'editor', assetBase: '/assets-deck/' }) : ''),
+    [deck, slide],
+  );
+  return (
+    <div
+      className="pointer-events-none origin-top-left"
+      style={{ transform: `scale(${THUMB_SCALE})`, width: 1280, height: 720 }}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
+
+export default function SlideSidebar() {
+  const editor = useEditor();
+  const { deck, currentSlideId, setCurrentSlideId, applyOps } = editor;
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [overIndex, setOverIndex] = useState<number | null>(null);
+  const dragging = dragIndex !== null;
+
+  if (!deck) return null;
+  const slides = deck.slides;
+
+  const addSlide = () => {
+    const slide: EditorSlide = { id: newSlideId(), elements: [] };
+    void applyOps(
+      [{ type: 'add_slide', slide: slide as never, index: slides.length }],
+      'Add slide',
+    ).then((ok) => ok && setCurrentSlideId(slide.id));
+  };
+
+  const duplicateSlide = (slide: EditorSlide, index: number) => {
+    const copy = structuredClone(slide) as EditorSlide;
+    copy.id = newSlideId();
+    copy.elements = copy.elements.map((el) => ({
+      ...el,
+      id: `${el.id.split('-')[0]}-${Math.random().toString(36).slice(2, 10)}`,
+    }));
+    void applyOps([{ type: 'add_slide', slide: copy as never, index: index + 1 }], 'Duplicate slide');
+  };
+
+  const removeSlide = (slide: EditorSlide) => {
+    void applyOps([{ type: 'remove_slide', slideId: slide.id }], 'Delete slide');
+  };
+
+  const onDrop = (to: number) => {
+    if (dragIndex === null || dragIndex === to) return;
+    const slide = slides[dragIndex]!;
+    void applyOps([{ type: 'move_slide', slideId: slide.id, index: to }], 'Reorder slides');
+  };
+
+  return (
+    <div
+      data-testid="slide-sidebar"
+      className="flex w-44 shrink-0 flex-col gap-2 overflow-y-auto border-r border-ui-border bg-ui-panel p-2"
+    >
+      {slides.map((slide, i) => (
+        <div
+          key={slide.id}
+          data-testid={`slide-thumb-${slide.id}`}
+          onMouseDown={(e) => {
+            if (e.button === 0) setDragIndex(i);
+          }}
+          onMouseEnter={() => {
+            if (dragging) setOverIndex(i);
+          }}
+          onMouseUp={() => {
+            if (dragging && overIndex !== null) onDrop(overIndex);
+            setDragIndex(null);
+            setOverIndex(null);
+          }}
+          onClick={() => setCurrentSlideId(slide.id)}
+          className={`group relative cursor-pointer rounded-ui-sm border ${
+            slide.id === currentSlideId ? 'border-ui-accent' : 'border-ui-border'
+          } ${overIndex === i && dragIndex !== null && dragIndex !== i ? 'ring-2 ring-ui-accent' : ''}`}
+        >
+          <div className="pointer-events-none h-[83px] w-[147px] overflow-hidden rounded-ui-sm bg-white">
+            <Thumb slide={slide} />
+          </div>
+          <div className="absolute bottom-0.5 left-1 rounded bg-black/50 px-1 text-[10px] text-white">
+            {i + 1}
+          </div>
+          <div className="absolute top-0.5 right-0.5 hidden gap-0.5 group-hover:flex">
+            <button
+              title="Duplicate slide"
+              data-testid={`slide-duplicate-${slide.id}`}
+              className="rounded bg-black/60 px-1 text-[10px] text-white hover:bg-black/80"
+              onClick={(e) => {
+                e.stopPropagation();
+                duplicateSlide(slide, i);
+              }}
+            >
+              ⧉
+            </button>
+            <button
+              title="Delete slide"
+              data-testid={`slide-delete-${slide.id}`}
+              className="rounded bg-black/60 px-1 text-[10px] text-white hover:bg-ui-danger"
+              onClick={(e) => {
+                e.stopPropagation();
+                removeSlide(slide);
+              }}
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      ))}
+      <button
+        data-testid="slide-add"
+        onClick={addSlide}
+        className="rounded-ui-sm border border-dashed border-ui-border py-2 text-sm text-ui-text-dim hover:border-ui-accent hover:text-ui-accent"
+      >
+        + Slide
+      </button>
+    </div>
+  );
+}

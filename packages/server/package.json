@@ -1,0 +1,35 @@
+{
+  "name": "@presentation-king/server",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mcp-bin": "./dist/mcp-bin.js"
+  },
+  "bin": {
+    "presentation-king-mcp": "./dist/mcp-bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.13.0",
+    "@presentation-king/design-sets": "workspace:*",
+    "@presentation-king/renderer": "workspace:*",
+    "@presentation-king/schema": "workspace:*",
+    "playwright": "^1.53.0",
+    "ws": "^8.18.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.0"
+  }
+}
