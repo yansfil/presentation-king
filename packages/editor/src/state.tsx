@@ -41,8 +41,12 @@ interface EditorState {
   designSets: DesignSet[];
   currentSlideId: string | null;
   selectedIds: string[];
+  /** Multi-selected slide ids (shift+click in the sidebar). */
+  selectedSlideIds: string[];
   pin: PinnedSelection | null;
   agentWaiting: boolean;
+  /** MCP clients currently heartbeating against the deck server. */
+  agents: { name: string; lastSeen: number }[];
   viewMode: ViewMode;
   diffView: DiffViewState | null;
   toasts: Toast[];
@@ -52,6 +56,7 @@ interface EditorState {
   currentSlide: EditorSlide | null;
   setCurrentSlideId(id: string): void;
   setSelectedIds(ids: string[]): void;
+  setSelectedSlideIds(ids: string[]): void;
   applyOps(ops: Op[], label?: string): Promise<boolean>;
   undo(): Promise<void>;
   redo(): Promise<void>;
@@ -77,8 +82,10 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [designSets, setDesignSets] = useState<DesignSet[]>([]);
   const [currentSlideId, setCurrentSlideId] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectedSlideIds, setSelectedSlideIds] = useState<string[]>([]);
   const [pin, setPinState] = useState<PinnedSelection | null>(null);
   const [agentWaiting, setAgentWaiting] = useState(false);
+  const [agents, setAgents] = useState<{ name: string; lastSeen: number }[]>([]);
   const [viewMode, setViewMode] = useState<ViewMode>('edit');
   const [diffView, setDiffView] = useState<DiffViewState | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -108,6 +115,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     const sel = await api.selection();
     setPinState(sel.pin);
     setAgentWaiting(sel.agentWaiting);
+    setAgents(sel.agents ?? []);
   }, []);
 
   useEffect(() => {
@@ -119,11 +127,16 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       .catch(() => undefined);
     const disconnect = connectWs((event) => {
       if (event.type === 'deck') refresh().catch(() => undefined);
-      if (event.type === 'selection' || event.type === 'prompt-state') {
+      if (event.type === 'selection' || event.type === 'prompt-state' || event.type === 'agents') {
         refreshSelection().catch(() => undefined);
       }
     });
-    return disconnect;
+    // Poll occasionally so disconnected MCP clients age out of the UI.
+    const agentPoll = setInterval(() => refreshSelection().catch(() => undefined), 15_000);
+    return () => {
+      clearInterval(agentPoll);
+      disconnect();
+    };
   }, [refresh, refreshSelection, toast]);
 
   const blockedByPreview = useCallback(() => {
@@ -198,8 +211,10 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       designSets,
       currentSlideId,
       selectedIds,
+      selectedSlideIds,
       pin,
       agentWaiting,
+      agents,
       viewMode,
       diffView,
       toasts,
@@ -208,8 +223,10 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       setCurrentSlideId: (id) => {
         setCurrentSlideId(id);
         setSelectedIds([]);
+        setSelectedSlideIds([id]);
       },
       setSelectedIds,
+      setSelectedSlideIds,
       applyOps,
       undo,
       redo,
@@ -224,8 +241,10 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     designSets,
     currentSlideId,
     selectedIds,
+    selectedSlideIds,
     pin,
     agentWaiting,
+    agents,
     viewMode,
     diffView,
     toasts,

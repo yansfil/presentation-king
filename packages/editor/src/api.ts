@@ -59,7 +59,11 @@ export const api = {
   rangeDetail: (id: string) =>
     request<{ range: RangeDetail }>(`/api/ranges/${encodeURIComponent(id)}`),
   selection: () =>
-    request<{ pin: PinnedSelection | null; agentWaiting: boolean }>('/api/selection'),
+    request<{
+      pin: PinnedSelection | null;
+      agentWaiting: boolean;
+      agents: { name: string; lastSeen: number }[];
+    }>('/api/selection'),
   setPin: (pin: PinnedSelection | null) =>
     request<{ ok: boolean }>('/api/selection', {
       method: 'PUT',

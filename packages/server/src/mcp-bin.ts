@@ -24,6 +24,17 @@ async function main(): Promise<void> {
   console.error(
     `[presentation-king-mcp] deck: ${deckDir} — deck server ${started ? 'started headless at' : 'reused at'} ${url}`,
   );
+  // Presence heartbeat: lets the editor show "MCP connected" in real time.
+  const peerId = `mcp-${process.pid}`;
+  const beat = () =>
+    fetch(`${url}/api/agent/heartbeat`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id: peerId, name: `mcp (pid ${process.pid})` }),
+    }).catch(() => undefined);
+  void beat();
+  setInterval(() => void beat(), 10_000).unref();
+
   const server = createMcpServer(url, deckDir);
   const transport = new StdioServerTransport();
   await server.connect(transport);

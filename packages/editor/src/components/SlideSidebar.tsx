@@ -22,7 +22,8 @@ function Thumb({ slide }: { slide: EditorSlide }) {
 
 export default function SlideSidebar() {
   const editor = useEditor();
-  const { deck, currentSlideId, setCurrentSlideId, applyOps } = editor;
+  const { deck, currentSlideId, setCurrentSlideId, applyOps, selectedSlideIds, setSelectedSlideIds } =
+    editor;
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [overIndex, setOverIndex] = useState<number | null>(null);
   const dragging = dragIndex !== null;
@@ -70,7 +71,7 @@ export default function SlideSidebar() {
           key={slide.id}
           data-testid={`slide-thumb-${slide.id}`}
           onMouseDown={(e) => {
-            if (e.button === 0) setDragIndex(i);
+            if (e.button === 0 && !e.shiftKey) setDragIndex(i);
           }}
           onMouseEnter={() => {
             if (dragging) setOverIndex(i);
@@ -80,10 +81,23 @@ export default function SlideSidebar() {
             setDragIndex(null);
             setOverIndex(null);
           }}
-          onClick={() => setCurrentSlideId(slide.id)}
+          onClick={(e) => {
+            if (e.shiftKey) {
+              // Shift+click toggles slide multi-selection.
+              setSelectedSlideIds(
+                selectedSlideIds.includes(slide.id)
+                  ? selectedSlideIds.filter((id) => id !== slide.id)
+                  : [...selectedSlideIds, slide.id],
+              );
+            } else {
+              setCurrentSlideId(slide.id);
+            }
+          }}
           className={`group relative cursor-pointer rounded-ui-sm border ${
             slide.id === currentSlideId ? 'border-ui-accent' : 'border-ui-border'
-          } ${overIndex === i && dragIndex !== null && dragIndex !== i ? 'ring-2 ring-ui-accent' : ''}`}
+          } ${selectedSlideIds.length > 1 && selectedSlideIds.includes(slide.id) ? 'ring-2 ring-ui-accent' : ''} ${
+            overIndex === i && dragIndex !== null && dragIndex !== i ? 'ring-2 ring-ui-accent' : ''
+          }`}
         >
           <div className="pointer-events-none h-[83px] w-[147px] overflow-hidden rounded-ui-sm bg-white">
             <Thumb slide={slide} />
@@ -117,6 +131,57 @@ export default function SlideSidebar() {
           </div>
         </div>
       ))}
+      {selectedSlideIds.length > 1 && (
+        <div
+          data-testid="slides-multi-bar"
+          className="flex flex-col gap-1 rounded-ui-sm border border-ui-accent bg-ui-accent-soft/30 p-1.5"
+        >
+          <span className="text-[10px] text-ui-accent">{selectedSlideIds.length} slides selected</span>
+          <div className="flex gap-1">
+            <button
+              data-testid="slides-duplicate"
+              className="flex-1 rounded bg-ui-panel-2 px-1 py-0.5 text-[10px] hover:text-ui-accent"
+              onClick={() => {
+                const ordered = slides.filter((s) => selectedSlideIds.includes(s.id));
+                const copies = ordered.map((s) => {
+                  const copy = structuredClone(s) as EditorSlide;
+                  copy.id = newSlideId();
+                  copy.elements = copy.elements.map((el) => ({
+                    ...el,
+                    id: `${el.id.split('-')[0]}-${Math.random().toString(36).slice(2, 10)}`,
+                  }));
+                  return copy;
+                });
+                void applyOps(
+                  copies.map((slide) => ({ type: 'add_slide', slide: slide as never })),
+                  'Duplicate slides',
+                ).then((ok) => ok && setSelectedSlideIds(copies.map((c) => c.id)));
+              }}
+            >
+              ⧉ Duplicate
+            </button>
+            <button
+              data-testid="slides-delete"
+              className="flex-1 rounded bg-ui-panel-2 px-1 py-0.5 text-[10px] hover:text-ui-danger"
+              onClick={() => {
+                void applyOps(
+                  selectedSlideIds.map((slideId) => ({ type: 'remove_slide', slideId })),
+                  'Delete slides',
+                ).then((ok) => {
+                  if (ok) {
+                    setSelectedSlideIds([]);
+                    editor.toast(
+                      `슬라이드 ${selectedSlideIds.length}장을 삭제했어요 — Undo(↺)로 되돌릴 수 있어요`,
+                    );
+                  }
+                });
+              }}
+            >
+              ✕ Delete
+            </button>
+          </div>
+        </div>
+      )}
       <button
         data-testid="slide-add"
         onClick={addSlide}

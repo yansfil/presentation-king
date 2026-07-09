@@ -137,7 +137,17 @@ export function createHttpServer(opts: HttpServerOptions): http.Server {
       return json(res, 200, { range });
     }
     if (route === 'GET /api/selection') {
-      return json(res, 200, { pin: store.pin, agentWaiting: store.agentWaiting });
+      return json(res, 200, {
+        pin: store.pin,
+        agentWaiting: store.agentWaiting,
+        agents: store.connectedAgents,
+      });
+    }
+    if (route === 'POST /api/agent/heartbeat') {
+      const body = (await readBody(req)) as { id?: string; name?: string };
+      if (!body.id) return json(res, 400, { error: 'id required' });
+      store.agentHeartbeat(body.id, body.name ?? 'agent');
+      return json(res, 200, { ok: true });
     }
     if (route === 'PUT /api/selection') {
       const body = (await readBody(req)) as { pin?: PinnedSelection | null };

@@ -14,6 +14,8 @@ Free, open source, no built-in AI: the reasoning always comes from the agent sub
 
 ## Quick start
 
+> 로컬 설치·MCP 등록·스킬/훅 설치의 전체 가이드는 [INSTALL.md](INSTALL.md) 참조.
+
 ```sh
 # 1. Create a deck (pick one of three design sets)
 npx presentation-king init my-talk

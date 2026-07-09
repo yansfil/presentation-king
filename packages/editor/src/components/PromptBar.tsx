@@ -9,7 +9,7 @@ import { useEditor } from '../state';
  */
 export default function PromptBar() {
   const editor = useEditor();
-  const { currentSlide, selectedIds, pin, agentWaiting } = editor;
+  const { currentSlide, selectedIds, selectedSlideIds, pin, agentWaiting, agents } = editor;
   const [note, setNote] = useState('');
   const [prompt, setPrompt] = useState('');
   const [sent, setSent] = useState<null | 'delivered' | 'queued'>(null);
@@ -23,12 +23,17 @@ export default function PromptBar() {
             slideIds: [],
             note: note || undefined,
           }
-        : { elements: [], slideIds: [currentSlide.id], note: note || undefined };
+        : {
+            elements: [],
+            // Multi-selected slides (shift+click) pin as a slide range.
+            slideIds: selectedSlideIds.length > 0 ? selectedSlideIds : [currentSlide.id],
+            note: note || undefined,
+          };
     await editor.setPin(next);
     editor.toast(
       selectedIds.length > 0
         ? `Pinned ${selectedIds.length} element${selectedIds.length > 1 ? 's' : ''}`
-        : 'Pinned current slide',
+        : `Pinned ${next.slideIds.length} slide${next.slideIds.length > 1 ? 's' : ''}`,
     );
   };
 
@@ -61,7 +66,10 @@ export default function PromptBar() {
               className="rounded bg-ui-accent-soft px-2 py-0.5 text-xs text-ui-accent"
               title={pin.note ?? ''}
             >
-              📌 {pin.elements.length > 0 ? `${pin.elements.length} element(s)` : `slide`}
+              📌{' '}
+              {pin.elements.length > 0
+                ? `${pin.elements.length} element(s)`
+                : `${pin.slideIds.length} slide${pin.slideIds.length > 1 ? 's' : ''}`}
               {pin.note ? ` — “${pin.note}”` : ''}
             </span>
             <button
@@ -91,7 +99,12 @@ export default function PromptBar() {
                   : 'Pin the current slide for the agent'
               }
             >
-              📌 Pin {selectedIds.length > 0 ? `selection (${selectedIds.length})` : 'slide'}
+              📌 Pin{' '}
+              {selectedIds.length > 0
+                ? `selection (${selectedIds.length})`
+                : selectedSlideIds.length > 1
+                  ? `slides (${selectedSlideIds.length})`
+                  : 'slide'}
             </button>
           </>
         )}
@@ -128,10 +141,21 @@ export default function PromptBar() {
         )}
       </div>
       <span
+        data-testid="mcp-status"
+        title={
+          agents.length > 0
+            ? agents.map((a) => a.name).join('\n')
+            : 'MCP 클라이언트가 이 덱에 연결하면 여기 표시됩니다'
+        }
+        className={`text-xs ${agents.length > 0 ? 'text-ui-ok' : 'text-ui-text-dim'}`}
+      >
+        {agents.length > 0 ? `● MCP connected (${agents.length})` : '○ MCP not connected'}
+      </span>
+      <span
         data-testid="agent-status"
         className={`text-xs ${agentWaiting ? 'text-ui-ok' : 'text-ui-text-dim'}`}
       >
-        {agentWaiting ? '● agent waiting' : '○ no agent waiting'}
+        {agentWaiting ? '● agent waiting' : '○ idle'}
       </span>
       {pinCount > 0 && (
         <span className="text-[11px] text-ui-text-dim">blast radius: pinned only</span>

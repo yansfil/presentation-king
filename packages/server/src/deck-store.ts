@@ -46,7 +46,8 @@ export class BlastRadiusError extends Error {
 export type StoreEvent =
   | { type: 'deck'; revision: number }
   | { type: 'selection' }
-  | { type: 'prompt-state'; waiting: boolean };
+  | { type: 'prompt-state'; waiting: boolean }
+  | { type: 'agents' };
 
 export class DeckStore {
   private history!: HistoryLog;
@@ -64,6 +65,9 @@ export class DeckStore {
 
   /** Pinned selection + note set from the editor (R6). */
   pin: PinnedSelection | null = null;
+
+  /** MCP clients heartbeating against this server (id -> info). */
+  private agentPeers = new Map<string, { name: string; lastSeen: number }>();
 
   /** Pending prompt from the web editor for wait_for_prompt (R13). */
   private promptWaiters: ((prompt: { text: string; pin: PinnedSelection | null } | null) => void)[] =
@@ -362,6 +366,31 @@ export class DeckStore {
   setPin(pin: PinnedSelection | null): void {
     this.pin = pin;
     this.emit({ type: 'selection' });
+  }
+
+  // ---- MCP client presence (heartbeat) ----
+
+  private static readonly AGENT_TTL_MS = 30_000;
+
+  /** Called by MCP clients every ~10s so the editor can show connection state. */
+  agentHeartbeat(id: string, name: string): void {
+    const isNew = !this.agentPeers.has(id);
+    this.agentPeers.set(id, { name, lastSeen: Date.now() });
+    if (isNew) this.emit({ type: 'agents' });
+  }
+
+  /** Live MCP clients (stale entries pruned). */
+  get connectedAgents(): { name: string; lastSeen: number }[] {
+    const now = Date.now();
+    let changed = false;
+    for (const [id, peer] of this.agentPeers) {
+      if (now - peer.lastSeen > DeckStore.AGENT_TTL_MS) {
+        this.agentPeers.delete(id);
+        changed = true;
+      }
+    }
+    if (changed) this.emit({ type: 'agents' });
+    return [...this.agentPeers.values()];
   }
 
   // ---- Prompt queue for wait_for_prompt (R13/AC13) ----

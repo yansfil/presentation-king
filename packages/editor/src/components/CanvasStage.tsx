@@ -522,19 +522,23 @@ export default function CanvasStage() {
         return;
       }
       const mod = e.metaKey || e.ctrlKey;
-      if (mod && e.key.toLowerCase() === 'z') {
+      // Use the physical key (e.code): with a Korean/other IME active,
+      // e.key can be a Hangul jamo ('ㅋ') even for Cmd shortcuts.
+      const isKey = (letter: string, code: string) =>
+        e.code === code || e.key.toLowerCase() === letter;
+      if (mod && isKey('z', 'KeyZ')) {
         e.preventDefault();
         // Commit any pending nudge first so undo order stays sane.
         void flushNudge().then(() => (e.shiftKey ? editor.redo() : editor.undo()));
         return;
       }
       if (!currentSlide) return;
-      if (mod && e.key.toLowerCase() === 'a') {
+      if (mod && isKey('a', 'KeyA')) {
         e.preventDefault();
         setSelectedIds(elements.filter((el) => !isBrokenElement(el)).map((el) => el.id));
         return;
       }
-      if (mod && e.key.toLowerCase() === 'd') {
+      if (mod && isKey('d', 'KeyD')) {
         e.preventDefault();
         const copies = selected
           .filter((el) => !isBrokenElement(el))

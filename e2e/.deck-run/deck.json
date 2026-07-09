@@ -1,14 +1,7 @@
 {
   "version": 1,
-  "meta": {
-    "title": "E2E deck",
-    "designSet": "minimal-light",
-    "theme": "minimal-light"
-  },
-  "canvas": {
-    "width": 1280,
-    "height": 720
-  },
+  "meta": { "title": "E2E deck", "designSet": "minimal-light" },
+  "canvas": { "width": 1280, "height": 720 },
   "slides": [
     {
       "id": "sl-one",
@@ -16,62 +9,45 @@
       "notes": "First slide notes",
       "elements": [
         {
+          "id": "el-title",
+          "type": "text",
+          "x": 120,
+          "y": 200,
+          "w": 400,
+          "h": 80,
+          "text": "Hello E2E",
+          "style": { "token": "heading-1" }
+        },
+        {
           "id": "el-box",
+          "type": "shape",
           "x": 100,
           "y": 420,
-          "w": 261,
-          "h": 160,
-          "type": "shape",
+          "w": 200,
+          "h": 120,
           "shape": "rect",
           "fill": "token:surface",
           "radius": 8
         },
         {
-          "id": "el-title",
-          "x": 241,
-          "y": 205,
-          "w": 400,
-          "h": 80,
-          "type": "text",
-          "text": "Hello E2E",
-          "style": {
-            "token": "heading-1"
-          }
-        },
-        {
           "id": "el-note",
-          "x": 901,
-          "y": 620,
+          "type": "text",
+          "x": 700,
+          "y": 200,
           "w": 300,
           "h": 60,
-          "type": "text",
           "text": "Side note",
-          "style": {
-            "token": "caption",
-            "color": "#ff8800"
-          }
+          "style": { "token": "body" }
         },
         {
           "id": "el-third",
+          "type": "shape",
           "x": 700,
           "y": 430,
           "w": 150,
           "h": 100,
-          "type": "shape",
           "shape": "ellipse",
           "fill": "token:accent"
-        },
-        {
-          "id": "el-tsu5lr6w",
-          "x": 440,
-          "y": 320,
-          "w": 400,
-          "h": 60,
-          "type": "text",
-          "text": "New text",
-          "style": {
-            "token": "body"
-          }
         }
       ]
     },
@@ -82,23 +58,21 @@
       "elements": [
         {
           "id": "el-embed-label",
+          "type": "text",
           "x": 80,
           "y": 60,
           "w": 500,
           "h": 60,
-          "type": "text",
           "text": "Data below",
-          "style": {
-            "token": "heading-2"
-          }
+          "style": { "token": "heading-2" }
         },
         {
           "id": "el-embed",
+          "type": "html-embed",
           "x": 80,
           "y": 160,
           "w": 600,
           "h": 400,
-          "type": "html-embed",
           "html": "<table style=\"font-size:24px\"><tr><td>alpha</td><td>1</td></tr><tr><td>beta</td><td>2</td></tr></table>"
         }
       ]
@@ -109,15 +83,13 @@
       "elements": [
         {
           "id": "el-ok",
+          "type": "text",
           "x": 80,
           "y": 60,
           "w": 500,
           "h": 60,
-          "type": "text",
           "text": "Valid neighbour",
-          "style": {
-            "token": "heading-2"
-          }
+          "style": { "token": "heading-2" }
         },
         {
           "id": "el-bad",
@@ -131,34 +103,19 @@
       ]
     },
     {
-      "id": "sl-y5z3xb15",
-      "elements": []
-    },
-    {
       "id": "sl-last",
       "name": "Last",
       "notes": "Final slide notes",
       "elements": [
         {
           "id": "el-end",
-          "x": 480,
+          "type": "text",
+          "x": 400,
           "y": 300,
           "w": 480,
           "h": 100,
-          "type": "text",
           "text": "The end",
-          "style": {
-            "token": "display"
-          }
-        },
-        {
-          "id": "el-diff-new",
-          "x": 60,
-          "y": 60,
-          "w": 300,
-          "h": 40,
-          "type": "text",
-          "text": "added by agent"
+          "style": { "token": "display" }
         }
       ]
     }
