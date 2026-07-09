@@ -32,6 +32,13 @@ function EditorShell() {
   const editor = useEditor();
   const [rightPanel, setRightPanel] = useState<'checkpoints' | 'diff' | 'guide' | null>(null);
 
+  // Leaving the Changes panel must also leave diff mode — otherwise the
+  // before-preview keeps the canvas read-only with no visible way out.
+  const changePanel = (p: 'checkpoints' | 'diff' | 'guide' | null) => {
+    setRightPanel(p);
+    if (p !== 'diff' && editor.diffView) editor.setDiffView(null);
+  };
+
   if (!editor.deck) {
     return (
       <div className="flex h-screen items-center justify-center bg-ui-bg text-ui-text-dim">
@@ -42,7 +49,7 @@ function EditorShell() {
 
   return (
     <div className="flex h-screen flex-col bg-ui-bg text-ui-text" data-testid="app-title">
-      <Topbar rightPanel={rightPanel} setRightPanel={setRightPanel} />
+      <Topbar rightPanel={rightPanel} setRightPanel={changePanel} />
       <div className="flex min-h-0 flex-1">
         <SlideSidebar />
         <CanvasStage />

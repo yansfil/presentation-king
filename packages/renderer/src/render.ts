@@ -151,15 +151,17 @@ export function renderElement(el: EditorElement, set: DesignSet, opts: RenderOpt
       })}></div>`;
     }
     case 'html-embed': {
+      // Badge sits inside the element box — the wrapper clips overflow, so
+      // anything positioned outside it would be invisible.
       const badge =
         opts.mode === 'editor'
           ? `<div class="pk-embed-badge" ${styleAttr({
               position: 'absolute',
-              top: '-22px',
-              right: 0,
+              top: '4px',
+              right: '4px',
               font: '11px/1.6 monospace',
               color: '#8a6d1f',
-              background: '#fff3c4',
+              background: 'rgba(255,243,196,0.95)',
               border: '1px solid #e3c95c',
               'border-radius': '4px',
               padding: '0 6px',

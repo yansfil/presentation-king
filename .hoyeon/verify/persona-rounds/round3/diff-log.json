@@ -1,0 +1,13 @@
+{
+  "log": [
+    "slide1=sl-intro target=el-intro-kicker",
+    "agent op status=200 checkpoint=cp-gwz8k3hm",
+    "ranges in panel=2",
+    "after toggle showBefore: banner visible=1",
+    "after Topbar-close: diff-panel present=0, banner still visible=1",
+    "double-click to edit after panel-close: inline-editor opened=0 (0 = editing blocked)",
+    "re-open panel: before-toggle checked=true"
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

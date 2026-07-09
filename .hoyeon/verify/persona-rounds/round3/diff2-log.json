@@ -1,0 +1,12 @@
+{
+  "log": [
+    "ranges=5",
+    "showBefore ON: banner=1",
+    "[A] theme-select disabled=false; theme minimal-light->bold-business; banner still=1",
+    "   => INCONSISTENCY if banner says \"editing disabled\" but theme changed: true",
+    "[B] after thumbnail click during showBefore: banner=1 toggleStillChecked=true (preview follows slide)",
+    "[C] undo button disabled during showBefore=false"
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

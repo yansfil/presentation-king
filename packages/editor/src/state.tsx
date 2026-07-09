@@ -82,6 +82,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const currentSlideRef = useRef<string | null>(null);
   currentSlideRef.current = currentSlideId;
+  const diffViewRef = useRef<DiffViewState | null>(null);
+  diffViewRef.current = diffView;
 
   const toast = useCallback((text: string, kind: 'info' | 'error' = 'info') => {
     const id = ++toastCounter;
@@ -121,9 +123,21 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     return disconnect;
   }, [refresh, refreshSelection, toast]);
 
+  const blockedByPreview = useCallback(() => {
+    if (diffViewRef.current?.showBefore) {
+      toast(
+        '이전 상태 미리보기 중에는 편집할 수 없어요 — Changes 패널에서 미리보기를 끄세요',
+        'error',
+      );
+      return true;
+    }
+    return false;
+  }, [toast]);
+
   const applyOps = useCallback(
     async (ops: Op[], label?: string) => {
       if (ops.length === 0) return true;
+      if (blockedByPreview()) return false;
       try {
         await api.applyOps(ops, label);
         await refresh();
@@ -133,20 +147,22 @@ export function EditorProvider({ children }: { children: ReactNode }) {
         return false;
       }
     },
-    [refresh, toast],
+    [refresh, toast, blockedByPreview],
   );
 
   const undo = useCallback(async () => {
+    if (blockedByPreview()) return;
     const result = await api.undo();
     if (!result.ok && result.skippedReason) toast(result.skippedReason);
     await refresh();
-  }, [refresh, toast]);
+  }, [refresh, toast, blockedByPreview]);
 
   const redo = useCallback(async () => {
+    if (blockedByPreview()) return;
     const result = await api.redo();
     if (!result.ok && result.skippedReason) toast(result.skippedReason);
     await refresh();
-  }, [refresh, toast]);
+  }, [refresh, toast, blockedByPreview]);
 
   const setPin = useCallback(
     async (next: PinnedSelection | null) => {

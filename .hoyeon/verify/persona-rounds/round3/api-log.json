@@ -1,0 +1,21 @@
+{
+  "log": [
+    "== POINT 2: style token / override / hex ==",
+    "target text el=el-intro-title initial style={\"token\":\"display\"}",
+    "after fontSize=99: {\"token\":\"display\",\"fontSize\":99}",
+    "after token->heading-2: {\"token\":\"heading-2\",\"fontSize\":99}  => fontSize override persisted=true",
+    "theme now=dark-tech  hex color after theme switch=#ff8800 (expect #ff8800 unchanged)",
+    "token-colored el present=false value=undefined (stored value stays token; resolves per-theme)",
+    "",
+    "== POINT 3: agent ping-pong + digest + blast radius ==",
+    "set pin status=200",
+    "pin readback: [{\"slideId\":\"sl-intro\",\"elementId\":\"el-intro-title\"}] note=polish this",
+    "agent op on PINNED element: status=200 (expect 200) ok=true cp=cp-pz0yuing",
+    "agent op on UNPINNED element el-intro-kicker: status=409 (expect 409) blastRadius=true violations=[{\"opIndex\":0,\"reason\":\"element \\\"el-intro-kicker\\\" is outside the pinned selection\"}]",
+    "digest after human edit: isEmpty=false lines=[\"slide sl-intro: updated\"]",
+    "ack status=200",
+    "digest after ack: isEmpty=true lines=[] (expect empty)",
+    "",
+    "== data integrity: issues=0 hasBroken=false slides=3"
+  ]
+}

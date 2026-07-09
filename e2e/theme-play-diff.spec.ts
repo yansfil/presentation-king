@@ -156,3 +156,75 @@ test('diff view: agent checkpoint lists changes, highlights canvas, previews bef
   await page.getByTestId('diff-before-toggle').uncheck();
   await expect(page.locator('[data-testid="slide-render"] [data-el-id="el-diff-new"]')).toHaveCount(1);
 });
+
+test('R3-01: closing the Changes panel exits before-preview and unlocks the canvas', async ({
+  page,
+}) => {
+  await agentOps(
+    page,
+    [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-title', patch: { y: 205 } }],
+    'R3-01 fixture change',
+  );
+  await page.getByTestId('panel-diff').click();
+  await page.locator('[data-testid^="range-cp-"]').first().click();
+  await page.getByTestId('diff-before-toggle').check();
+  await expect(page.getByTestId('canvas-container')).toContainText('Previewing state before');
+
+  // Close the panel from the topbar — preview must not survive.
+  await page.getByTestId('panel-diff').click();
+  await expect(page.getByTestId('diff-panel')).not.toBeVisible();
+  await expect(page.getByTestId('canvas-container')).not.toContainText('Previewing state before');
+
+  // Canvas editing works again: double-click opens the inline editor.
+  const deck = await getDeck(page);
+  const title = deck.slides[0]!.elements.find((e) => e.id === 'el-title')!;
+  const stage = await page.getByTestId('canvas-stage').boundingBox();
+  const scale = stage!.width / 1280;
+  await page.mouse.dblclick(
+    stage!.x + (title.x + title.w / 2) * scale,
+    stage!.y + (title.y + title.h / 2) * scale,
+  );
+  await expect(page.getByTestId('inline-editor')).toBeVisible();
+  await page.keyboard.press('Escape');
+});
+
+test('R3-02: before-preview blocks all deck mutations (theme, undo) with feedback', async ({
+  page,
+}) => {
+  const themeBefore = (await getDeck(page)).meta.theme ?? (await getDeck(page)).meta.designSet;
+  await page.getByTestId('panel-diff').click();
+  await page.locator('[data-testid^="range-"]').first().click();
+  await page.getByTestId('diff-before-toggle').check();
+
+  // Theme switch from the topbar must be rejected while previewing.
+  await page.getByTestId('theme-select').selectOption('bold-business');
+  await expect(page.getByTestId('toast-error')).toContainText('미리보기');
+  await expect
+    .poll(async () => {
+      const d = await getDeck(page);
+      return d.meta.theme ?? d.meta.designSet;
+    })
+    .toBe(themeBefore);
+
+  // Undo is also blocked during preview.
+  await page.getByTestId('undo-btn').click();
+  await expect(page.getByTestId('toast-error').first()).toBeVisible();
+
+  await page.getByTestId('diff-before-toggle').uncheck();
+  await page.getByTestId('diff-close').click();
+  await page.getByTestId('panel-diff').click();
+});
+
+test('R3-03: html-embed badge is actually visible inside the element bounds', async ({ page }) => {
+  await page.getByTestId('slide-thumb-sl-embed').click();
+  const badge = page.locator('[data-testid="slide-render"] .pk-embed-badge');
+  await expect(badge).toBeVisible();
+  const badgeBox = (await badge.boundingBox())!;
+  const embedBox = (await page
+    .locator('[data-testid="slide-render"] [data-el-id="el-embed"]')
+    .boundingBox())!;
+  // Clipped-away badges still report visible; assert real containment.
+  expect(badgeBox.y).toBeGreaterThanOrEqual(embedBox.y - 1);
+  expect(badgeBox.y + badgeBox.height).toBeLessThanOrEqual(embedBox.y + embedBox.height + 1);
+  expect(badgeBox.x).toBeGreaterThanOrEqual(embedBox.x - 1);
+});

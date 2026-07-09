@@ -1,0 +1,11 @@
+{
+  "log": [
+    "stage scale=0.8750",
+    "click thin line center: selected=1 (1=grabbed)",
+    "click html-embed: selected=1",
+    "embed SE handle: actual=(861,566) expected~(865,571) center-off=(0.6,0.6)",
+    "click image: selected=1"
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

@@ -1,0 +1,17 @@
+{
+  "log": [
+    "== POINT 6: undo semantics ==",
+    "batch target slide=sl-how, 3 els=el-how-title,el-how-card1,el-how-card1-title",
+    "after align batch: xs=[111,111,111] (all should be 111)",
+    "after ONE undo: xs=[80,80,110] original=[80,80,110] => single-step-restore=true",
+    "theme after switch=bold-business",
+    "theme after undo=minimal-light (expect minimal-light)",
+    "slides: before=3 afterDup=4 afterUndo=3 => dup+undo ok=true",
+    "",
+    "== POINT 5: element types (image / line / html-embed / stroked shape) ==",
+    "asset upload status=200 src=assets/r3-1px-bf780d1105e7.png",
+    "add 4 element types status=200 err=",
+    "slide3 now has 7 els; issues=0",
+    "slide3 element kinds=[\"text\",\"text\",\"shape:line\",\"image\",\"shape:line\",\"html-embed\",\"shape:rect\"]"
+  ]
+}

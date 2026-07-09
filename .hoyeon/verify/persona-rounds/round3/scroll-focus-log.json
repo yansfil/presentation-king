@@ -1,0 +1,17 @@
+{
+  "log": [
+    "== POINT 7: grew to 30 slides ==",
+    "sidebar scrollHeight=2844 clientHeight=808 scrollable=true",
+    "last slide highlighted after click=true",
+    "before delete-spam slides=30",
+    "after 5x delete-spam on last: slides=25 issues=0",
+    "canvas still rendering after deletes=true",
+    "",
+    "== POINT 8: focus / accessibility ==",
+    "button titles: {\"undo-btn\":\"Undo (⌘Z)\",\"redo-btn\":\"Redo (⇧⌘Z)\",\"presenter-btn\":\"Open presenter view\",\"play-btn\":\"Play (fullscreen)\",\"panel-diff\":null}",
+    "prompt after Enter: value=\"\" (cleared) activeElement=prompt-input (focus retained=true)",
+    "prompt input focus outline: {\"outlineStyle\":\"auto\",\"outlineWidth\":\"1px\",\"boxShadow\":\"none\"}"
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}
