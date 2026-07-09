@@ -225,9 +225,33 @@ export class DeckStore {
 
   private afterWrite(): void {
     this.revisionCounter += 1;
+    this.prunePin();
     // On-disk file is now writer-owned; broken content from an earlier
     // direct file edit has been superseded by valid in-memory state.
     this.emit({ type: 'deck', revision: this.revisionCounter });
+  }
+
+  /**
+   * Drop pin entries whose targets no longer exist (deleted element/slide).
+   * A stale "ghost" pin would otherwise block every agent write forever.
+   */
+  private prunePin(): void {
+    if (!this.pin) return;
+    const slideIds = new Set(this.deck.slides.map((s) => s.id));
+    const elementIds = new Set(this.deck.slides.flatMap((s) => s.elements.map((e) => e.id)));
+    const elements = this.pin.elements.filter((p) => elementIds.has(p.elementId));
+    const pinnedSlides = this.pin.slideIds.filter((id) => slideIds.has(id));
+    if (
+      elements.length === this.pin.elements.length &&
+      pinnedSlides.length === this.pin.slideIds.length
+    ) {
+      return;
+    }
+    this.pin =
+      elements.length > 0 || pinnedSlides.length > 0
+        ? { ...this.pin, elements, slideIds: pinnedSlides }
+        : null;
+    this.emit({ type: 'selection' });
   }
 
   parseOps(rawOps: unknown): Op[] {

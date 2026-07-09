@@ -79,6 +79,10 @@ function clone<T>(value: T): T {
   return structuredClone(value);
 }
 
+/** History bounds: keeps history.json and memory from growing forever. */
+export const MAX_HISTORY_EVENTS = 500;
+export const MAX_CHECKPOINTS = 100;
+
 export class HistoryLog {
   private deckState: Deck;
   private initialDeck: Deck;
@@ -118,7 +122,21 @@ export class HistoryLog {
     };
     this.events.push(full);
     this.deckState = after;
+    this.trim();
     return full;
+  }
+
+  /** Cap history size: advance the initial deck past dropped events. */
+  private trim(): void {
+    while (this.events.length > MAX_HISTORY_EVENTS) {
+      const dropped = this.events.shift()!;
+      this.initialDeck = clone(dropped.after);
+      this.undoStack = this.undoStack.filter((seq) => seq !== dropped.seq);
+      this.redoStack = this.redoStack.filter((seq) => seq !== dropped.seq);
+    }
+    while (this.checkpoints.length > MAX_CHECKPOINTS) {
+      this.checkpoints.shift();
+    }
   }
 
   /** Human edit (editor op batch). Feeds the Cmd+Z lane. */

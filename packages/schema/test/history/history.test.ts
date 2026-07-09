@@ -216,3 +216,22 @@ describe('persistence round-trip', () => {
     expect(revived.deck.slides[0]!.elements[0]!.x).toBe(150);
   });
 });
+
+describe('history bounds (R5-03)', () => {
+  test('event log is capped and undo still works near the horizon', async () => {
+    const { MAX_HISTORY_EVENTS } = await import('@presentation-king/schema');
+    const log = new HistoryLog(validDeck());
+    for (let i = 0; i < MAX_HISTORY_EVENTS + 150; i++) {
+      log.applyHuman([moveTitle(120 + i)]);
+    }
+    const snapshot = log.toSnapshot();
+    expect(snapshot.events.length).toBeLessThanOrEqual(MAX_HISTORY_EVENTS);
+    // Recent edits remain undoable.
+    const result = log.undo();
+    expect(result.ok).toBe(true);
+    expect(log.deck.slides[0]!.elements[0]!.x).toBe(120 + MAX_HISTORY_EVENTS + 148);
+    // Snapshot round-trips after trimming.
+    const revived = HistoryLog.fromSnapshot(log.toSnapshot());
+    expect(revived.deck.slides[0]!.elements[0]!.x).toBe(log.deck.slides[0]!.elements[0]!.x);
+  });
+});

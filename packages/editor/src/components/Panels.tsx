@@ -172,19 +172,26 @@ export function DiffPanel() {
 export function GuidePanel() {
   const editor = useEditor();
   const [scope, setScope] = useState<'deck' | 'global'>('deck');
-  const [content, setContent] = useState('');
-  const [loaded, setLoaded] = useState(false);
+  // Per-scope drafts survive scope switches so unsaved edits are never
+  // silently replaced by a refetch (R5-01).
+  const [drafts, setDrafts] = useState<
+    Partial<Record<'deck' | 'global', { saved: string; value: string }>>
+  >({});
 
   useEffect(() => {
-    setLoaded(false);
+    if (drafts[scope]) return;
     api
       .guide(scope)
-      .then((r) => {
-        setContent(r.content);
-        setLoaded(true);
-      })
-      .catch(() => setLoaded(true));
-  }, [scope]);
+      .then((r) =>
+        setDrafts((prev) =>
+          prev[scope] ? prev : { ...prev, [scope]: { saved: r.content, value: r.content } },
+        ),
+      )
+      .catch(() => setDrafts((prev) => ({ ...prev, [scope]: { saved: '', value: '' } })));
+  }, [scope, drafts]);
+
+  const draft = drafts[scope];
+  const dirty = draft ? draft.value !== draft.saved : false;
 
   return (
     <div className="flex h-full flex-col gap-2 p-3" data-testid="guide-panel">
@@ -192,40 +199,62 @@ export function GuidePanel() {
         User guide (merged into get_guidelines)
       </div>
       <div className="flex gap-1">
-        {(['deck', 'global'] as const).map((s) => (
-          <button
-            key={s}
-            data-testid={`guide-scope-${s}`}
-            className={`${BTN} ${scope === s ? 'border-ui-accent' : ''}`}
-            onClick={() => setScope(s)}
-          >
-            {s === 'deck' ? 'This deck' : 'Global'}
-          </button>
-        ))}
+        {(['deck', 'global'] as const).map((s) => {
+          const scopeDirty = drafts[s] && drafts[s]!.value !== drafts[s]!.saved;
+          return (
+            <button
+              key={s}
+              data-testid={`guide-scope-${s}`}
+              className={`${BTN} ${scope === s ? 'border-ui-accent' : ''}`}
+              onClick={() => setScope(s)}
+            >
+              {s === 'deck' ? 'This deck' : 'Global'}
+              {scopeDirty ? ' *' : ''}
+            </button>
+          );
+        })}
       </div>
       <textarea
         data-testid="guide-content"
         className="min-h-40 flex-1 rounded-ui-sm border border-ui-border bg-ui-panel-2 p-2 font-mono text-xs"
-        value={content}
-        disabled={!loaded}
-        onChange={(e) => setContent(e.target.value)}
+        value={draft?.value ?? ''}
+        disabled={!draft}
+        onChange={(e) =>
+          setDrafts((prev) => ({
+            ...prev,
+            [scope]: { saved: prev[scope]?.saved ?? '', value: e.target.value },
+          }))
+        }
         placeholder={
           scope === 'deck'
             ? 'Rules for this deck (audience, tone, content)…'
             : 'Rules for all your presentations…'
         }
       />
+      {dirty && (
+        <div data-testid="guide-dirty" className="text-[11px] text-ui-warn">
+          저장되지 않은 변경이 있어요
+        </div>
+      )}
       <button
         className={BTN}
         data-testid="guide-save"
-        onClick={() =>
+        disabled={!draft}
+        onClick={() => {
+          if (!draft) return;
           void api
-            .saveGuide(scope, content)
-            .then(() => editor.toast('Guide saved'))
-            .catch((err: Error) => editor.toast(err.message, 'error'))
-        }
+            .saveGuide(scope, draft.value)
+            .then(() => {
+              setDrafts((prev) => ({
+                ...prev,
+                [scope]: { saved: draft.value, value: draft.value },
+              }));
+              editor.toast('Guide saved');
+            })
+            .catch((err: Error) => editor.toast(err.message, 'error'));
+        }}
       >
-        Save {scope} guide
+        Save {scope} guide{dirty ? ' *' : ''}
       </button>
     </div>
   );

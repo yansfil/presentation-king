@@ -1,1 +1,1 @@
-Audience: engineers. Keep terminology exact.
+아직 저장 안 한 초안

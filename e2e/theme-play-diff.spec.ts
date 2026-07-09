@@ -228,3 +228,19 @@ test('R3-03: html-embed badge is actually visible inside the element bounds', as
   expect(badgeBox.y + badgeBox.height).toBeLessThanOrEqual(embedBox.y + embedBox.height + 1);
   expect(badgeBox.x).toBeGreaterThanOrEqual(embedBox.x - 1);
 });
+
+test('R5-01: unsaved guide edits survive scope switches with a dirty marker', async ({ page }) => {
+  await page.getByTestId('panel-guide').click();
+  await expect(page.getByTestId('guide-content')).toBeEnabled();
+  await page.getByTestId('guide-content').fill('아직 저장 안 한 초안');
+  await expect(page.getByTestId('guide-dirty')).toBeVisible();
+
+  // Switch to global and back: the draft must survive.
+  await page.getByTestId('guide-scope-global').click();
+  await page.getByTestId('guide-scope-deck').click();
+  await expect(page.getByTestId('guide-content')).toHaveValue('아직 저장 안 한 초안');
+
+  await page.getByTestId('guide-save').click();
+  await expect(page.getByTestId('toast-info')).toContainText('Guide saved');
+  await expect(page.getByTestId('guide-dirty')).not.toBeVisible();
+});

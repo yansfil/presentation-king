@@ -207,3 +207,36 @@ test('R2-06: play button is disabled when the deck has no slides', async ({ page
     .poll(async () => (await getDeck(page)).slides.length)
     .toBeGreaterThan(0);
 });
+
+test('R5-02: deleting a pinned element clears the ghost pin and unblocks agents', async ({
+  page,
+}) => {
+  await addTemp(page, 'el-tmp-pin');
+  const el = findElement(await getDeck(page), 'el-tmp-pin');
+  await clickElement(page, el);
+  await page.getByTestId('pin-btn').click();
+  await expect(page.getByTestId('pin-indicator')).toBeVisible();
+
+  // Delete the pinned element from the editor.
+  await page.getByTestId('el-delete').click();
+  await expect
+    .poll(async () => {
+      const d = await getDeck(page);
+      return d.slides[0]!.elements.some((e) => e.id === 'el-tmp-pin');
+    })
+    .toBe(false);
+
+  // Ghost pin must be pruned: indicator gone, agents can edit again.
+  await expect(page.getByTestId('pin-indicator')).not.toBeVisible();
+  const res = await page.request.post('/api/agent/ops', {
+    data: {
+      ops: [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-title', patch: { y: 201 } }],
+    },
+  });
+  expect(res.status()).toBe(200);
+  await page.request.post('/api/ops', {
+    data: {
+      ops: [{ type: 'update_element', slideId: 'sl-one', elementId: 'el-title', patch: { y: 200 } }],
+    },
+  });
+});
