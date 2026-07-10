@@ -410,8 +410,7 @@ test('undo lanes: Cmd+Z reverts human edit only; checkpoint restore reverts agen
   await expectElement(page, 'el-note', (el) => el.x === start.x + 1);
   await page.keyboard.press('ControlOrMeta+z');
 
-  // Restore the agent checkpoint from the panel: title returns to before.
-  await page.getByTestId('panel-checkpoints').click();
+  // Restore the agent checkpoint from the Agent panel (open by default).
   const restore = page.locator('[data-testid^="checkpoint-restore-"]').first();
   await restore.click();
   await expectElement(page, 'el-title', (el) => el.y === titleBefore.y);

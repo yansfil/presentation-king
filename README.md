@@ -99,7 +99,7 @@ Both are editable in the editor's Guide panel and merged into `get_guidelines` t
 
 ## Editing features (v1)
 
-Move/resize with snap guides · inline text editing · multi-select (shift-click, marquee) · token-scoped styling with hex escape hatch · element palette (text/image/shape) · z-order · slide add/duplicate/delete/drag-reorder · human-lane undo/redo · selection pin + note for agents · align/distribute · play mode (fullscreen + keyboard) · presenter view (notes + next slide) · waiting-mode prompt bar · change diff view.
+Move/resize with snap guides (drag threshold, cursor feedback) · inline text editing · html-embed source editing · multi-select (shift-click, containment marquee) · right-click context menus (canvas + slides) · element clipboard (Cmd+C/X/V) · image insert via file, URL, drag-&-drop, or paste · token-scoped styling with hex escape hatch · z-order · slide add/duplicate/delete/drag-reorder with range/toggle multi-select · zoom (fit/50/75/100%) · human-lane undo/redo · align/distribute · play mode (fullscreen + keyboard) · presenter view (notes + next slide) · agent chat sidebar with checkpoint diff cards, selection pin, and waiting-mode prompts · change diff view.
 
 Non-goals (v1): hosting/sharing service, PPTX, realtime collaboration, animations, freeform drawing, cell-level table editing (use `html-embed`), desktop app, built-in AI, mid-deck layout-reflow switching.
 

@@ -16,13 +16,23 @@ import type {
   PinnedSelection,
 } from '@presentation-king/schema';
 import type { DesignSet } from '@presentation-king/design-sets';
-import { api, connectWs, type DeckPayload } from './api';
+import { api, connectWs, type DeckPayload, type RangeSummary } from './api';
 
 export interface Toast {
   id: number;
   kind: 'info' | 'error';
   text: string;
 }
+
+/** A user prompt shown in the Agent panel's conversation log. */
+export interface ChatMessage {
+  id: number;
+  text: string;
+  ts: number;
+  delivered: boolean;
+}
+
+export type Zoom = 'fit' | number;
 
 export type ViewMode = 'edit' | 'play';
 
@@ -52,6 +62,15 @@ interface EditorState {
   toasts: Toast[];
   /** True while an edit is being persisted to the deck server. */
   saving: boolean;
+  /** History ranges (agent checkpoints + your edit sessions), newest first. */
+  ranges: RangeSummary[];
+  /** Prompts you sent this session (Agent panel log). */
+  chat: ChatMessage[];
+  /** Whether the Agent side panel is open. */
+  agentPanelOpen: boolean;
+  /** Agent checkpoints that landed while the Agent panel was closed. */
+  agentUnread: number;
+  zoom: Zoom;
 
   currentSlide: EditorSlide | null;
   setCurrentSlideId(id: string): void;
@@ -63,6 +82,11 @@ interface EditorState {
   setPin(pin: PinnedSelection | null): Promise<void>;
   setViewMode(mode: ViewMode): void;
   setDiffView(state: DiffViewState | null): void;
+  setAgentPanelOpen(open: boolean): void;
+  setZoom(zoom: Zoom): void;
+  sendPrompt(text: string): Promise<boolean>;
+  /** Open a range in diff view (canvas highlights + before preview support). */
+  openDiff(rangeId: string): Promise<void>;
   toast(text: string, kind?: 'info' | 'error'): void;
   refresh(): Promise<void>;
 }
@@ -90,10 +114,19 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [diffView, setDiffView] = useState<DiffViewState | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [pendingWrites, setPendingWrites] = useState(0);
+  const [ranges, setRanges] = useState<RangeSummary[]>([]);
+  const [chat, setChat] = useState<ChatMessage[]>([]);
+  const [agentPanelOpen, setAgentPanelOpen] = useState(true);
+  const [agentUnread, setAgentUnread] = useState(0);
+  const [zoom, setZoom] = useState<Zoom>('fit');
   const currentSlideRef = useRef<string | null>(null);
   currentSlideRef.current = currentSlideId;
   const diffViewRef = useRef<DiffViewState | null>(null);
   diffViewRef.current = diffView;
+  const agentPanelOpenRef = useRef(agentPanelOpen);
+  agentPanelOpenRef.current = agentPanelOpen;
+  /** Checkpoint ids already seen — anything new gets surfaced to the user. */
+  const knownCheckpointsRef = useRef<Set<string> | null>(null);
 
   const toast = useCallback((text: string, kind: 'info' | 'error' = 'info') => {
     const id = ++toastCounter;
@@ -138,6 +171,69 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       disconnect();
     };
   }, [refresh, refreshSelection, toast]);
+
+  // Keep history ranges fresh and surface agent checkpoints that arrive
+  // while the user works: agent changes must be visible, never silent.
+  const revision = payload?.revision ?? 0;
+  useEffect(() => {
+    api
+      .ranges()
+      .then((r) => {
+        setRanges(r.ranges);
+        const cps = r.ranges.filter((x) => x.kind === 'checkpoint');
+        if (knownCheckpointsRef.current === null) {
+          knownCheckpointsRef.current = new Set(cps.map((c) => c.id));
+          return;
+        }
+        const fresh = cps.filter((c) => !knownCheckpointsRef.current!.has(c.id));
+        if (fresh.length === 0) return;
+        for (const c of fresh) knownCheckpointsRef.current.add(c.id);
+        if (!agentPanelOpenRef.current) setAgentUnread((n) => n + fresh.length);
+        const latest = fresh[0]!;
+        toast(`🤖 에이전트가 변경했어요: ${latest.label} — Agent 패널에서 diff 확인`);
+      })
+      .catch(() => undefined);
+  }, [revision, toast]);
+
+  const sendPrompt = useCallback(
+    async (text: string) => {
+      const trimmed = text.trim();
+      if (!trimmed) return false;
+      try {
+        const result = await api.submitPrompt(trimmed);
+        setChat((prev) => [
+          ...prev,
+          { id: ++toastCounter, text: trimmed, ts: Date.now(), delivered: result.delivered },
+        ]);
+        return true;
+      } catch (err) {
+        toast(err instanceof Error ? err.message : String(err), 'error');
+        return false;
+      }
+    },
+    [toast],
+  );
+
+  const openDiff = useCallback(
+    async (rangeId: string) => {
+      try {
+        const { range } = await api.rangeDetail(rangeId);
+        setDiffView({
+          rangeId,
+          showBefore: false,
+          changedElementIds: range.summary.elements.map((e) => e.elementId),
+          changedSlideIds: range.summary.slides.map((s) => s.slideId),
+          beforeDeck: range.before,
+        });
+        // Jump to the first changed slide so the highlights are on screen.
+        const slideId = range.summary.elements[0]?.slideId ?? range.summary.slides[0]?.slideId;
+        if (slideId) setCurrentSlideId(slideId);
+      } catch (err) {
+        toast(err instanceof Error ? err.message : String(err), 'error');
+      }
+    },
+    [toast],
+  );
 
   const blockedByPreview = useCallback(() => {
     if (diffViewRef.current?.showBefore) {
@@ -219,6 +315,11 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       diffView,
       toasts,
       saving: pendingWrites > 0,
+      ranges,
+      chat,
+      agentPanelOpen,
+      agentUnread,
+      zoom,
       currentSlide,
       setCurrentSlideId: (id) => {
         setCurrentSlideId(id);
@@ -233,6 +334,13 @@ export function EditorProvider({ children }: { children: ReactNode }) {
       setPin,
       setViewMode,
       setDiffView,
+      setAgentPanelOpen: (open: boolean) => {
+        setAgentPanelOpen(open);
+        if (open) setAgentUnread(0);
+      },
+      setZoom,
+      sendPrompt,
+      openDiff,
       toast,
       refresh,
     };
@@ -249,10 +357,17 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     diffView,
     toasts,
     pendingWrites,
+    ranges,
+    chat,
+    agentPanelOpen,
+    agentUnread,
+    zoom,
     applyOps,
     undo,
     redo,
     setPin,
+    sendPrompt,
+    openDiff,
     toast,
     refresh,
   ]);

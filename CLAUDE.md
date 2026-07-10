@@ -44,6 +44,10 @@ Monorepo: `packages/schema` (types, zod validator, ops, history, diff) · `desig
 - **Transient mode state must be cleaned on every exit path**: the diff before-preview lives in global state; closing the Changes panel must clear it (`changePanel` in `App.tsx`) and all mutations are blocked while it's active (`blockedByPreview` in `state.tsx`).
 - The inline text editor **hides the underlying rendered element** while open (`useLayoutEffect` in `CanvasStage.tsx`) — otherwise text doubles up.
 - User-input failures return **400 via `UserInputError`** (`packages/server/src/errors.ts`), never 500.
+- **Drag needs a threshold** (4 screen px in `CanvasStage`, 5 in `SlideSidebar`) — without it every click nudges the element / starts a reorder. Slide reorder must end on a **window** mouseup, or the drag state sticks when released outside the sidebar.
+- **Marquee selects by containment, not intersection** — a full-bleed background element joins every intersection marquee. Same reason: mousedown on an *unselected* full-bleed element starts a marquee (a plain click still selects it via `clickId`).
+- **Image file upload must not use `btoa(String.fromCharCode(...bytes))`** — stack overflow past ~100KB. Use `FileReader.readAsDataURL` (`src/images.ts`).
+- The agent surface is `AgentPanel.tsx` (right sidebar): chat log + checkpoint diff cards; it owns testids `prompt-input`, `pin-btn`, `mcp-status`, `checkpoint-restore-*`. There is no bottom PromptBar anymore. New checkpoints are detected in `state.tsx` by diffing range ids (toast + unread badge).
 
 ## E2E / verification gotchas
 

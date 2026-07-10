@@ -12,6 +12,12 @@ import { activeThemeId, getDesignSet, resolveTextStyle } from '@presentation-kin
 import { renderSlide, SLIDE_BASE_CSS } from '@presentation-king/renderer';
 import { useEditor } from '../state';
 import { boundsOf, clampToCanvas, snapMove, type SnapGuide } from '../snap';
+import { elementClipboard } from '../clipboard';
+import { imageElementFromFile } from '../images';
+import ContextMenu, { type MenuItem, type MenuState } from './ContextMenu';
+
+/** Screen-px movement below which a mousedown is a click, not a drag. */
+const DRAG_THRESHOLD = 4;
 
 type DragState =
   | {
@@ -42,6 +48,8 @@ type DragState =
       w: number;
       h: number;
       additive: boolean;
+      /** Full-bleed element under the press: selected on click (no drag). */
+      clickId?: string;
     };
 
 const HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] as const;
@@ -63,6 +71,8 @@ export default function CanvasStage() {
   const [drag, setDrag] = useState<DragState | null>(null);
   const [guides, setGuides] = useState<SnapGuide[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [menu, setMenu] = useState<MenuState | null>(null);
+  const [dropHint, setDropHint] = useState(false);
   /** Text elements whose content spills past their box (editor-only warning). */
   const [overflowIds, setOverflowIds] = useState<string[]>([]);
   const dragRef = useRef<DragState | null>(null);
@@ -76,22 +86,23 @@ export default function CanvasStage() {
     timer: ReturnType<typeof setTimeout> | null;
   } | null>(null);
 
-  // ---- responsive scale ----
+  // ---- responsive scale (fit-to-window unless the user picked a zoom) ----
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const observer = new ResizeObserver(() => {
+    const apply = () => {
       const rect = el.getBoundingClientRect();
-      setScale(
-        Math.max(
-          0.1,
-          Math.min((rect.width - 48) / CANVAS_WIDTH, (rect.height - 48) / CANVAS_HEIGHT),
-        ),
+      const fit = Math.max(
+        0.1,
+        Math.min((rect.width - 48) / CANVAS_WIDTH, (rect.height - 48) / CANVAS_HEIGHT),
       );
-    });
+      setScale(editor.zoom === 'fit' ? fit : editor.zoom);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [editor.zoom]);
 
   // In diff "before" preview mode, show the range's before deck slide.
   const displaySlide: EditorSlide | null = useMemo(() => {
@@ -295,7 +306,12 @@ export default function CanvasStage() {
       }
 
       const hit = hitTest(pt.x, pt.y);
-      if (hit && !isBrokenElement(hit)) {
+      // A full-bleed background element would make marquee selection
+      // impossible and get dragged by every stray press. Unless it's already
+      // selected, a drag over it marquees; a plain click still selects it.
+      const coversCanvas =
+        hit && hit.w * hit.h >= 0.9 * CANVAS_WIDTH * CANVAS_HEIGHT && !selectedIds.includes(hit.id);
+      if (hit && !isBrokenElement(hit) && !coversCanvas) {
         let ids = selectedIds;
         if (e.shiftKey) {
           ids = selectedIds.includes(hit.id)
@@ -320,7 +336,7 @@ export default function CanvasStage() {
         return;
       }
 
-      // Empty canvas: start marquee.
+      // Empty canvas (or an unselected full-bleed background): start marquee.
       setDrag({
         kind: 'marquee',
         startX: pt.x,
@@ -330,6 +346,7 @@ export default function CanvasStage() {
         w: 0,
         h: 0,
         additive: e.shiftKey,
+        clickId: coversCanvas && hit && !isBrokenElement(hit) ? hit.id : undefined,
       });
       if (!e.shiftKey) setSelectedIds([]);
       e.preventDefault();
@@ -348,6 +365,9 @@ export default function CanvasStage() {
       if (state.kind === 'move') {
         const rawDx = pt.x - state.startX;
         const rawDy = pt.y - state.startY;
+        // A click with hand jitter must never nudge the element: the drag
+        // only arms after the pointer travels a few *screen* pixels.
+        if (!state.moved && Math.hypot(rawDx, rawDy) * scale < DRAG_THRESHOLD) return;
         // Elements can vanish mid-drag (agent op, another tab) — drag only
         // what still exists; cancel when nothing is left (R2-02).
         const live = [...state.origin.entries()].filter(([id]) =>
@@ -459,17 +479,23 @@ export default function CanvasStage() {
       } else if (state.kind === 'marquee') {
         const box = state;
         if (box.w > 4 || box.h > 4) {
+          // Containment, not intersection (Slides/PowerPoint convention) —
+          // otherwise a full-bleed background joins every marquee selection.
           const inside = elements
             .filter(
               (el) =>
                 !isBrokenElement(el) &&
-                el.x < box.x + box.w &&
-                el.x + el.w > box.x &&
-                el.y < box.y + box.h &&
-                el.y + el.h > box.y,
+                el.x >= box.x &&
+                el.y >= box.y &&
+                el.x + el.w <= box.x + box.w &&
+                el.y + el.h <= box.y + box.h,
             )
             .map((el) => el.id);
           setSelectedIds(box.additive ? [...new Set([...selectedIds, ...inside])] : inside);
+        } else if (box.clickId && elements.some((el) => el.id === box.clickId)) {
+          // Plain click on a full-bleed background: select it (drag it on
+          // the next gesture, once selected).
+          setSelectedIds([box.clickId]);
         }
       }
     };
@@ -495,6 +521,16 @@ export default function CanvasStage() {
 
   // ---- inline text editing ----
   const editingElement = elements.find((e) => e.id === editingId);
+  const focusEmbedEditor = useCallback((id: string) => {
+    setSelectedIds([id]);
+    // Inspector's HTML section mounts on the next render.
+    setTimeout(() => {
+      document
+        .querySelector<HTMLTextAreaElement>('[data-testid="embed-html-input"]')
+        ?.focus();
+    }, 50);
+  }, [setSelectedIds]);
+
   const onDoubleClick = useCallback(
     (e: React.MouseEvent) => {
       if (editor.viewMode !== 'edit' || diffView?.showBefore) return;
@@ -503,9 +539,308 @@ export default function CanvasStage() {
       if (hit && hit.type === 'text') {
         setSelectedIds([hit.id]);
         setEditingId(hit.id);
+      } else if (hit && hit.type === 'html-embed') {
+        focusEmbedEditor(hit.id);
       }
     },
-    [editor.viewMode, diffView, toCanvas, hitTest, setSelectedIds],
+    [editor.viewMode, diffView, toCanvas, hitTest, setSelectedIds, focusEmbedEditor],
+  );
+
+  // ---- cursor feedback (imperative — mousemove must not re-render) ----
+  const onStageHover = useCallback(
+    (e: React.MouseEvent) => {
+      const node = stageRef.current;
+      if (!node) return;
+      if (dragRef.current) {
+        node.style.cursor = dragRef.current.kind === 'move' ? 'grabbing' : '';
+        return;
+      }
+      if (editor.viewMode !== 'edit' || diffView?.showBefore || editingId) {
+        node.style.cursor = '';
+        return;
+      }
+      if ((e.target as HTMLElement).dataset.handle) return; // handles set their own
+      const pt = toCanvas(e.clientX, e.clientY);
+      node.style.cursor = hitTest(pt.x, pt.y) ? 'move' : 'default';
+    },
+    [editor.viewMode, diffView, editingId, toCanvas, hitTest],
+  );
+
+  // ---- clipboard (in-app + OS marker so paste works across tabs) ----
+  const copySelected = useCallback(() => {
+    const targets = selected.filter((el) => !isBrokenElement(el));
+    if (targets.length === 0) return false;
+    elementClipboard.set(targets as never);
+    navigator.clipboard
+      ?.writeText(`pk-elements:${JSON.stringify(targets)}`)
+      .catch(() => undefined);
+    editor.toast(`${targets.length}개 요소를 복사했어요`);
+    return true;
+  }, [selected, editor]);
+
+  const pasteElements = useCallback(
+    (els: EditorElement[]) => {
+      if (!currentSlide || els.length === 0) return;
+      const ops: Op[] = els.map((element) => ({
+        type: 'add_element',
+        slideId: currentSlide.id,
+        element: element as never,
+      }));
+      void applyOps(ops, 'Paste').then(
+        (ok) => ok && setSelectedIds(els.map((el) => el.id)),
+      );
+    },
+    [currentSlide, applyOps, setSelectedIds],
+  );
+
+  const insertImageFile = useCallback(
+    (file: File, cx?: number, cy?: number) => {
+      if (!currentSlide) return;
+      const slideId = currentSlide.id;
+      editor.toast('이미지 업로드 중…');
+      imageElementFromFile(file, cx, cy)
+        .then((element) =>
+          applyOps([{ type: 'add_element', slideId, element: element as never }], 'Add image').then(
+            (ok) => ok && setSelectedIds([element.id]),
+          ),
+        )
+        .catch((err: Error) => editor.toast(`이미지를 추가하지 못했어요 — ${err.message}`, 'error'));
+    },
+    [currentSlide, applyOps, setSelectedIds, editor],
+  );
+
+  // OS paste: image files, in-app element JSON, or plain text.
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      if (editor.viewMode !== 'edit' || diffView?.showBefore || !currentSlide) return;
+      const target = e.target as HTMLElement;
+      if (
+        target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.isContentEditable
+      ) {
+        return;
+      }
+      const file = [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'));
+      if (file) {
+        e.preventDefault();
+        insertImageFile(file);
+        return;
+      }
+      const text = e.clipboardData?.getData('text/plain') ?? '';
+      if (text.startsWith('pk-elements:')) {
+        e.preventDefault();
+        try {
+          const parsed = JSON.parse(text.slice('pk-elements:'.length)) as EditorElement[];
+          pasteElements(
+            parsed.map((el) => ({ ...el, id: newElementId(), x: el.x + 16, y: el.y + 16 })),
+          );
+        } catch {
+          // fall through to the in-app buffer below
+          if (!elementClipboard.isEmpty()) pasteElements(elementClipboard.take() as never);
+        }
+        return;
+      }
+      if (!elementClipboard.isEmpty()) {
+        e.preventDefault();
+        pasteElements(elementClipboard.take() as never);
+        return;
+      }
+      if (text.trim()) {
+        e.preventDefault();
+        pasteElements([
+          {
+            id: newElementId(),
+            type: 'text',
+            x: 440,
+            y: 330,
+            w: 400,
+            h: 60,
+            text: text.trim(),
+            style: { token: 'body' },
+          } as never,
+        ]);
+      }
+    };
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+  }, [editor.viewMode, diffView, currentSlide, insertImageFile, pasteElements]);
+
+  // ---- context menu ----
+  const onContextMenu = useCallback(
+    (e: React.MouseEvent) => {
+      if (editor.viewMode !== 'edit' || diffView?.showBefore) return;
+      e.preventDefault();
+      if (editingId) return;
+      const pt = toCanvas(e.clientX, e.clientY);
+      const hit = hitTest(pt.x, pt.y);
+      if (hit && !isBrokenElement(hit)) {
+        const ids = selectedIds.includes(hit.id) ? selectedIds : [hit.id];
+        if (!selectedIds.includes(hit.id)) setSelectedIds([hit.id]);
+        const targets = elements.filter((el) => ids.includes(el.id) && !isBrokenElement(el));
+        const one = targets.length === 1 ? targets[0] : null;
+        const items: MenuItem[] = [];
+        if (one?.type === 'text') {
+          items.push({
+            label: '텍스트 편집',
+            shortcut: '더블클릭',
+            onClick: () => {
+              setSelectedIds([one.id]);
+              setEditingId(one.id);
+            },
+          });
+        }
+        if (one?.type === 'html-embed') {
+          items.push({ label: 'HTML 편집…', onClick: () => focusEmbedEditor(one.id) });
+        }
+        items.push(
+          { label: '복사', shortcut: '⌘C', onClick: () => void copySelected() },
+          {
+            label: '잘라내기',
+            shortcut: '⌘X',
+            onClick: () => {
+              if (!copySelected() || !currentSlide) return;
+              const ops: Op[] = targets.map((el) => ({
+                type: 'remove_element',
+                slideId: currentSlide.id,
+                elementId: el.id,
+              }));
+              setSelectedIds([]);
+              void applyOps(ops, 'Cut');
+            },
+          },
+          {
+            label: '복제',
+            shortcut: '⌘D',
+            onClick: () => {
+              if (!currentSlide) return;
+              const copies = targets.map((el) => ({
+                ...structuredClone(el),
+                id: newElementId(),
+                x: el.x + 16,
+                y: el.y + 16,
+              }));
+              void applyOps(
+                copies.map((element) => ({
+                  type: 'add_element',
+                  slideId: currentSlide.id,
+                  element: element as never,
+                })),
+                'Duplicate',
+              ).then((ok) => ok && setSelectedIds(copies.map((c) => c.id)));
+            },
+          },
+          { separator: true, label: '' },
+          {
+            label: '맨 앞으로',
+            disabled: !one,
+            onClick: () => {
+              if (!one || !currentSlide) return;
+              void applyOps(
+                [{ type: 'reorder_element', slideId: currentSlide.id, elementId: one.id, index: currentSlide.elements.length - 1 }],
+                'Bring to front',
+              );
+            },
+          },
+          {
+            label: '맨 뒤로',
+            disabled: !one,
+            onClick: () => {
+              if (!one || !currentSlide) return;
+              void applyOps(
+                [{ type: 'reorder_element', slideId: currentSlide.id, elementId: one.id, index: 0 }],
+                'Send to back',
+              );
+            },
+          },
+          { separator: true, label: '' },
+          {
+            label: targets.length > 1 ? `삭제 (${targets.length})` : '삭제',
+            shortcut: '⌫',
+            danger: true,
+            onClick: () => {
+              if (!currentSlide) return;
+              const ops: Op[] = targets.map((el) => ({
+                type: 'remove_element',
+                slideId: currentSlide.id,
+                elementId: el.id,
+              }));
+              setSelectedIds([]);
+              void applyOps(ops, 'Delete');
+            },
+          },
+        );
+        setMenu({ x: e.clientX, y: e.clientY, items });
+      } else {
+        setMenu({
+          x: e.clientX,
+          y: e.clientY,
+          items: [
+            {
+              label: '붙여넣기',
+              shortcut: '⌘V',
+              disabled: elementClipboard.isEmpty(),
+              onClick: () => {
+                const els = elementClipboard.take();
+                pasteElements(
+                  els.map((el) => ({
+                    ...el,
+                    x: Math.round(pt.x),
+                    y: Math.round(pt.y),
+                  })) as never,
+                );
+              },
+            },
+            {
+              label: '전체 선택',
+              shortcut: '⌘A',
+              disabled: elements.length === 0,
+              onClick: () =>
+                setSelectedIds(elements.filter((el) => !isBrokenElement(el)).map((el) => el.id)),
+            },
+            { separator: true, label: '' },
+            {
+              label: '여기에 텍스트 추가',
+              onClick: () =>
+                pasteElements([
+                  {
+                    id: newElementId(),
+                    type: 'text',
+                    x: Math.round(pt.x),
+                    y: Math.round(pt.y),
+                    w: 400,
+                    h: 60,
+                    text: 'New text',
+                    style: { token: 'body' },
+                  } as never,
+                ]),
+            },
+          ],
+        });
+      }
+    },
+    [editor.viewMode, diffView, editingId, toCanvas, hitTest, selectedIds, elements, currentSlide, setSelectedIds, applyOps, copySelected, pasteElements, focusEmbedEditor],
+  );
+
+  // ---- drag & drop image files onto the canvas ----
+  const onDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      setDropHint(false);
+      if (editor.viewMode !== 'edit' || diffView?.showBefore || !currentSlide) return;
+      const file = [...e.dataTransfer.files].find((f) => f.type.startsWith('image/'));
+      if (!file) return;
+      const rect = stageRef.current?.getBoundingClientRect();
+      const inStage =
+        rect &&
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom;
+      const pt = inStage ? toCanvas(e.clientX, e.clientY) : { x: 640, y: 360 };
+      insertImageFile(file, pt.x, pt.y);
+    },
+    [editor.viewMode, diffView, currentSlide, toCanvas, insertImageFile],
   );
 
 
@@ -556,6 +891,38 @@ export default function CanvasStage() {
         }
         return;
       }
+      if (mod && isKey('c', 'KeyC') && selected.length > 0) {
+        e.preventDefault();
+        copySelected();
+        return;
+      }
+      if (mod && isKey('x', 'KeyX') && selected.length > 0) {
+        e.preventDefault();
+        if (copySelected()) {
+          const ops: Op[] = selected.map((el) => ({
+            type: 'remove_element',
+            slideId: currentSlide.id,
+            elementId: el.id,
+          }));
+          setSelectedIds([]);
+          void flushNudge().then(() => applyOps(ops, 'Cut'));
+        }
+        return;
+      }
+      // Slide navigation: PageUp/PageDown always; ↑/↓ when nothing selected.
+      const slideStep =
+        e.key === 'PageDown' ? 1
+        : e.key === 'PageUp' ? -1
+        : selected.length === 0 && e.key === 'ArrowDown' ? 1
+        : selected.length === 0 && e.key === 'ArrowUp' ? -1
+        : 0;
+      if (slideStep !== 0 && deck) {
+        e.preventDefault();
+        const idx = deck.slides.findIndex((s) => s.id === currentSlide.id);
+        const next = deck.slides[idx + slideStep];
+        if (next) editor.setCurrentSlideId(next.id);
+        return;
+      }
       if ((e.key === 'Delete' || e.key === 'Backspace') && selected.length > 0) {
         e.preventDefault();
         const ops: Op[] = selected.map((el) => ({
@@ -595,7 +962,7 @@ export default function CanvasStage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [editor, currentSlide, selected, elements, applyOps, setSelectedIds, flushNudge, previewMove]);
+  }, [editor, deck, currentSlide, selected, elements, applyOps, setSelectedIds, flushNudge, previewMove, copySelected]);
 
   if (!deck || !currentSlide) {
     return (
@@ -631,10 +998,20 @@ export default function CanvasStage() {
     <div
       ref={containerRef}
       data-testid="canvas-container"
-      className="relative flex flex-1 items-center justify-center overflow-hidden bg-ui-bg"
+      className="relative flex flex-1 overflow-auto bg-ui-bg"
+      onDragOver={(e) => {
+        if ([...e.dataTransfer.items].some((i) => i.type.startsWith('image/'))) {
+          e.preventDefault();
+          setDropHint(true);
+        }
+      }}
+      onDragLeave={(e) => {
+        if (e.target === e.currentTarget) setDropHint(false);
+      }}
+      onDrop={onDrop}
     >
       <style>{SLIDE_BASE_CSS}</style>
-      <div style={{ width: CANVAS_WIDTH * scale, height: CANVAS_HEIGHT * scale }}>
+      <div className="m-auto p-6" style={{ width: CANVAS_WIDTH * scale + 48, height: CANVAS_HEIGHT * scale + 48 }}>
         <div
           ref={stageRef}
           data-testid="canvas-stage"
@@ -646,7 +1023,9 @@ export default function CanvasStage() {
             transformOrigin: 'top left',
           }}
           onMouseDown={onStageMouseDown}
+          onMouseMove={onStageHover}
           onDoubleClick={onDoubleClick}
+          onContextMenu={onContextMenu}
         >
           {/* Rendered slide (shared renderer) — hit-testing is manual. */}
           <div
@@ -778,10 +1157,16 @@ export default function CanvasStage() {
         </div>
       </div>
       {diffView?.showBefore && (
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 rounded-ui bg-ui-warn px-3 py-1 text-xs font-semibold text-black">
+        <div className="absolute top-3 left-1/2 z-40 -translate-x-1/2 rounded-ui bg-ui-warn px-3 py-1 text-xs font-semibold text-black">
           Previewing state before “{diffView.rangeId}” — editing disabled
         </div>
       )}
+      {dropHint && (
+        <div className="pointer-events-none absolute inset-2 z-40 flex items-center justify-center rounded-ui border-2 border-dashed border-ui-accent bg-ui-accent/5 text-sm text-ui-accent">
+          이미지를 놓으면 슬라이드에 추가돼요
+        </div>
+      )}
+      {menu && <ContextMenu menu={menu} onClose={() => setMenu(null)} />}
     </div>
   );
 }

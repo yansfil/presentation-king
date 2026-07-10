@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   isBrokenElement,
   newElementId,
@@ -7,7 +7,6 @@ import {
   type TextStyle,
 } from '@presentation-king/schema';
 import { activeThemeId } from '@presentation-king/design-sets';
-import { api } from '../api';
 import { useEditor } from '../state';
 import { boundsOf, clampToCanvas } from '../snap';
 
@@ -71,6 +70,54 @@ function NumberField({
   );
 }
 
+/**
+ * html-embed source editor: drafts locally, commits on Apply/Cmd+Enter so a
+ * half-typed table never hits the server (same draft rule as NumberField).
+ */
+function HtmlField({ value, onCommit }: { value: string; onCommit: (html: string) => void }) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => setDraft(value), [value]);
+  const dirty = draft !== value;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <textarea
+        data-testid="embed-html-input"
+        value={draft}
+        rows={10}
+        spellCheck={false}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault();
+            if (dirty) onCommit(draft);
+          }
+          e.stopPropagation();
+        }}
+        className="min-h-32 rounded-ui-sm border border-ui-border bg-ui-panel-2 p-1.5 font-mono text-[11px] leading-snug"
+      />
+      <div className="flex items-center gap-1.5">
+        <button
+          data-testid="embed-html-apply"
+          className={`${BTN} ${dirty ? 'border-ui-accent text-ui-accent' : 'opacity-50'}`}
+          disabled={!dirty}
+          onClick={() => onCommit(draft)}
+        >
+          적용 (⌘↵)
+        </button>
+        {dirty && (
+          <button className="text-[11px] text-ui-text-dim hover:text-ui-text" onClick={() => setDraft(value)}>
+            되돌리기
+          </button>
+        )}
+      </div>
+      <div className="text-[10px] leading-snug text-ui-text-dim">
+        표/차트 같은 임베드 HTML을 직접 수정할 수 있어요. 셀 단위 편집은 에이전트에게 요청하는
+        게 더 편해요.
+      </div>
+    </div>
+  );
+}
+
 function ColorPicker({
   value,
   onPick,
@@ -116,12 +163,6 @@ function ColorPicker({
 export default function Inspector() {
   const editor = useEditor();
   const { deck, currentSlide, selectedIds, applyOps, designSets } = editor;
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [imageUrl, setImageUrl] = useState('');
-  // Positions inserted moments ago: the deck refresh may not have landed
-  // yet when a second rapid click arrives, so `elements` alone can't see
-  // the first insert (double-click race).
-  const recentInsertsRef = useRef<{ x: number; y: number }[]>([]);
 
   if (!deck || !currentSlide) return <div className="w-64 shrink-0 border-l border-ui-border bg-ui-panel" />;
 
@@ -150,74 +191,6 @@ export default function Inspector() {
         patch: { style: { ...(el as { style?: TextStyle }).style, ...stylePatch } } as never,
       }));
     void applyOps(ops, label);
-  };
-
-  const addElement = (element: DeckElement) => {
-    // Cascade away from any element sitting at exactly the same spot so a
-    // double-clicked Insert button doesn't create an invisible duplicate.
-    let { x, y } = element;
-    const occupied = (px: number, py: number) =>
-      elements.some((e) => e.x === px && e.y === py) ||
-      recentInsertsRef.current.some((e) => e.x === px && e.y === py);
-    while (occupied(x, y)) {
-      x += 16;
-      y += 16;
-    }
-    const marker = { x, y };
-    recentInsertsRef.current.push(marker);
-    setTimeout(() => {
-      recentInsertsRef.current = recentInsertsRef.current.filter((m) => m !== marker);
-    }, 2000);
-    const placed = { ...element, x, y };
-    void applyOps(
-      [{ type: 'add_element', slideId: currentSlide.id, element: placed as never }],
-      'Add element',
-    ).then((ok) => ok && editor.setSelectedIds([placed.id]));
-  };
-
-  const addText = () =>
-    addElement({
-      id: newElementId(),
-      type: 'text',
-      x: 440,
-      y: 320,
-      w: 400,
-      h: 60,
-      text: 'New text',
-      style: { token: 'body' },
-    });
-
-  const addShape = (shape: 'rect' | 'ellipse' | 'line') =>
-    addElement({
-      id: newElementId(),
-      type: 'shape',
-      x: 490,
-      y: 285,
-      w: 300,
-      h: shape === 'line' ? 8 : 150,
-      shape,
-      ...(shape === 'line'
-        ? { stroke: { color: 'token:accent', width: 3 } }
-        : { fill: `token:${set?.shapeDefaults.fill ?? 'surface'}`, radius: set?.shapeDefaults.radius }),
-    } as DeckElement);
-
-  const addImageFromUrl = async () => {
-    if (!imageUrl.trim()) return;
-    try {
-      const { src } = await api.uploadAssetUrl(imageUrl.trim());
-      addElement({ id: newElementId(), type: 'image', x: 390, y: 185, w: 500, h: 350, src, fit: 'cover' });
-      setImageUrl('');
-    } catch (err) {
-      const reason = err instanceof Error ? err.message : String(err);
-      editor.toast(`이미지를 추가하지 못했어요 — ${reason}`, 'error');
-    }
-  };
-
-  const addImageFromFile = async (file: File) => {
-    const buffer = await file.arrayBuffer();
-    const base64 = btoa(String.fromCharCode(...new Uint8Array(buffer)));
-    const { src } = await api.uploadAssetFile(file.name, base64);
-    addElement({ id: newElementId(), type: 'image', x: 390, y: 185, w: 500, h: 350, src, fit: 'cover' });
   };
 
   // ---- z-order ----
@@ -282,49 +255,6 @@ export default function Inspector() {
       data-testid="inspector"
       className="flex w-64 shrink-0 flex-col overflow-y-auto border-l border-ui-border bg-ui-panel text-sm"
     >
-      <Section title="Insert">
-        <div className="flex flex-wrap gap-1.5">
-          <button data-testid="add-text" className={BTN} onClick={addText}>
-            Text
-          </button>
-          <button data-testid="add-rect" className={BTN} onClick={() => addShape('rect')}>
-            Rect
-          </button>
-          <button className={BTN} onClick={() => addShape('ellipse')}>
-            Ellipse
-          </button>
-          <button className={BTN} onClick={() => addShape('line')}>
-            Line
-          </button>
-          <button data-testid="add-image-file" className={BTN} onClick={() => fileInput.current?.click()}>
-            Image…
-          </button>
-        </div>
-        <div className="flex gap-1">
-          <input
-            data-testid="image-url-input"
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-            placeholder="Image URL"
-            className="min-w-0 flex-1 rounded-ui-sm border border-ui-border bg-ui-panel-2 px-1.5 py-1 text-xs"
-          />
-          <button data-testid="image-url-add" className={BTN} onClick={() => void addImageFromUrl()}>
-            Add
-          </button>
-        </div>
-        <input
-          ref={fileInput}
-          type="file"
-          accept="image/*"
-          className="hidden"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void addImageFromFile(file);
-            e.target.value = '';
-          }}
-        />
-      </Section>
-
       {selected.length === 0 && (
         <Section title="Slide">
           {elements.length > 0 && (
@@ -571,6 +501,16 @@ export default function Inspector() {
               className="w-full min-w-0 rounded-ui-sm border border-ui-border bg-ui-panel-2 px-1 py-0.5 text-xs text-ui-text"
             />
           </label>
+        </Section>
+      )}
+
+      {single?.type === 'html-embed' && (
+        <Section title="HTML embed">
+          <HtmlField
+            key={single.id}
+            value={single.html}
+            onCommit={(html) => patchSelected({ html }, 'Edit HTML')}
+          />
         </Section>
       )}
 

@@ -1,89 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api, type RangeSummary } from '../api';
+import { useEffect, useState } from 'react';
+import { api } from '../api';
 import { useEditor } from '../state';
 
 const BTN =
   'rounded-ui-sm border border-ui-border bg-ui-panel-2 px-2 py-1 text-xs text-ui-text hover:border-ui-accent';
 
-export function CheckpointsPanel() {
-  const editor = useEditor();
-  const [checkpoints, setCheckpoints] = useState<{ id: string; ts: number; label: string }[]>([]);
-
-  const load = useCallback(() => {
-    api
-      .checkpoints()
-      .then((r) => setCheckpoints([...r.checkpoints].reverse()))
-      .catch(() => undefined);
-  }, []);
-
-  useEffect(load, [load, editor.revision]);
-
-  return (
-    <div className="flex flex-col gap-2 p-3" data-testid="checkpoints-panel">
-      <div className="text-[11px] font-semibold tracking-wide text-ui-text-dim uppercase">
-        Agent checkpoints
-      </div>
-      {checkpoints.length === 0 && (
-        <div className="text-xs text-ui-text-dim">No agent changes yet.</div>
-      )}
-      {checkpoints.map((cp) => (
-        <div
-          key={cp.id}
-          data-testid={`checkpoint-${cp.id}`}
-          className="flex items-center justify-between gap-2 rounded-ui-sm border border-ui-border bg-ui-panel-2 p-2"
-        >
-          <div className="min-w-0">
-            <div className="truncate text-xs">{cp.label}</div>
-            <div className="text-[10px] text-ui-text-dim">
-              {new Date(cp.ts).toLocaleTimeString()}
-            </div>
-          </div>
-          <button
-            className={BTN}
-            data-testid={`checkpoint-restore-${cp.id}`}
-            title="Revert the deck to just before this agent change"
-            onClick={() =>
-              void api
-                .restoreCheckpoint(cp.id)
-                .then(() => editor.refresh())
-                .then(() => editor.toast('Checkpoint restored'))
-                .catch((err: Error) => editor.toast(err.message, 'error'))
-            }
-          >
-            Restore
-          </button>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export function DiffPanel() {
   const editor = useEditor();
-  const { diffView } = editor;
-  const [ranges, setRanges] = useState<RangeSummary[]>([]);
+  const { diffView, ranges } = editor;
 
-  useEffect(() => {
-    api
-      .ranges()
-      .then((r) => setRanges(r.ranges))
-      .catch(() => undefined);
-  }, [editor.revision]);
-
-  const openRange = async (id: string) => {
-    try {
-      const { range } = await api.rangeDetail(id);
-      editor.setDiffView({
-        rangeId: id,
-        showBefore: false,
-        changedElementIds: range.summary.elements.map((e) => e.elementId),
-        changedSlideIds: range.summary.slides.map((s) => s.slideId),
-        beforeDeck: range.before,
-      });
-    } catch (err) {
-      editor.toast(err instanceof Error ? err.message : String(err), 'error');
-    }
-  };
+  const openRange = (id: string) => void editor.openDiff(id);
 
   const active = ranges.find((r) => r.id === diffView?.rangeId);
 
@@ -104,7 +30,7 @@ export function DiffPanel() {
         <button
           key={r.id}
           data-testid={`range-${r.id}`}
-          onClick={() => void openRange(r.id)}
+          onClick={() => openRange(r.id)}
           className={`rounded-ui-sm border p-2 text-left text-xs ${
             diffView?.rangeId === r.id ? 'border-ui-accent bg-ui-accent-soft/40' : 'border-ui-border bg-ui-panel-2'
           }`}
