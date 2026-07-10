@@ -159,17 +159,42 @@ export default function CanvasStage() {
     }
   }, []);
 
+  /**
+   * Drop the move/nudge preview transform. Never touches left/top/width/
+   * height: the renderer positions elements with those inline styles, so
+   * removing them would teleport a node to 0,0.
+   */
   const clearPreview = useCallback(() => {
     stageRef.current
       ?.querySelectorAll<HTMLElement>('[data-el-id]')
       .forEach((node) => {
         node.style.transform = '';
-        node.style.removeProperty('left');
-        node.style.removeProperty('top');
-        node.style.removeProperty('width');
-        node.style.removeProperty('height');
       });
   }, []);
+
+  /**
+   * Clear the preview only after the committed deck HTML has actually been
+   * painted. Clearing synchronously at mouseup made the element flash back
+   * to its origin for a full server round trip before landing.
+   */
+  const clearPreviewAfterCommit = useCallback(() => {
+    requestAnimationFrame(() => requestAnimationFrame(clearPreview));
+  }, [clearPreview]);
+
+  /** Un-apply a resize preview by restoring the gesture's origin box. */
+  const restoreResizeNode = useCallback(
+    (state: { elementId: string; origin: { x: number; y: number; w: number; h: number } }) => {
+      const node = stageRef.current?.querySelector<HTMLElement>(
+        `[data-el-id="${CSS.escape(state.elementId)}"]`,
+      );
+      if (!node) return;
+      node.style.left = `${state.origin.x}px`;
+      node.style.top = `${state.origin.y}px`;
+      node.style.width = `${state.origin.w}px`;
+      node.style.height = `${state.origin.h}px`;
+    },
+    [],
+  );
 
   /**
    * Commit any pending arrow-key nudge. Positions are computed from the
@@ -181,7 +206,6 @@ export default function CanvasStage() {
     if (!pending) return Promise.resolve();
     if (pending.timer) clearTimeout(pending.timer);
     nudgeRef.current = null;
-    clearPreview();
     if (pending.dx !== 0 || pending.dy !== 0) {
       const ops: Op[] = [...pending.baseline.entries()].map(([id, o]) => {
         const el = elements.find((x) => x.id === id);
@@ -192,10 +216,14 @@ export default function CanvasStage() {
           patch: clampToCanvas(o.x + pending.dx, o.y + pending.dy, el?.w ?? 24, el?.h ?? 24),
         };
       });
-      return applyOps(ops, 'Nudge').then(() => undefined);
+      return applyOps(ops, 'Nudge').then((ok) => {
+        if (ok) clearPreviewAfterCommit();
+        else clearPreview();
+      });
     }
+    clearPreview();
     return Promise.resolve();
-  }, [clearPreview, applyOps, elements]);
+  }, [clearPreview, clearPreviewAfterCommit, applyOps, elements]);
 
   // Editor-only warning: flag text that spills past its box so a user who
   // shrank a box too far notices before presenting/exporting (R4-03).
@@ -444,7 +472,6 @@ export default function CanvasStage() {
       if (!state || !currentSlide) return;
 
       if (state.kind === 'move' && state.moved) {
-        clearPreview();
         const ops: Op[] = [...state.origin.entries()]
           .filter(([id]) => elements.some((el) => el.id === id))
           .map(([id, o]) => {
@@ -456,10 +483,21 @@ export default function CanvasStage() {
               patch: clampToCanvas(o.x + state.dx, o.y + state.dy, el.w, el.h),
             };
           });
-        if (ops.length > 0) void applyOps(ops, 'Move');
+        // Keep the preview transform until the committed HTML paints —
+        // clearing now flashes the element back to its origin (flicker).
+        if (ops.length > 0) {
+          void applyOps(ops, 'Move').then((ok) => {
+            if (ok) clearPreviewAfterCommit();
+            else clearPreview();
+          });
+        } else {
+          clearPreview();
+        }
       } else if (state.kind === 'resize' && state.moved) {
-        clearPreview();
-        if (!elements.some((el) => el.id === state.elementId)) return;
+        if (!elements.some((el) => el.id === state.elementId)) {
+          clearPreview();
+          return;
+        }
         void applyOps(
           [
             {
@@ -475,7 +513,11 @@ export default function CanvasStage() {
             },
           ],
           'Resize',
-        );
+        ).then((ok) => {
+          // On success the preview box already equals the committed box; the
+          // refreshed HTML replaces it seamlessly. Only a failure rolls back.
+          if (!ok) restoreResizeNode(state);
+        });
       } else if (state.kind === 'marquee') {
         const box = state;
         if (box.w > 4 || box.h > 4) {
@@ -503,8 +545,10 @@ export default function CanvasStage() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         // Cancel the in-progress gesture without committing (R2-04).
+        const state = dragRef.current;
         setDrag(null);
         setGuides([]);
+        if (state?.kind === 'resize') restoreResizeNode(state);
         clearPreview();
       }
     };
