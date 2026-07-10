@@ -21,7 +21,9 @@ function imageDims(src: string): Promise<{ w: number; h: number }> {
     const img = new Image();
     img.onload = () => resolve({ w: img.naturalWidth || 500, h: img.naturalHeight || 350 });
     img.onerror = () => resolve({ w: 500, h: 350 });
-    img.src = src;
+    // Deck-relative srcs ("assets/…") are served under /assets-deck/, same
+    // as the renderer's assetBase — the bare path would hit the SPA fallback.
+    img.src = /^(https?:|data:|\/)/.test(src) ? src : `/assets-deck/${src}`;
   });
 }
 

@@ -861,6 +861,13 @@ export default function CanvasStage() {
       // e.key can be a Hangul jamo ('ㅋ') even for Cmd shortcuts.
       const isKey = (letter: string, code: string) =>
         e.code === code || e.key.toLowerCase() === letter;
+      // Escape deselects — on a slide fully covered by a background element
+      // there is no empty spot to click, so this is the only way out. The
+      // drag effect owns Escape while a gesture is in progress.
+      if (e.key === 'Escape' && !dragRef.current && selectedIds.length > 0) {
+        setSelectedIds([]);
+        return;
+      }
       if (mod && isKey('z', 'KeyZ')) {
         e.preventDefault();
         // Commit any pending nudge first so undo order stays sane.

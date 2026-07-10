@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { clickElement, expectElement, findElement, getDeck, openEditor } from './helpers';
+import {
+  clickElement,
+  dragCanvas,
+  expectElement,
+  findElement,
+  getDeck,
+  openEditor,
+  stageGeom,
+  toScreen,
+} from './helpers';
 
 /** Round-8 user requests: MCP status, slide multi-select, IME-safe Cmd+Z. */
 test.describe.configure({ mode: 'serial' });
@@ -67,4 +76,61 @@ test('Cmd+Z works with a Korean IME active (physical key based)', async ({ page 
     );
   });
   await expectElement(page, 'el-note', (el) => el.x === before.x, 'IME Cmd+Z undoes the nudge');
+});
+
+test('full-bleed background: drag marquees, click selects, Escape deselects', async ({ page }) => {
+  // Self-contained fixture slide: a canvas-covering background + two texts.
+  const res = await page.request.post('/api/ops', {
+    data: {
+      ops: [
+        {
+          type: 'add_slide',
+          slide: {
+            id: 'sl-bgtest',
+            elements: [
+              { id: 'el-bg-full', type: 'shape', x: 0, y: 0, w: 1280, h: 720, shape: 'rect', fill: '#20242c' },
+              { id: 'el-bg-a', type: 'text', x: 200, y: 200, w: 300, h: 60, text: 'a', style: { token: 'body' } },
+              { id: 'el-bg-b', type: 'text', x: 200, y: 320, w: 300, h: 60, text: 'b', style: { token: 'body' } },
+            ],
+          },
+        },
+      ],
+      label: 'bg fixture',
+    },
+  });
+  expect(res.ok()).toBe(true);
+  await page.getByTestId('slide-thumb-sl-bgtest').click();
+
+  // Drag starting on the unselected background: marquee, background unmoved.
+  await dragCanvas(page, { x: 950, y: 620 }, { x: 700, y: 420 });
+  await expectElement(page, 'el-bg-full', (el) => el.x === 0 && el.y === 0);
+
+  // Marquee fully around the two texts selects only them (containment).
+  await dragCanvas(page, { x: 150, y: 150 }, { x: 560, y: 430 });
+  await expect(page.getByTestId('selection-box-el-bg-a')).toBeVisible();
+  await expect(page.getByTestId('selection-box-el-bg-b')).toBeVisible();
+  await expect(page.getByTestId('selection-box-el-bg-full')).not.toBeVisible();
+
+  // Escape clears the selection (only way out on a fully covered slide).
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('selection-box-el-bg-a')).not.toBeVisible();
+
+  // Plain click on the background selects it; a further drag then moves it.
+  const geom = await stageGeom(page);
+  const pt = toScreen(geom, 950, 620);
+  await page.mouse.click(pt.x, pt.y);
+  await expect(page.getByTestId('selection-box-el-bg-full')).toBeVisible();
+  // Screen→canvas conversion can be off by a px; assert the move, not the px.
+  await dragCanvas(page, { x: 950, y: 620 }, { x: 900, y: 570 });
+  await expectElement(
+    page,
+    'el-bg-full',
+    (el) => Math.abs(el.x - -50) <= 2 && Math.abs(el.y - -50) <= 2,
+  );
+
+  // Cleanup: remove the fixture slide so later specs see the base deck.
+  const cleanup = await page.request.post('/api/ops', {
+    data: { ops: [{ type: 'remove_slide', slideId: 'sl-bgtest' }], label: 'bg fixture cleanup' },
+  });
+  expect(cleanup.ok()).toBe(true);
 });
