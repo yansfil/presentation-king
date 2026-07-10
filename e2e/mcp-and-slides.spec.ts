@@ -134,3 +134,46 @@ test('full-bleed background: drag marquees, click selects, Escape deselects', as
   });
   expect(cleanup.ok()).toBe(true);
 });
+
+test('dropping a drag never flashes the element back to its origin', async ({ page }) => {
+  await page.getByTestId('slide-thumb-sl-one').click();
+  const before = findElement(await getDeck(page), 'el-note');
+  const geom = await stageGeom(page);
+  const a = toScreen(geom, before.x + before.w / 2, before.y + before.h / 2);
+  const b = toScreen(geom, before.x + before.w / 2 + 200, before.y + before.h / 2 + 60);
+
+  const originLeft = await page.evaluate((id) => {
+    const node = document.querySelector(`[data-testid="slide-render"] [data-el-id="${id}"]`);
+    return node!.getBoundingClientRect().left;
+  }, 'el-note');
+
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 5 });
+  await page.mouse.move(b.x, b.y, { steps: 5 });
+
+  // Sample the rendered position every frame across the drop + server
+  // round trip; kick off sampling BEFORE mouseup so frame 0 is covered.
+  const samples = page.evaluate(async ({ id, ms }) => {
+    const lefts: number[] = [];
+    const t0 = performance.now();
+    while (performance.now() - t0 < ms) {
+      const node = document.querySelector(`[data-testid="slide-render"] [data-el-id="${id}"]`);
+      if (node) lefts.push(node.getBoundingClientRect().left);
+      await new Promise(requestAnimationFrame);
+    }
+    return lefts;
+  }, { id: 'el-note', ms: 900 });
+  await page.mouse.up();
+  const lefts = await samples;
+
+  // It moved +200 canvas px; no frame may fall back near the origin.
+  expect(lefts.length).toBeGreaterThan(10);
+  const minLeft = Math.min(...lefts);
+  expect(minLeft).toBeGreaterThan(originLeft + 100 * geom.scale);
+  await expectElement(page, 'el-note', (el) => el.x > before.x + 150);
+
+  // Restore for later specs.
+  const undo = await page.request.post('/api/undo');
+  expect(undo.ok()).toBe(true);
+});

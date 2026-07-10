@@ -85,6 +85,20 @@ export default function CanvasStage() {
     baseline: Map<string, { x: number; y: number }>;
     timer: ReturnType<typeof setTimeout> | null;
   } | null>(null);
+  /**
+   * Positions committed to the server but not yet reflected in the rendered
+   * deck. The housekeeping layout effect holds these elements at their
+   * target via transform until the refresh catches up — releasing the
+   * preview at mouseup made every drop flash back to the origin for a full
+   * round trip.
+   */
+  const pendingCommitRef = useRef<Map<string, { x: number; y: number }> | null>(null);
+
+  const queueCommitTargets = useCallback((targets: Map<string, { x: number; y: number }>) => {
+    const merged = new Map(pendingCommitRef.current ?? []);
+    for (const [id, t] of targets) merged.set(id, t);
+    pendingCommitRef.current = merged;
+  }, []);
 
   // ---- responsive scale (fit-to-window unless the user picked a zoom) ----
   useEffect(() => {
@@ -172,15 +186,6 @@ export default function CanvasStage() {
       });
   }, []);
 
-  /**
-   * Clear the preview only after the committed deck HTML has actually been
-   * painted. Clearing synchronously at mouseup made the element flash back
-   * to its origin for a full server round trip before landing.
-   */
-  const clearPreviewAfterCommit = useCallback(() => {
-    requestAnimationFrame(() => requestAnimationFrame(clearPreview));
-  }, [clearPreview]);
-
   /** Un-apply a resize preview by restoring the gesture's origin box. */
   const restoreResizeNode = useCallback(
     (state: { elementId: string; origin: { x: number; y: number; w: number; h: number } }) => {
@@ -216,14 +221,23 @@ export default function CanvasStage() {
           patch: clampToCanvas(o.x + pending.dx, o.y + pending.dy, el?.w ?? 24, el?.h ?? 24),
         };
       });
+      const targets = new Map<string, { x: number; y: number }>();
+      for (const op of ops) {
+        if (op.type === 'update_element') {
+          targets.set(op.elementId, { x: op.patch.x as number, y: op.patch.y as number });
+        }
+      }
+      queueCommitTargets(targets);
       return applyOps(ops, 'Nudge').then((ok) => {
-        if (ok) clearPreviewAfterCommit();
-        else clearPreview();
+        if (!ok) {
+          pendingCommitRef.current = null;
+          clearPreview();
+        }
       });
     }
     clearPreview();
     return Promise.resolve();
-  }, [clearPreview, clearPreviewAfterCommit, applyOps, elements]);
+  }, [clearPreview, queueCommitTargets, applyOps, elements]);
 
   // Editor-only warning: flag text that spills past its box so a user who
   // shrank a box too far notices before presenting/exporting (R4-03).
@@ -246,12 +260,57 @@ export default function CanvasStage() {
     if (editingId && !elements.some((el) => el.id === editingId)) setEditingId(null);
   }, [editingId, elements]);
 
-  // Re-render housekeeping: after the slide HTML is replaced, re-apply the
-  // pending nudge preview and hide the element being inline-edited so the
-  // overlay editor is the only visible copy of the text (no double text).
+  // Re-render housekeeping (runs before paint on EVERY render): any render
+  // can replace the slide HTML with fresh nodes that carry no preview, so
+  // every visual override is re-derived here as "target − current deck
+  // coords". That makes previews survive mid-gesture refreshes and lets a
+  // committed move settle to transform 0 the moment the deck catches up —
+  // deterministic, no flash, no timing games.
   useLayoutEffect(() => {
-    const pending = nudgeRef.current;
-    if (pending) previewMove([...pending.baseline.keys()], pending.dx, pending.dy);
+    const nodeOf = (id: string) =>
+      stageRef.current?.querySelector<HTMLElement>(`[data-el-id="${CSS.escape(id)}"]`);
+    /** Hold `id` at (tx,ty); returns true once the deck itself is there. */
+    const applyAbs = (id: string, tx: number, ty: number): boolean => {
+      const el = elements.find((x) => x.id === id);
+      const node = nodeOf(id);
+      if (!el || !node) return true; // deleted → nothing left to hold
+      const dx = tx - el.x;
+      const dy = ty - el.y;
+      node.style.transform = dx !== 0 || dy !== 0 ? `translate(${dx}px, ${dy}px)` : '';
+      return dx === 0 && dy === 0;
+    };
+
+    // 1. Committed-but-unpainted moves: keep elements at their target until
+    //    the refreshed deck arrives, then the transforms zero out.
+    const pending = pendingCommitRef.current;
+    if (pending) {
+      let settled = true;
+      for (const [id, t] of pending) if (!applyAbs(id, t.x, t.y)) settled = false;
+      if (settled) pendingCommitRef.current = null;
+    }
+
+    // 2. Accumulated arrow-key nudge preview.
+    const nudge = nudgeRef.current;
+    if (nudge) {
+      for (const [id, o] of nudge.baseline) applyAbs(id, o.x + nudge.dx, o.y + nudge.dy);
+    }
+
+    // 3. Active gesture preview (drag/resize) wins over everything.
+    const gesture = dragRef.current;
+    if (gesture?.kind === 'move' && gesture.moved) {
+      for (const [id, o] of gesture.origin) applyAbs(id, o.x + gesture.dx, o.y + gesture.dy);
+    } else if (gesture?.kind === 'resize' && gesture.moved) {
+      const node = nodeOf(gesture.elementId);
+      if (node) {
+        node.style.left = `${gesture.next.x}px`;
+        node.style.top = `${gesture.next.y}px`;
+        node.style.width = `${gesture.next.w}px`;
+        node.style.height = `${gesture.next.h}px`;
+      }
+    }
+
+    // 4. Hide the element being inline-edited so the overlay editor is the
+    //    only visible copy of the text (no double text).
     if (!editingId) return;
     const node = stageRef.current?.querySelector<HTMLElement>(
       `[data-testid="slide-render"] [data-el-id="${CSS.escape(editingId)}"]`,
@@ -483,12 +542,21 @@ export default function CanvasStage() {
               patch: clampToCanvas(o.x + state.dx, o.y + state.dy, el.w, el.h),
             };
           });
-        // Keep the preview transform until the committed HTML paints —
-        // clearing now flashes the element back to its origin (flicker).
+        // Hold elements at the committed target until the refreshed HTML
+        // paints — clearing now would flash them back to the origin.
         if (ops.length > 0) {
+          const targets = new Map<string, { x: number; y: number }>();
+          for (const op of ops) {
+            if (op.type === 'update_element') {
+              targets.set(op.elementId, { x: op.patch.x as number, y: op.patch.y as number });
+            }
+          }
+          queueCommitTargets(targets);
           void applyOps(ops, 'Move').then((ok) => {
-            if (ok) clearPreviewAfterCommit();
-            else clearPreview();
+            if (!ok) {
+              pendingCommitRef.current = null;
+              clearPreview();
+            }
           });
         } else {
           clearPreview();
@@ -1023,7 +1091,29 @@ export default function CanvasStage() {
     );
   }
 
-  const selectionBounds = selected.length > 0 ? boundsOf(selected) : null;
+  /**
+   * Where an element is VISUALLY right now — gesture/nudge/uncommitted
+   * previews included. Overlays (selection border, handles, badges) must be
+   * drawn here, not at the deck coords, or they detach from the content
+   * during a drag.
+   */
+  const visualBox = (el: EditorElement): { x: number; y: number; w: number; h: number } => {
+    if (drag?.kind === 'move' && drag.moved && drag.origin.has(el.id)) {
+      const o = drag.origin.get(el.id)!;
+      return { x: o.x + drag.dx, y: o.y + drag.dy, w: el.w, h: el.h };
+    }
+    if (drag?.kind === 'resize' && drag.moved && drag.elementId === el.id) return drag.next;
+    const nudge = nudgeRef.current;
+    if (nudge?.baseline.has(el.id)) {
+      const o = nudge.baseline.get(el.id)!;
+      return { x: o.x + nudge.dx, y: o.y + nudge.dy, w: el.w, h: el.h };
+    }
+    const pending = pendingCommitRef.current?.get(el.id);
+    if (pending) return { x: pending.x, y: pending.y, w: el.w, h: el.h };
+    return el;
+  };
+
+  const selectionBounds = selected.length > 0 ? boundsOf(selected.map(visualBox)) : null;
   const diffHighlights =
     diffView && !diffView.showBefore
       ? elements.filter((el) => diffView.changedElementIds.includes(el.id))
@@ -1099,13 +1189,14 @@ export default function CanvasStage() {
               overflowIds.map((id) => {
                 const el = elements.find((x) => x.id === id);
                 if (!el) return null;
+                const b = visualBox(el);
                 return (
                   <div
                     key={`ovf-${id}`}
                     data-testid={`overflow-badge-${id}`}
                     title="텍스트가 상자를 넘칩니다 — 상자를 키우거나 글자 크기를 줄이세요"
                     className="pointer-events-none absolute"
-                    style={{ left: el.x, top: el.y, width: el.w, height: el.h }}
+                    style={{ left: b.x, top: b.y, width: b.w, height: b.h }}
                   >
                     <div className="absolute inset-0 border border-dashed border-ui-warn/80" />
                     <div className="absolute -top-0.5 left-0 -translate-y-full rounded bg-ui-warn px-1 text-[10px] font-semibold text-black">
@@ -1114,14 +1205,17 @@ export default function CanvasStage() {
                   </div>
                 );
               })}
-            {selected.map((el) => (
-              <div
-                key={el.id}
-                data-testid={`selection-box-${el.id}`}
-                className="absolute border border-ui-accent"
-                style={{ left: el.x, top: el.y, width: el.w, height: el.h }}
-              />
-            ))}
+            {selected.map((el) => {
+              const b = visualBox(el);
+              return (
+                <div
+                  key={el.id}
+                  data-testid={`selection-box-${el.id}`}
+                  className="absolute border border-ui-accent"
+                  style={{ left: b.x, top: b.y, width: b.w, height: b.h }}
+                />
+              );
+            })}
             {selectionBounds && selected.length === 1 && !editingId && (
               <>
                 {HANDLES.map((h) => {
