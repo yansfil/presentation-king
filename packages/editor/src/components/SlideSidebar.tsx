@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { newSlideId, type EditorSlide, type Op } from '@presentation-king/schema';
 import { renderSlide } from '@presentation-king/renderer';
 import { useEditor } from '../state';
+import { slideClipboard } from '../clipboard';
 import ContextMenu, { type MenuState } from './ContextMenu';
 
 const THUMB_SCALE = 0.115;
@@ -145,6 +146,30 @@ export default function SlideSidebar() {
     }
   };
 
+  const copySlides = (targets: EditorSlide[]) => {
+    slideClipboard.set(targets);
+    navigator.clipboard
+      ?.writeText(`pk-slides:${JSON.stringify(targets)}`)
+      .catch(() => undefined);
+    editor.toast(`슬라이드 ${targets.length}장을 복사했어요`);
+  };
+
+  const pasteSlides = (afterIndex: number) => {
+    const copies = slideClipboard.take();
+    if (copies.length === 0) return;
+    const ops: Op[] = copies.map((slide, i) => ({
+      type: 'add_slide',
+      slide: slide as never,
+      index: afterIndex + 1 + i,
+    }));
+    void applyOps(ops, copies.length > 1 ? 'Paste slides' : 'Paste slide').then((ok) => {
+      if (ok) {
+        setCurrentSlideId(copies[0]!.id);
+        if (copies.length > 1) setSelectedSlideIds(copies.map((c) => c.id));
+      }
+    });
+  };
+
   const openMenu = (slide: EditorSlide, i: number, e: React.MouseEvent) => {
     e.preventDefault();
     const targets = targetsOf(slide);
@@ -155,6 +180,29 @@ export default function SlideSidebar() {
       items: [
         { label: '아래에 새 슬라이드', onClick: () => addSlide(i + 1) },
         { label: n > 1 ? `복제 (${n}장)` : '복제', onClick: () => duplicateSlides(targets, i) },
+        { separator: true, label: '' },
+        {
+          label: n > 1 ? `복사 (${n}장)` : '복사',
+          shortcut: '⌘C',
+          onClick: () => copySlides(targets),
+        },
+        {
+          label: n > 1 ? `잘라내기 (${n}장)` : '잘라내기',
+          shortcut: '⌘X',
+          onClick: () => {
+            copySlides(targets);
+            void applyOps(
+              targets.map((s) => ({ type: 'remove_slide', slideId: s.id })),
+              n > 1 ? 'Cut slides' : 'Cut slide',
+            ).then((ok) => ok && setSelectedSlideIds([]));
+          },
+        },
+        {
+          label: '붙여넣기',
+          shortcut: '⌘V',
+          disabled: slideClipboard.isEmpty(),
+          onClick: () => pasteSlides(i),
+        },
         { separator: true, label: '' },
         {
           label: '맨 위로 이동',
@@ -186,7 +234,15 @@ export default function SlideSidebar() {
           setMenu({
             x: e.clientX,
             y: e.clientY,
-            items: [{ label: '새 슬라이드', onClick: () => addSlide(slides.length) }],
+            items: [
+              { label: '새 슬라이드', onClick: () => addSlide(slides.length) },
+              {
+                label: '붙여넣기',
+                shortcut: '⌘V',
+                disabled: slideClipboard.isEmpty(),
+                onClick: () => pasteSlides(slides.length - 1),
+              },
+            ],
           });
         }
       }}

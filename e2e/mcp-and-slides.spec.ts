@@ -177,3 +177,54 @@ test('dropping a drag never flashes the element back to its origin', async ({ pa
   const undo = await page.request.post('/api/undo');
   expect(undo.ok()).toBe(true);
 });
+
+test('copy scope: slide copy/paste when no element selected, element copy wins otherwise', async ({
+  page,
+}) => {
+  const syntheticPaste = () =>
+    page.evaluate(() => {
+      document.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true }));
+    });
+
+  // Slide scope: click a thumbnail (clears element selection), Cmd+C, paste.
+  const base = await getDeck(page);
+  const first = base.slides[0]!;
+  await page.getByTestId(`slide-thumb-${first.id}`).click();
+  await page.keyboard.press('ControlOrMeta+c');
+  await expect(page.getByTestId('toast-info')).toContainText('슬라이드 1장을 복사했어요');
+  await syntheticPaste();
+  await expect.poll(async () => (await getDeck(page)).slides.length).toBe(base.slides.length + 1);
+  const afterSlidePaste = await getDeck(page);
+  const pastedSlide = afterSlidePaste.slides[1]!; // inserted right after current
+  expect(pastedSlide.id).not.toBe(first.id);
+  expect(pastedSlide.elements.length).toBe(first.elements.length);
+
+  // Element scope: with an element selected, Cmd+C then paste adds an
+  // element to the current slide — not another slide.
+  await page.getByTestId(`slide-thumb-${first.id}`).click();
+  const note = findElement(await getDeck(page), 'el-note');
+  await clickElement(page, note);
+  await page.keyboard.press('ControlOrMeta+c');
+  const beforeElPaste = await getDeck(page);
+  await syntheticPaste();
+  await expect
+    .poll(async () => (await getDeck(page)).slides[0]!.elements.length)
+    .toBe(beforeElPaste.slides[0]!.elements.length + 1);
+  await expect.poll(async () => (await getDeck(page)).slides.length).toBe(
+    beforeElPaste.slides.length,
+  );
+
+  // Cleanup: drop the pasted slide and the pasted element copy.
+  const finalDeck = await getDeck(page);
+  const pastedEl = finalDeck.slides[0]!.elements[finalDeck.slides[0]!.elements.length - 1]!;
+  const cleanup = await page.request.post('/api/ops', {
+    data: {
+      ops: [
+        { type: 'remove_slide', slideId: pastedSlide.id },
+        { type: 'remove_element', slideId: first.id, elementId: pastedEl.id },
+      ],
+      label: 'copy-scope cleanup',
+    },
+  });
+  expect(cleanup.ok()).toBe(true);
+});

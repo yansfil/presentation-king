@@ -12,7 +12,7 @@ import { activeThemeId, getDesignSet, resolveTextStyle } from '@presentation-kin
 import { renderSlide, SLIDE_BASE_CSS } from '@presentation-king/renderer';
 import { useEditor } from '../state';
 import { boundsOf, clampToCanvas, snapMove, type SnapGuide } from '../snap';
-import { elementClipboard } from '../clipboard';
+import { elementClipboard, lastCopiedKind, regenerateSlideIds, slideClipboard } from '../clipboard';
 import { imageElementFromFile } from '../images';
 import ContextMenu, { type MenuItem, type MenuState } from './ContextMenu';
 
@@ -705,6 +705,46 @@ export default function CanvasStage() {
     [currentSlide, applyOps, setSelectedIds],
   );
 
+  /** Copy whole slides (used when no element is selected — slide scope). */
+  const copySlides = useCallback(() => {
+    if (!deck) return false;
+    const ids =
+      editor.selectedSlideIds.length > 0
+        ? editor.selectedSlideIds
+        : currentSlide
+          ? [currentSlide.id]
+          : [];
+    const targets = deck.slides.filter((s) => ids.includes(s.id));
+    if (targets.length === 0) return false;
+    slideClipboard.set(targets);
+    navigator.clipboard
+      ?.writeText(`pk-slides:${JSON.stringify(targets)}`)
+      .catch(() => undefined);
+    editor.toast(`슬라이드 ${targets.length}장을 복사했어요`);
+    return true;
+  }, [deck, currentSlide, editor]);
+
+  /** Insert already-id-regenerated slides right after the current slide. */
+  const pasteSlides = useCallback(
+    (slides: EditorSlide[]) => {
+      if (!deck || slides.length === 0) return;
+      const idx = deck.slides.findIndex((s) => s.id === currentSlide?.id);
+      const at = idx >= 0 ? idx + 1 : deck.slides.length;
+      const ops: Op[] = slides.map((slide, i) => ({
+        type: 'add_slide',
+        slide: slide as never,
+        index: at + i,
+      }));
+      void applyOps(ops, slides.length > 1 ? 'Paste slides' : 'Paste slide').then((ok) => {
+        if (ok) {
+          editor.setCurrentSlideId(slides[0]!.id);
+          if (slides.length > 1) editor.setSelectedSlideIds(slides.map((s) => s.id));
+        }
+      });
+    },
+    [deck, currentSlide, applyOps, editor],
+  );
+
   const insertImageFile = useCallback(
     (file: File, cx?: number, cy?: number) => {
       if (!currentSlide) return;
@@ -753,9 +793,27 @@ export default function CanvasStage() {
         }
         return;
       }
-      if (!elementClipboard.isEmpty()) {
+      if (text.startsWith('pk-slides:')) {
+        e.preventDefault();
+        try {
+          const parsed = JSON.parse(text.slice('pk-slides:'.length)) as EditorSlide[];
+          pasteSlides(parsed.map(regenerateSlideIds));
+        } catch {
+          if (!slideClipboard.isEmpty()) pasteSlides(slideClipboard.take());
+        }
+        return;
+      }
+      // No marker in the OS clipboard: fall back to whichever scope was
+      // copied last in-app (elements vs slides).
+      const kind = lastCopiedKind();
+      if (kind === 'elements' && !elementClipboard.isEmpty()) {
         e.preventDefault();
         pasteElements(elementClipboard.take() as never);
+        return;
+      }
+      if (kind === 'slides' && !slideClipboard.isEmpty()) {
+        e.preventDefault();
+        pasteSlides(slideClipboard.take());
         return;
       }
       if (text.trim()) {
@@ -776,7 +834,7 @@ export default function CanvasStage() {
     };
     document.addEventListener('paste', onPaste);
     return () => document.removeEventListener('paste', onPaste);
-  }, [editor.viewMode, diffView, currentSlide, insertImageFile, pasteElements]);
+  }, [editor.viewMode, diffView, currentSlide, insertImageFile, pasteElements, pasteSlides]);
 
   // ---- context menu ----
   const onContextMenu = useCallback(
@@ -1010,21 +1068,37 @@ export default function CanvasStage() {
         }
         return;
       }
-      if (mod && isKey('c', 'KeyC') && selected.length > 0) {
-        e.preventDefault();
-        copySelected();
+      // Copy scope follows the selection: elements when elements are
+      // selected, otherwise the selected slide(s).
+      if (mod && isKey('c', 'KeyC')) {
+        if (selected.length > 0) {
+          e.preventDefault();
+          copySelected();
+        } else if (copySlides()) {
+          e.preventDefault();
+        }
         return;
       }
-      if (mod && isKey('x', 'KeyX') && selected.length > 0) {
-        e.preventDefault();
-        if (copySelected()) {
-          const ops: Op[] = selected.map((el) => ({
-            type: 'remove_element',
-            slideId: currentSlide.id,
-            elementId: el.id,
-          }));
-          setSelectedIds([]);
-          void flushNudge().then(() => applyOps(ops, 'Cut'));
+      if (mod && isKey('x', 'KeyX')) {
+        if (selected.length > 0) {
+          e.preventDefault();
+          if (copySelected()) {
+            const ops: Op[] = selected.map((el) => ({
+              type: 'remove_element',
+              slideId: currentSlide.id,
+              elementId: el.id,
+            }));
+            setSelectedIds([]);
+            void flushNudge().then(() => applyOps(ops, 'Cut'));
+          }
+        } else if (deck && copySlides()) {
+          e.preventDefault();
+          const ids =
+            editor.selectedSlideIds.length > 0 ? editor.selectedSlideIds : [currentSlide.id];
+          void applyOps(
+            ids.map((slideId) => ({ type: 'remove_slide', slideId })),
+            ids.length > 1 ? 'Cut slides' : 'Cut slide',
+          );
         }
         return;
       }
@@ -1081,7 +1155,7 @@ export default function CanvasStage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [editor, deck, currentSlide, selected, elements, applyOps, setSelectedIds, flushNudge, previewMove, copySelected]);
+  }, [editor, deck, currentSlide, selected, elements, applyOps, setSelectedIds, flushNudge, previewMove, copySelected, copySlides]);
 
   if (!deck || !currentSlide) {
     return (
